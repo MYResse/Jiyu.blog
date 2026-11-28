@@ -33,7 +33,7 @@ published: true            # false = 不发布
 
 ## 目录结构
 
-- `index.html` —— 首页（刊头 / 主文 / 近作 / 图版 / 年表 / 在场 / 碎片）
+- `index.html` —— 首页（刊头 / 主文 / 图版 / 碎片 / 在场 7·项目 3 / 最近三年）
 - `archives.html` —— 年表，按年份列出全部文章
 - `pages/about.md`、`pages/now.md` —— 关于、在场（Markdown，脚本渲染成 about.html / now.html）
 - `talk.html` —— 碎片页，内容来自 `sparks.json`

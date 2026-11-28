@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="/css/style.css?v=20261128">
+<link rel="stylesheet" href="/css/style.css?v=20261128b">
 </head>
 <body class="page-home">
 <div class="layout">
@@ -34,14 +34,6 @@
 
       <section class="lead" id="lead" aria-label="本期主文"></section>
 
-      <section class="section">
-        <div class="section-head">
-          <h2>近作</h2>
-          <a class="section-more" href="/archives">全部文章</a>
-        </div>
-        <ol class="recent" id="recent"><li class="placeholder">正在加载……</li></ol>
-      </section>
-
       <section class="section" id="plates-section" hidden>
         <div class="section-head">
           <h2>图版</h2>
@@ -52,16 +44,16 @@
 
       <section class="section">
         <div class="section-head">
-          <h2>年表</h2>
-          <a class="section-more" href="/archives">按年份读</a>
+          <h2>碎片</h2>
+          <a class="section-more" href="/talk">更多碎片</a>
         </div>
-        <ul class="years" id="years"><li class="placeholder">正在整理……</li></ul>
+        <div class="fragments" id="sparks"><p class="placeholder">正在加载……</p></div>
       </section>
 
-      <section class="duo">
-        <div class="duo-col">
+      <section class="split">
+        <div class="split-main">
           <h2>在场</h2>
-          <p class="duo-lead">我正在做的事，和我做事的方式。</p>
+          <p class="split-lead">我正在做的事，和我做事的方式。</p>
           <ul class="duo-list">
             <li><span>一</span>把散在各处的旧文章，一篇篇搬进这座花园。</li>
             <li><span>二</span>整理 Obsidian 里的卡片，让旧笔记重新连起来。</li>
@@ -69,11 +61,22 @@
           </ul>
           <a class="duo-more" href="/now">看完整的一页 →</a>
         </div>
-        <div class="duo-col">
-          <h2>碎片</h2>
-          <div id="sparks"><p class="placeholder">正在加载……</p></div>
-          <a class="duo-more" href="/talk">更多碎片 →</a>
+        <aside class="split-side">
+          <h2>项目</h2>
+          <ul class="projects">
+            <li><a href="/archives">年表</a><span class="meta" id="project-count">—</span></li>
+            <li><span class="p-name">书籍库</span><span class="meta soon">筹备中</span></li>
+            <li><span class="p-name">影视库</span><span class="meta soon">筹备中</span></li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section section-years">
+        <div class="section-head">
+          <h2>年表</h2>
+          <a class="section-more" href="/archives">按年份读</a>
         </div>
+        <ul class="years" id="years"><li class="placeholder">正在整理……</li></ul>
       </section>
 
       <footer class="site-footer" id="site-footer"></footer>
@@ -81,7 +84,7 @@
   </main>
 </div>
 
-<script src="/js/common.js?v=20261128"></script>
-<script src="/js/app.js?v=20261128"></script>
+<script src="/js/common.js?v=20261128b"></script>
+<script src="/js/app.js?v=20261128b"></script>
 </body>
 </html>

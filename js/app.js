@@ -1,6 +1,5 @@
 (function () {
   var leadEl = document.getElementById("lead");
-  var recentEl = document.getElementById("recent");
   var platesEl = document.getElementById("plates");
   var platesSection = document.getElementById("plates-section");
   var yearsEl = document.getElementById("years");
@@ -39,6 +38,9 @@
     if (total) total.textContent = posts.length + " 篇";
     if (span) span.textContent = first + " — " + last;
     if (lat) lat.textContent = latest ? "最近更新 " + fmtDate(latest) : "";
+
+    var projectCount = document.getElementById("project-count");
+    if (projectCount) projectCount.textContent = posts.length + " 篇";
   }
 
   function renderLead(lead) {
@@ -57,21 +59,9 @@
       "</div>";
   }
 
-  function renderRecent(posts) {
-    if (!recentEl) return;
-    recentEl.innerHTML = posts.map(function (p) {
-      return '<li><a class="recent-item" href="' + postUrl(p) + '">' +
-        '<span class="recent-date">' + esc(fmtMD(p.date)) + "</span>" +
-        "<div>" +
-        '<h3 class="recent-title">' + esc(p.title) + "</h3>" +
-        (p.summary ? '<p class="recent-dek">' + esc(p.summary) + "</p>" : "") +
-        "</div></a></li>";
-    }).join("");
-  }
-
   function renderPlates(posts) {
     if (!platesEl || !platesSection) return;
-    if (posts.length < 2) { platesSection.hidden = true; return; }
+    if (posts.length < 1) { platesSection.hidden = true; return; }
     platesSection.hidden = false;
     platesEl.innerHTML = posts.map(function (p) {
       return '<a class="plate" href="' + postUrl(p) + '">' +
@@ -83,6 +73,18 @@
     }).join("");
   }
 
+  function renderSparks(sparks) {
+    if (!sparksEl) return;
+    var list = (sparks || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
+    sparksEl.innerHTML = list.length
+      ? list.map(function (s) {
+        return '<div class="fragment">' +
+          '<span class="fragment-date">' + esc(fmtDate(s.date)) + "</span>" +
+          '<p class="fragment-text">' + esc(s.text) + "</p></div>";
+      }).join("")
+      : '<p class="placeholder">还没有碎片。</p>';
+  }
+
   function renderYears(posts) {
     if (!yearsEl) return;
     var counts = {};
@@ -90,23 +92,15 @@
       var y = String(p.date).slice(0, 4);
       counts[y] = (counts[y] || 0) + 1;
     });
-    var years = Object.keys(counts).sort(function (a, b) { return a < b ? 1 : -1; });
-    yearsEl.innerHTML = years.map(function (y) {
+    var all = Object.keys(counts).map(Number).filter(Boolean);
+    var max = all.length ? Math.max.apply(null, all) : new Date().getFullYear();
+    var list = [max, max - 1, max - 2].filter(function (y) { return y >= 2000; });
+    yearsEl.innerHTML = list.map(function (y) {
+      var c = counts[String(y)] || 0;
       return '<li><a href="/archives#' + y + '">' +
-        '<span class="year-cn">' + cnNum(y) + "</span>" +
-        '<span class="year-count">' + counts[y] + " 篇</span></a></li>";
+        '<span class="year-label"><span class="y">' + y + "</span> 年</span>" +
+        '<span class="year-count">' + (c ? c + " 篇" : "—") + "</span></a></li>";
     }).join("");
-  }
-
-  function renderSparks(sparks) {
-    if (!sparksEl) return;
-    var list = (sparks || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
-    sparksEl.innerHTML = list.length
-      ? list.map(function (s) {
-        return '<div class="spark"><span class="spark-date">' + esc(fmtDate(s.date)) + "</span>" +
-          '<p class="spark-text">' + esc(s.text) + "</p></div>";
-      }).join("")
-      : '<p class="placeholder">还没有碎片。</p>';
   }
 
   var pPosts = fetch("/posts/index.json").then(function (r) {
@@ -129,13 +123,11 @@
 
     fillMasthead(posts);
     renderLead(lead);
-    renderRecent(rest.slice(0, 4));
     renderPlates(rest.filter(function (p) { return p.cover; }).slice(0, 3));
-    renderYears(posts);
     renderSparks(res[1]);
+    renderYears(posts);
   }).catch(function () {
     if (leadEl) leadEl.innerHTML = '<p class="placeholder">内容加载失败，请刷新重试。</p>';
-    if (recentEl) recentEl.innerHTML = '<li class="placeholder">内容加载失败。</li>';
     if (yearsEl) yearsEl.innerHTML = '<li class="placeholder">内容加载失败。</li>';
     if (sparksEl) sparksEl.innerHTML = '<p class="placeholder">内容加载失败。</p>';
   });
