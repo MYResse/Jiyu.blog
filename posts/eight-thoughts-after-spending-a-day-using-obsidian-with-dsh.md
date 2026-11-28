@@ -7,7 +7,7 @@ cover: https://cdn.pixabay.com/photo/2024/02/26/09/17/synthetic-8597464_1280.jpg
 slug: eight-thoughts-after-spending-a-day-using-obsidian-with-dsh
 ---
 
-![synthetic-8597464_1280.jpg (1280×717)](https://cdn.pixabay.com/photo/2024/02/26/09/17/synthetic-8597464_1280.jpg)
+![synthetic-8597464_1280.jpg (1280×717)|700](https://cdn.pixabay.com/photo/2024/02/26/09/17/synthetic-8597464_1280.jpg)
 
 2026年11月22日 星期日
 
