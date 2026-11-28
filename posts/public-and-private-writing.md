@@ -2,6 +2,7 @@
 title: 公开写作和私人写作
 date: 2026-09-19
 summary: 用朋友圈写博客——公开写作与私人写作的地带
+featured: true
 slug: public-and-private-writing
 ---
 

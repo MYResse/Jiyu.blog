@@ -2,6 +2,7 @@
 title: 使用Obsidian四年我是怎么管理2000条笔记的
 date: 2025-03-16
 summary: 2025年3月16日 星期日
+featured: true
 slug: how-i-managed-2-000-notes-in-four-years-with-obsidian
 ---
 

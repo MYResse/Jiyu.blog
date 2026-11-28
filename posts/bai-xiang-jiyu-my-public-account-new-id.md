@@ -2,6 +2,7 @@
 title: 百象纪遇，我的公众号新ID
 date: 2026-05-24
 summary: 2026年5月24日 星期日
+featured: true
 slug: bai-xiang-jiyu-my-public-account-new-id
 ---
 

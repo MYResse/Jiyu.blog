@@ -11,8 +11,7 @@ slug: successful-story-narrative-style-discussion
 
 # 反馈
 
-《金榜题名之后》序言 英语
-- 这个是原材料，现在把它写成英语。
+《金榜题名之后》序言 英语：这个是原材料，现在把它写成英语。
 
 # Successful Story Narrative Style Discussion
 
