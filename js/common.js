@@ -63,4 +63,20 @@
 
   renderTopbar();
   renderFooter();
+
+  // 图片挂了就 quietly 收起来，别在页面上留一个破图标
+  document.addEventListener("error", function (e) {
+    var el = e.target;
+    if (!el || el.tagName !== "IMG") return;
+    var lead = el.closest ? el.closest(".lead") : null;
+    if (lead) {
+      lead.classList.add("no-cover");
+      var media = lead.querySelector(".lead-media");
+      if (media) media.style.display = "none";
+      return;
+    }
+    var fig = el.closest ? el.closest("figure") : null;
+    if (fig) { fig.style.display = "none"; return; }
+    el.style.display = "none";
+  }, true);
 })();
