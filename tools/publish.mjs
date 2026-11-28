@@ -214,9 +214,9 @@ function fmtDate(d) { return String(d || "").replace(/-/g, "."); }
 function pageHead(title, description, bodyClass) {
   return '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + escapeHtml(title) + '</title>\n' +
     (description ? '<meta name="description" content="' + escapeHtml(description) + '">\n' : '') +
-    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="preconnect" href="https://cdn.jsdelivr.net">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">\n<link rel="stylesheet" href="/css/style.css">\n</head>\n<body class="' + (bodyClass || "") + '">\n<div class="layout">\n  <header class="topbar" id="site-topbar"></header>\n  <main class="main">\n    <div class="main-inner">\n';
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="preconnect" href="https://cdn.jsdelivr.net">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">\n<link rel="stylesheet" href="/css/style.css?v=20261128">\n</head>\n<body class="' + (bodyClass || "") + '">\n<div class="layout">\n  <header class="topbar" id="site-topbar"></header>\n  <main class="main">\n    <div class="main-inner">\n';
 }
-const pageFoot = '      <footer class="site-footer" id="site-footer"></footer>\n    </div>\n  </main>\n</div>\n<script src="/js/common.js"></script>\n</body>\n</html>\n';
+const pageFoot = '      <footer class="site-footer" id="site-footer"></footer>\n    </div>\n  </main>\n</div>\n<script src="/js/common.js?v=20261128"></script>\n</body>\n</html>\n';
 
 // 文章正文整理：去掉与封面重复的首图；首行日期做成 dateline；第一段加 lede（首字下沉）
 function prepareBody(html, cover, date) {
