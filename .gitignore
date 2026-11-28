@@ -1,3 +1,7 @@
 publish-config.json
 .publish-token.txt
 SITE-INFO.md
+
+tools/publish.log
+tools/watch.log
+tools/watch.lock
