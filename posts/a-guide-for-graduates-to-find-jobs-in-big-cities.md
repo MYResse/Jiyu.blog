@@ -1,7 +1,7 @@
 ---
 title: 毕业生来大城市找工作指南
 date: 2025-07-25
-summary: 2025年7月27日 星期日
+summary: 毕业生来大城市找工作指南
 slug: a-guide-for-graduates-to-find-jobs-in-big-cities
 ---
 

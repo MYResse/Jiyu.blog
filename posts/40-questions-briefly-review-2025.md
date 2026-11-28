@@ -1,7 +1,7 @@
 ---
 title: 40个问题简单回顾2025年
 date: 2025-12-15
-summary: 2025年12月15日 星期一
+summary: 40个问题简单回顾2025年
 slug: 40-questions-briefly-review-2025
 ---
 

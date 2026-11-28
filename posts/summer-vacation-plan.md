@@ -1,7 +1,7 @@
 ---
 title: 暑假计划
 date: 2022-06-18
-summary: 2022-06-18
+summary: Table of Contents
 slug: summer-vacation-plan
 ---
 

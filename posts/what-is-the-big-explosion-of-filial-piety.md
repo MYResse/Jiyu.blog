@@ -1,7 +1,7 @@
 ---
 title: 什么叫孝心大爆炸啊
 date: 2026-01-12
-summary: 2026年1月12日 星期一
+summary: 什么叫孝心大爆炸啊
 slug: what-is-the-big-explosion-of-filial-piety
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 像鲸鱼一样生活
 date: 2026-01-03
-summary: 2026年1月3日 星期六
+summary: ---
 slug: live-like-a-whale
 ---
 

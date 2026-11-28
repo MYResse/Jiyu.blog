@@ -1,7 +1,7 @@
 ---
 title: 我的第四副键盘
 date: 2026-07-14
-summary: 2026年7月14日 星期二
+summary: 我的第四副键盘
 slug: my-fourth-keyboard
 ---
 

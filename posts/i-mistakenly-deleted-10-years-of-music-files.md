@@ -1,7 +1,7 @@
 ---
 title: 我误删了10年来的音乐文件
 date: 2026-04-28
-summary: 2026年4月29日 星期三
+summary: 补充：
 slug: i-mistakenly-deleted-10-years-of-music-files
 ---
 

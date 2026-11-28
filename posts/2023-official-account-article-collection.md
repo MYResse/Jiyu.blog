@@ -1,7 +1,7 @@
 ---
 title: 2023年公众号文章合集
 date: 2026-02-11
-summary: 2026年2月11日 星期三
+summary: 2023年时能明显看出我在公众号发文章这件事上，做了许多探索。
 slug: 2023-official-account-article-collection
 ---
 

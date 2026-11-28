@@ -1,7 +1,7 @@
 ---
 title: 弱精力人群手册指南
 date: 2026-06-03
-summary: 2026年6月3日 星期三
+summary: 弱精力人群手册指南，不是低精力
 slug: handbook-for-people-with-weak-energy
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: 体检的一天
 date: 2026-11-20
-summary: 2026年11月20日 星期五
+summary: 一次体检的完整记录：小雨、迷路，和在医院里转的半天。
+dek: 一次体检的完整记录：小雨、迷路，和在医院里转的半天。
 slug: medical-examination-day
 ---
 

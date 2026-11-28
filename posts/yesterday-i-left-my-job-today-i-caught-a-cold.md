@@ -1,7 +1,7 @@
 ---
 title: 昨天我离职了，今天我感冒了
 date: 2025-11-29
-summary: 2025年11月29日 星期六
+summary: 文章链接：昨天我离职了，今天我感冒了
 slug: yesterday-i-left-my-job-today-i-caught-a-cold
 ---
 

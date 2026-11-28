@@ -1,7 +1,7 @@
 ---
 title: 优秀是不需要去比较的
 date: 2026-04-16
-summary: 2026年4月16日 星期四
+summary: 最近这些天一直在忙找工作的事情，没有时间写作。今天终于有时间静下来，本来想多写一些内容，发现没什么精力。
 slug: excellent-doesn-t-need-to-be-compared
 ---
 

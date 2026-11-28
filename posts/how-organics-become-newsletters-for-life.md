@@ -1,7 +1,7 @@
 ---
 title: 有机物是如何变成生命的 电子报
 date: 2025-05-13
-summary: 2025年5月13日 星期二
+summary: 很少见到知乎上有这么好的问题了，有机物是如何变成生命的？
 slug: how-organics-become-newsletters-for-life
 ---
 

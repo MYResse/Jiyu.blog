@@ -1,7 +1,7 @@
 ---
 title: 面包店的相遇
 date: 2025-05-13
-summary: 2025年5月13日 星期二
+summary: 今天，我打算写点别的，这期文章不是知识为主，是一篇记叙。
 slug: bakery-encounters
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 00后来深圳找工作 求职篇
 date: 2026-05-10
-summary: 2026年5月10日 星期日
+summary: 今天是母亲节，祝全天下母亲节日快乐！
 slug: shenzhen-job-hunting
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 我们并不处于同频的频道
 date: 2026-04-03
-summary: 2026年4月3日 星期五
+summary: 我们并不处于同频的频道
 slug: we-re-not-on-the-same-channel
 ---
 

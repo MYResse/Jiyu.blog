@@ -1,7 +1,7 @@
 ---
 title: 我学英语就是好玩
 date: 2025-09-14
-summary: 2025年9月15日 星期一
+summary: 我学习英语就是为了好玩
 slug: learning-english-is-fun-for-me
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 用项目管理思维来推进生活目标
 date: 2025-09-21
-summary: 2025年9月21日 星期日
+summary: 用项目管理思维来推进生活目标
 slug: use-project-management-thinking-to-advance-life-goals
 ---
 

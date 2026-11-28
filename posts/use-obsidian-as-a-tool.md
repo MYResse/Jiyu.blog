@@ -1,7 +1,7 @@
 ---
 title: 把Obsidian当成工具来使用
 date: 2026-09-08
-summary: 2026年9月8日 星期二
+summary: 今天稍微有点精力，就简单的去聊一下最近的一些优化更新。
 slug: use-obsidian-as-a-tool
 ---
 

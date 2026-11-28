@@ -1,7 +1,7 @@
 ---
 title: 我的四年二本大学生活
 date: 2025-05-29
-summary: 2025年5月29日 星期四
+summary: 这篇文章不分段落，是一篇回顾大学四年生活的文章，想到什么写什么。
 slug: my-four-years-of-two-college-life
 ---
 

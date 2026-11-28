@@ -1,7 +1,7 @@
 ---
 title: 回归写作，做长期主义和周期主义
 date: 2025-07-05
-summary: 2025年7月16日 星期三：回归写作，做长期主义和周期主义
+summary: 最近看到好友梁某银日常写作，而我从6月份开始到现在已经很长时间没有写作了。我突然想到一个问题，我是在什么时候没有写作的呢？
 slug: returning-to-writing-doing-long-termism-and-cyclism
 ---
 

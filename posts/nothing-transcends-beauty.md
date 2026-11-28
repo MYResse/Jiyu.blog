@@ -1,7 +1,7 @@
 ---
 title: 没有什么事情是超越美的
 date: 2026-01-27
-summary: 2026年1月27日 星期二
+summary: 这是一篇《寻找死亡的男人》书评。
 slug: nothing-transcends-beauty
 ---
 

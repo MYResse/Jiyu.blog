@@ -1,7 +1,7 @@
 ---
 title: 笔记和文件夹整理 属于个体的绝招
 date: 2025-09-24
-summary: 2025年9月29日 星期一
+summary: AI时代的打工人如何整理好笔记库？
 slug: notes-and-folders-organizing-belongs-to-the-individual-s-top
 ---
 

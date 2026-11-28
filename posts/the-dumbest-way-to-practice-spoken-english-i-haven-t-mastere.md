@@ -1,7 +1,7 @@
 ---
 title: 英语口语练习最笨的方法，我一直没掌握好
 date: 2026-09-12
-summary: 2026年9月13日 星期日
+summary: 英语口语练习的最笨办法，我一直没掌握好
 slug: the-dumbest-way-to-practice-spoken-english-i-haven-t-mastere
 ---
 

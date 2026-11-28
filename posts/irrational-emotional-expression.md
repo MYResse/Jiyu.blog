@@ -1,7 +1,7 @@
 ---
 title: 非理性情绪表达
 date: 2025-04-02
-summary: 文章：非理性情绪表达 | 电子报004
+summary: 这个问题来自于知乎上，最开始只是一个「为什么人常会在黑夜里，变得矫情万分？」，后面的问题是我用 DeepSeek 继续生成的。
 slug: irrational-emotional-expression
 ---
 

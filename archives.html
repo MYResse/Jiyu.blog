@@ -3,29 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>归档 · 纪遇的花</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>年表 · 纪遇的花</title>
+<meta name="description" content="纪遇的花 · 年表：一年一年地读，看每一年留下了什么。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="page-archives">
 <div class="layout">
   <header class="topbar" id="site-topbar"></header>
   <main class="main">
     <div class="main-inner">
 
-      <article class="article">
-        <h1>归档</h1>
-        <div class="article-lead">全部文章按年份排列 · 点击标签可筛选</div>
-        <div id="archive"><p class="placeholder">正在加载……</p></div>
+      <article class="article page-archives">
+        <div class="article-top">
+          <a class="crumb" href="/">纪遇的花</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">年表</span>
+        </div>
+        <header class="article-head">
+          <h1 class="article-title">年表</h1>
+          <p class="article-dek">一年一年地看，能看见一个人真实的速度：哪一年写得密，哪一年几乎没动笔，哪一年在换方向。</p>
+        </header>
+        <div class="year-nav" id="year-nav"></div>
+        <div id="archive"><p class="placeholder">正在整理……</p></div>
       </article>
+
       <footer class="site-footer" id="site-footer"></footer>
     </div>
   </main>
 </div>
 
-<script src="js/common.js"></script>
-<script src="js/archives.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/archives.js"></script>
 </body>
 </html>

@@ -1,7 +1,9 @@
 ---
 title: 2026年，我的减肥一些优化
 date: 2026-11-08
-summary: 2026年11月8日 星期日
+summary: 重新运动之后，再读《脂肪真相》，把吃饭和身体的节奏重新想一遍。
+dek: 重新运动之后，再读《脂肪真相》，把吃饭和身体的节奏重新想一遍。
+cover: https://cdn.pixabay.com/photo/2016/08/05/19/29/rock-1573068_1280.jpg
 slug: in-2026-i-ll-make-some-improvements-to-my-weight-loss
 ---
 

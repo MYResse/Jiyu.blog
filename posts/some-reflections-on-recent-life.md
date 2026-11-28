@@ -1,7 +1,9 @@
 ---
 title: 最近生活的一些思考
 date: 2026-11-04
-summary: 最近生活的一些思考
+summary: 下班早的一天，写到写作本身：那些想好的句子为什么会跑掉。
+dek: 下班早的一天，写到写作本身：那些想好的句子为什么会跑掉。
+cover: https://cdn.pixabay.com/photo/2026/10/13/20/57/20-57-45-276_1280.jpg
 slug: some-reflections-on-recent-life
 ---
 

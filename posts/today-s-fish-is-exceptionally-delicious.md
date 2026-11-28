@@ -1,7 +1,7 @@
 ---
 title: 今天的鱼肉格外鲜美
 date: 2026-05-01
-summary: 2026年5月1日 星期五
+summary: 今天下午和好朋友@梁某银出去吃饭。一开始他问我是吃海鲜还是吃鸡肉，我想了想觉得都可以。我一开始以为的海鲜是指螃蟹、鲍鱼什么的，后…
 slug: today-s-fish-is-exceptionally-delicious
 ---
 

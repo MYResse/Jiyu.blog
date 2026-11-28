@@ -1,7 +1,7 @@
 ---
 title: 为什么读了这么多书却一事无成
 date: 2026-04-18
-summary: 2026年4月18日 星期六
+summary: 今天本来没有打算写文章，因为很累。
 slug: why-do-you-read-so-many-books-and-get-nowhere
 ---
 

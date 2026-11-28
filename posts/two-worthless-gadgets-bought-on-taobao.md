@@ -1,7 +1,7 @@
 ---
 title: 淘宝上买的两个不值钱的小玩意
 date: 2025-12-06
-summary: 2025年12月6日 星期六
+summary: ---
 slug: two-worthless-gadgets-bought-on-taobao
 ---
 

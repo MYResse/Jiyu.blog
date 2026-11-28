@@ -1,7 +1,7 @@
 ---
 title: 微小改变并非毫无用处
 date: 2026-02-23
-summary: 2026年2月23日 星期一
+summary: 微小改变并非毫无用处
 slug: small-changes-are-not-useless
 ---
 

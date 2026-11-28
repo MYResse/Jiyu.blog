@@ -1,7 +1,7 @@
 ---
 title: 整理大学资料三个思考
 date: 2026-03-23
-summary: 2026年3月23日 星期一
+summary: 整理大学资料三个思考
 slug: three-thoughts-on-sorting-out-university-materials
 ---
 

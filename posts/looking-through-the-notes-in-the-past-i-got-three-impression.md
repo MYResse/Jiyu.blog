@@ -1,7 +1,7 @@
 ---
 title: 翻看过去笔记，我得到了三个感悟
 date: 2026-01-10
-summary: 2026年1月10日 星期六
+summary: 翻看过去的笔记，我得到了三个感悟
 slug: looking-through-the-notes-in-the-past-i-got-three-impression
 ---
 

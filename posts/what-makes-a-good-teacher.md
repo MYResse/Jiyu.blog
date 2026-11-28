@@ -1,7 +1,7 @@
 ---
 title: 什么塑造一个好老师
 date: 2025-04-13
-summary: 2025年4月19日 星期六
+summary: 文章发表：怎样才是一个好老师？
 slug: what-makes-a-good-teacher
 ---
 

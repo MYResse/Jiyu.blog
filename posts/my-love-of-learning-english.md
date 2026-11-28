@@ -1,7 +1,7 @@
 ---
 title: 我对英语学习的热爱
 date: 2025-04-10
-summary: 2025年4月19日 星期六
+summary: 今天想和大家聊聊我对英语学习的热爱。其实，不只是英语，其它语言我也很想尝试。
 slug: my-love-of-learning-english
 ---
 

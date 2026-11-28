@@ -1,7 +1,7 @@
 ---
 title: 房东的沙发和图书馆的《死屋手记》
 date: 2026-07-30
-summary: 2026年7月30日 星期四
+summary: 房东的沙发和图书馆的《死屋手记》
 slug: host-s-sofa-and-library-s-notebook-of-the-dead-house
 ---
 

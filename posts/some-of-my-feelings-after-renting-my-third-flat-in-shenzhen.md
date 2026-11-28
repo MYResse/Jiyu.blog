@@ -1,7 +1,8 @@
 ---
 title: 在深圳的第三次租房后，我的一些感受
 date: 2026-10-19
-summary: 2026年10月20日 星期二
+summary: 第三次搬家之后想写一写出租屋：不是酒店，是住过六个月的地方。
+dek: 第三次搬家之后想写一写出租屋：不是酒店，是住过六个月的地方。
 slug: some-of-my-feelings-after-renting-my-third-flat-in-shenzhen
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: 今天是我24岁的生日，我不知道要写什么
 date: 2026-10-18
-summary: 2026年10月18日 星期日
+summary: 二十四岁生日，被各个平台提醒着快乐，心里却并不怎么高兴。
+dek: 二十四岁生日，被各个平台提醒着快乐，心里却并不怎么高兴。
 slug: today-is-my-24th-birthday-and-i-don-t-know-what-to-write
 ---
 

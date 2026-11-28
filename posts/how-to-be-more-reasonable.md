@@ -1,7 +1,7 @@
 ---
 title: 如何更好地讲道理
 date: 2021-09-25
-summary: 2025年5月30日 星期五 发表成文章：如何更好地讲道理（2022年）
+summary: 时间：2022-6-11 11:38:20
 slug: how-to-be-more-reasonable
 ---
 

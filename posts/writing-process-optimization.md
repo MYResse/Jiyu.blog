@@ -1,7 +1,7 @@
 ---
 title: 写作流程优化
 date: 2025-12-07
-summary: 2025年12月7日 星期日
+summary: - 还是有一些错别字的，还有一些应该在发表前检查一下的。不过，总体上是能够接受的，特别是排版上，感觉还可以了。
 slug: writing-process-optimization
 ---
 

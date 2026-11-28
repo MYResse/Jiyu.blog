@@ -1,7 +1,7 @@
 ---
 title: 如何用AI提高英语阅读词汇量
 date: 2026-07-08
-summary: 2026年7月8日 星期三
+summary: 如何用AI提高英语阅读词汇量
 slug: how-to-improve-your-english-reading-vocabulary-with-ai
 ---
 

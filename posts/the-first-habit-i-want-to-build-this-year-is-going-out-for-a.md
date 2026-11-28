@@ -1,7 +1,7 @@
 ---
 title: 今年我想培养第一个习惯是外出走走
 date: 2026-02-18
-summary: 2026年2月18日 星期三
+summary: 今年我想培养的第一个习惯是出去走走
 slug: the-first-habit-i-want-to-build-this-year-is-going-out-for-a
 ---
 

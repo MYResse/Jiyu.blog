@@ -1,7 +1,7 @@
 ---
 title: 保持减肥，我的几点思考
 date: 2023-04-30
-summary: 2026年4月30日 星期四
+summary: 补充：这张卡片上面写的是5月19号，但这边显示的是4月30号创建的，可能也是先创建再写的。
 slug: staying-weight-loss-my-thoughts
 ---
 

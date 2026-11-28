@@ -1,7 +1,9 @@
 ---
 title: 周刊记录 避免遗忘
 date: 2026-11-15
-summary: 2026年11月15日 星期日
+summary: 工作太累写不动长文，就把一周里不想遗失的想法收在一起。
+dek: 工作太累写不动长文，就把一周里不想遗失的想法收在一起。
+cover: https://cdn.pixabay.com/photo/2020/09/14/15/10/birch-tree-5571242_1280.png
 slug: weekly-records-to-avoid-forgetting
 ---
 

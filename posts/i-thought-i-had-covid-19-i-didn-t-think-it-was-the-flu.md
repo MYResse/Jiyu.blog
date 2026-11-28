@@ -1,7 +1,7 @@
 ---
 title: 我以为我得了新冠，没想到是流感
 date: 2026-08-10
-summary: 2026年8月10日 星期一
+summary: 我以为我得了新冠，没想到是流感
 slug: i-thought-i-had-covid-19-i-didn-t-think-it-was-the-flu
 ---
 

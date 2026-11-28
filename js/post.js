@@ -10,6 +10,8 @@
     return;
   }
 
+  function fmtDate(d) { return String(d || "").replace(/-/g, "."); }
+
   var p1 = fetch("posts/" + encodeURIComponent(slug) + ".md").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); });
   var p2 = fetch("posts/index.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
 
@@ -22,15 +24,10 @@
       });
       var out = mdToHtml(src);
       var m = out.meta;
-      document.title = (m.title || "文章") + " · 纪遇的花园";
+      document.title = (m.title || "文章") + " · 纪遇的花";
 
       var plain = out.html.replace(/<[^>]+>/g, "");
-      var chars = plain.length;
-      var minutes = Math.max(1, Math.round(chars / 400));
-
-      var tagHtml = (m.tags || []).map(function (t) {
-        return '<span class="tag-mini">' + escapeHtml(t) + "</span>";
-      }).join("");
+      var minutes = Math.max(1, Math.round(plain.length / 400));
 
       var i = -1;
       for (var k = 0; k < index.length; k++) { if (index[k].slug === slug) { i = k; break; } }
@@ -38,28 +35,26 @@
       var next = i >= 0 && i < index.length - 1 ? index[i + 1] : null;
       var navHtml = "";
       if (prev || next) {
-        navHtml = '<div class="post-nav">' +
+        navHtml = '<nav class="post-nav">' +
           (prev
-            ? '<a class="prev" href="post.html?slug=' + encodeURIComponent(prev.slug) + '"><span class="dir">← 上一篇</span>' + escapeHtml(prev.title) + "</a>"
+            ? '<a class="prev" href="post.html?slug=' + encodeURIComponent(prev.slug) + '"><span class="dir">上一篇</span><span class="ttl">' + escapeHtml(prev.title) + "</span></a>"
             : "<span></span>") +
           (next
-            ? '<a class="next" href="post.html?slug=' + encodeURIComponent(next.slug) + '"><span class="dir">下一篇 →</span>' + escapeHtml(next.title) + "</a>"
+            ? '<a class="next" href="post.html?slug=' + encodeURIComponent(next.slug) + '"><span class="dir">下一篇</span><span class="ttl">' + escapeHtml(next.title) + "</span></a>"
             : "<span></span>") +
-          "</div>";
+          "</nav>";
       }
 
       el.innerHTML =
-        '<a class="back-link" href="index.html">← 回到首页</a>' +
-        "<h1>" + escapeHtml(m.title || "未命名文章") + "</h1>" +
-        '<div class="post-meta">' +
-        "<span>" + escapeHtml(m.date || "") + "</span>" +
-        "<span>·</span>" +
-        "<span>全文约 " + chars + " 字 · 读完约 " + minutes + " 分钟</span>" +
-        (tagHtml ? '<span class="post-tags">' + tagHtml + "</span>" : "") +
-        "</div>" +
-        '<div class="post-content">' + out.html + "</div>" +
-        navHtml +
-        '<a class="back-link bottom" href="index.html">← 回到首页</a>';
+        '<div class="article-top"><a class="crumb" href="index.html">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">长文</span></div>' +
+        '<header class="article-head">' +
+        '<p class="kicker">' + escapeHtml(fmtDate(m.date || "")) + " · 约 " + minutes + " 分钟</p>" +
+        '<h1 class="article-title">' + escapeHtml(m.title || "未命名文章") + "</h1>" +
+        (m.summary ? '<p class="article-dek">' + escapeHtml(m.summary) + "</p>" : "") +
+        "</header>" +
+        '<div class="article-body post-content">' + out.html + "</div>" +
+        '<div class="endmark" aria-hidden="true">· · ·</div>' +
+        navHtml;
     })
     .catch(function () {
       el.innerHTML = '<p class="placeholder">文章加载失败：请确认是通过 http:// 地址访问的，并且文章文件存在。</p>';

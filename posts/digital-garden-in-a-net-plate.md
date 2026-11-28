@@ -1,7 +1,7 @@
 ---
 title: 网盘里的数字花园
 date: 2026-01-04
-summary: 文章：网盘里的数字花园
+summary: 今天我把 IDM 更新了一下。之前我下的是以前绿色版本，每次点开，那怕不用它都会弹出来要不要更新。
 slug: digital-garden-in-a-net-plate
 ---
 

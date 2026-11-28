@@ -1,7 +1,7 @@
 ---
 title: 鸣潮3.2上半剧情主线，中规中矩
 date: 2026-03-21
-summary: 2026年3月21日 星期六
+summary: 鸣潮3.2上半剧情主线，中规中矩
 slug: mingchao-3-2-first-half-of-the-main-storyline-in-the-rules-a
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 如何用笨方法练习口语
 date: 2026-09-13
-summary: 2026年9月13日 星期日
+summary: 如何用笨方法练习口语
 slug: how-to-practice-speaking-in-a-stupid-way
 ---
 

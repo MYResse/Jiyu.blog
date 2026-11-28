@@ -1,7 +1,7 @@
 ---
 title: 如果我卡壳了，我会试试支线任务
 date: 2025-12-01
-summary: 2025年12月1日 星期一
+summary: 今天也是提前写作的一天。
 slug: if-i-get-stuck-i-ll-try-the-side-quest
 ---
 

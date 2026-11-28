@@ -1,7 +1,7 @@
 ---
 title: 提高行动力最好的方法
 date: 2026-06-11
-summary: 2026年6月11日 星期四
+summary: 今天牙齿稍微好了一些，说话也比较顺畅了。
 slug: the-best-way-to-improve-your-mobility
 ---
 

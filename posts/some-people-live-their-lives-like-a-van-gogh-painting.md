@@ -1,7 +1,7 @@
 ---
 title: 有的人一生就像是一幅幅梵高的画
 date: 2026-07-01
-summary: 2026年7月1日 星期三
+summary: - 像这样的文章我写得不是很多，也不是很好。这个也就是自己有想法之后就写，没有想法就过的。
 slug: some-people-live-their-lives-like-a-van-gogh-painting
 ---
 

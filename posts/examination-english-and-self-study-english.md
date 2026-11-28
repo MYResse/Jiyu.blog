@@ -1,7 +1,7 @@
 ---
 title: 考试英语和自学英语
 date: 2025-04-20
-summary: 2025年4月22日 星期二 文章：自学英语的第一步
+summary: 这是我的英语学习系列第二篇文章，我要讨论的是考试与中学学习问题。在上一篇文章中，我简单提到过英语学习里面考试的问题，不过那是从学…
 slug: examination-english-and-self-study-english
 ---
 

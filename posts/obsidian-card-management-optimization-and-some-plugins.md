@@ -1,7 +1,7 @@
 ---
 title: Obsidian 卡片管理优化和一些插件
 date: 2025-12-16
-summary: 2025年12月16日 星期二
+summary: ---
 slug: obsidian-card-management-optimization-and-some-plugins
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 在深圳我就要多睡觉
 date: 2026-04-22
-summary: 2026年4月22日 星期三
+summary: 今天稍微有一些精力，提起笔想写一些文章，但又不知道具体写什么。
 slug: i-need-to-sleep-more-in-shenzhen
 ---
 

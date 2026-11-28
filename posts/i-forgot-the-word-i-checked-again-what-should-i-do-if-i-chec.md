@@ -1,7 +1,7 @@
 ---
 title: 查的单词又忘了，经常查了又忘怎么办？
 date: 2026-06-30
-summary: 2026年6月30日 星期二
+summary: 查的单词又忘了，经常查了又忘怎么办？
 slug: i-forgot-the-word-i-checked-again-what-should-i-do-if-i-chec
 ---
 

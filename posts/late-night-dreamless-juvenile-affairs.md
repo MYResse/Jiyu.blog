@@ -1,7 +1,7 @@
 ---
 title: 夜深忽梦少年事
 date: 2026-07-02
-summary: 2026年7月3日 星期五
+summary: 夜深忽梦少年事
 slug: late-night-dreamless-juvenile-affairs
 ---
 

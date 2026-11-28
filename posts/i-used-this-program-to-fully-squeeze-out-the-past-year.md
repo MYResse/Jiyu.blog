@@ -1,7 +1,7 @@
 ---
 title: 我用这套方案来全面榨干过去的一年
 date: 2026-01-17
-summary: 2026年1月17日 星期六：我用这套方案来全面榨干过去的一年
+summary: 这篇文章算是我最近一周的心血，前前后后花了不少的时间修正和更改，今天总算是有一个满意的结果。
 slug: i-used-this-program-to-fully-squeeze-out-the-past-year
 ---
 

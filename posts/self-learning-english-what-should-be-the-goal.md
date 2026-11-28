@@ -1,7 +1,7 @@
 ---
 title: 自主学习英语，应该以什么为目标
 date: 2026-06-29
-summary: 2026年6月29日 星期一
+summary: 自主学习英语，应该以什么为目标
 slug: self-learning-english-what-should-be-the-goal
 ---
 

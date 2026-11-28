@@ -1,7 +1,7 @@
 ---
 title: 重返深圳，我的一些感受
 date: 2026-04-11
-summary: 2026年4月11日 星期六
+summary: 自从去年从深圳回到老家，已经有四个月了，失业也有五个月了。
 slug: back-in-shenzhen-some-of-my-feelings
 ---
 

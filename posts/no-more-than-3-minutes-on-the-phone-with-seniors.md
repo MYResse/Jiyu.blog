@@ -1,7 +1,7 @@
 ---
 title: 和长辈打电话不超过3分钟
 date: 2025-11-23
-summary: 2025年11月24日 星期一
+summary: 和长辈打电话不超过3分钟
 slug: no-more-than-3-minutes-on-the-phone-with-seniors
 ---
 

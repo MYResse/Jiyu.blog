@@ -18,6 +18,7 @@ const postHtmlDir = join(root, "post");
 const configPath = join(root, "publish-config.json");
 const tokenPath = join(root, ".publish-token.txt");
 const slugsPath = join(root, "slugs.json");
+const deksPath = join(root, "deks.json");
 const dryRun = process.argv.includes("--dry-run");
 const SITE_NAME = "纪遇的花";
 
@@ -30,6 +31,10 @@ if (existsSync(configPath)) {
   try { config = Object.assign(config, JSON.parse(readFileSync(configPath, "utf8"))); } catch (e) {}
 }
 const sourceDir = String(config.sourceDir || "").replace(/\\/g, "/");
+// 独立页面（关于 / 在场 / 碎片）的来源：blog = 直接改本目录下的 pages/*.md；
+// vault = 继续从 Obsidian 写作库的 page-*.md 同步（旧行为）
+const pagesFrom = String(config.pagesFrom || "blog").toLowerCase();
+console.log(pagesFrom === "vault" ? "页面来源：Obsidian 写作库的 page-*.md" : "页面来源：本目录 pages/（写作库的 page-*.md 不参与）");
 if (!sourceDir || !existsSync(sourceDir)) {
   console.log("");
   console.log("【首次使用】请先配置 Obsidian 写作库路径（编辑 " + configPath + "）。");
@@ -41,17 +46,22 @@ let slugsCache = {};
 if (existsSync(slugsPath)) {
   try { slugsCache = JSON.parse(readFileSync(slugsPath, "utf8")); } catch (e) {}
 }
+// 编辑手记：给文章写一句导语（按 slug 对应），只在首页卡片和文章页显示
+let deks = {};
+if (existsSync(deksPath)) {
+  try { deks = JSON.parse(readFileSync(deksPath, "utf8")); } catch (e) {}
+}
 
 // ================= 工具函数 =================
 function parseMeta(src) {
-  const meta = { title: "", slug: "", date: "", tags: [], categories: [], summary: "", featured: false, published: true };
+  const meta = { title: "", slug: "", date: "", tags: [], categories: [], summary: "", featured: false, published: true, cover: "", lead: false, kicker: "" };
   const m = src.match(/^\s*---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/);
   if (!m) return meta;
   const lines = m[1].split(/\n/);
   for (let i = 0; i < lines.length; i++) {
     const kv = lines[i].match(/^\s*([\w-]+)\s*:\s*(.*)$/);
     if (!kv) continue;
-    const key = kv[1];
+    const key = kv[1].toLowerCase();
     const val = kv[2].trim().replace(/^["']|["']$/g, "");
     if (key === "tags") {
       if (val.startsWith("[")) meta.tags = val.replace(/[\[\]]/g, "").split(",").map((t) => t.trim()).filter(Boolean);
@@ -65,6 +75,10 @@ function parseMeta(src) {
     else if (key === "slug") { meta.slug = val; }
     else if (key === "date") { meta.date = val; }
     else if (key === "summary") { meta.summary = val; }
+    else if (key === "cover" || key === "image") { meta.cover = val; }
+    else if (key === "dek") { meta.dek = val; }
+    else if (key === "kicker" || key === "section") { meta.kicker = val; }
+    else if (key === "lead") { meta.lead = val === "true" || val === "yes"; }
     else if (key === "featured") { meta.featured = val === "true" || val === "yes"; }
     else if (key === "published") { meta.published = val !== "false"; }
   }
@@ -89,15 +103,37 @@ async function translateTitle(text) {
     return t;
   } catch (e) { return ""; }
 }
-function cleanSummary(s) {
-  return s
+function cleanSummary(s, max) {
+  const out = String(s || "")
     .replace(/\[\[([^\]|#]+)(?:#[^\]|]+)?\|([^\]]+)\]\]/g, "$2")
     .replace(/\[\[([^\]|#]+)(?:#[^\]|]+)?\]\]/g, "$1")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[*_>#\x60]/g, "")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 60);
+    .trim();
+  const limit = max || 60;
+  return out.length > limit ? out.slice(0, limit).trim() + "…" : out;
+}
+// 找正文的第一句「正经话」：跳过标题、图片、引用、日期行、公众号导流行
+function firstSentence(lines) {
+  for (const raw of lines) {
+    const t = String(raw).trim();
+    if (!t || /^#{1,6}\s/.test(t) || /^!/.test(t) || /^[>|]/.test(t)) continue;
+    if (/^\d{4}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}/.test(t)) continue;
+    if (/^\d{1,2}[:：]\d{2}/.test(t)) continue;
+    if (/^(星期|周)[一二三四五六日天]/.test(t)) continue;
+    if (/^(公众号|文章|链接|反馈|封面|原文|图片来源|参考资料|参考|标签|分类|声明|说明|导语)\s*[:：]/.test(t)) continue;
+    if (/[|｜]/.test(t)) continue;
+    return t;
+  }
+  return "";
+}
+// 封面：优先 frontmatter 的 cover，其次正文第一张网络图片；本地文件路径一律跳过
+function pickCover(meta, body) {
+  const remote = (u) => /^https?:\/\//i.test(String(u || "").trim());
+  if (remote(meta.cover)) return String(meta.cover).trim();
+  const m = String(body || "").match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/);
+  return m ? m[1] : "";
 }
 
 // ================= Markdown → HTML（静态渲染器） =================
@@ -174,44 +210,87 @@ function mdToHtml(src) {
   return { meta: meta, html: html.join("\n") };
 }
 
-function pageHead(title) {
-  return '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + escapeHtml(title) + '</title>\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="preconnect" href="https://cdn.jsdelivr.net">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">\n<link rel="stylesheet" href="/css/style.css">\n</head>\n<body>\n<div class="layout">\n  <header class="topbar" id="site-topbar"></header>\n  <main class="main">\n    <div class="main-inner">\n';
+function fmtDate(d) { return String(d || "").replace(/-/g, "."); }
+function pageHead(title, description, bodyClass) {
+  return '<!DOCTYPE html>\n<html lang="zh-CN" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + escapeHtml(title) + '</title>\n' +
+    (description ? '<meta name="description" content="' + escapeHtml(description) + '">\n' : '') +
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="preconnect" href="https://cdn.jsdelivr.net">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">\n<link rel="stylesheet" href="/css/style.css">\n</head>\n<body class="' + (bodyClass || "") + '">\n<div class="layout">\n  <header class="topbar" id="site-topbar"></header>\n  <main class="main">\n    <div class="main-inner">\n';
 }
 const pageFoot = '      <footer class="site-footer" id="site-footer"></footer>\n    </div>\n  </main>\n</div>\n<script src="/js/common.js"></script>\n</body>\n</html>\n';
+
+// 文章正文整理：去掉与封面重复的首图；首行日期做成 dateline；第一段加 lede（首字下沉）
+function prepareBody(html, cover, date) {
+  let out = String(html || "");
+  if (cover) {
+    out = out.replace(/^<p><img src="([^"]+)"[^>]*><\/p>\s*/, function (m, src) {
+      return src === cover ? "" : m;
+    });
+  }
+  out = out.replace(/^<p>([\s\S]*?)<\/p>/, function (m, inner) {
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    if (!/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日/.test(text)) return m;
+    const parts = String(date || "").split("-").map(function (x) { return parseInt(x, 10); });
+    if (parts.length === 3) {
+      const same = new RegExp("^" + parts[0] + "\\s*年\\s*0?" + parts[1] + "\\s*月\\s*0?" + parts[2] + "\\s*日");
+      if (same.test(text)) return "";
+    }
+    return '<p class="dateline">' + inner + "</p>";
+  });
+  // 只有一个链接的段落（多半是“原文”链接）降为小字
+  out = out.replace(/<p><a ([^>]+)>([\s\S]*?)<\/a>\s*<\/p>/, '<p class="metaline"><a $1>$2</a></p>');
+  const re = /<p([^>]*)>/g;
+  let m;
+  while ((m = re.exec(out))) {
+    if (/dateline|metaline/.test(m[1])) continue;
+    const open = "<p" + m[1] + ">";
+    const cls = /class="/.test(m[1])
+      ? open.replace(/class="([^"]*)"/, 'class="$1 lede"')
+      : '<p class="lede">';
+    return out.slice(0, m.index) + cls + out.slice(m.index + open.length);
+  }
+  return out;
+}
 
 function renderPostHtml(entry, prev, next) {
   const title = entry.title || "文章";
   const date = entry.date || "";
-  const plain = entry.html.replace(/<[^>]+>/g, "");
-  const chars = plain.length;
-  const minutes = Math.max(1, Math.round(chars / 400));
-  const tagsHtml = (entry.tags || []).map(function (t) { return '<span class="tag-mini">' + escapeHtml(t) + "</span>"; }).join("");
-  const navHtml = (prev || next)
-    ? '<div class="post-nav">' +
-      (prev ? '<a class="prev" href="/post/' + encodeURIComponent(prev.slug) + '"><span class="dir">← 上一篇</span>' + escapeHtml(prev.title) + "</a>" : "<span></span>") +
-      (next ? '<a class="next" href="/post/' + encodeURIComponent(next.slug) + '"><span class="dir">下一篇 →</span>' + escapeHtml(next.title) + "</a>" : "<span></span>") +
-      "</div>"
+  const minutes = entry.minutes || 1;
+  const cover = entry.cover
+    ? '<figure class="article-cover"><img src="' + escapeHtml(entry.cover) + '" alt="' + escapeHtml(title) + '"></figure>'
     : "";
-  return pageHead(title + " · " + SITE_NAME) +
+  const dek = entry.dek ? '<p class="article-dek">' + escapeHtml(entry.dek) + "</p>" : "";
+  const navHtml = (prev || next)
+    ? '<nav class="post-nav">' +
+      (prev ? '<a class="prev" href="/post/' + encodeURIComponent(prev.slug) + '"><span class="dir">上一篇</span><span class="ttl">' + escapeHtml(prev.title) + "</span></a>" : "<span></span>") +
+      (next ? '<a class="next" href="/post/' + encodeURIComponent(next.slug) + '"><span class="dir">下一篇</span><span class="ttl">' + escapeHtml(next.title) + "</span></a>" : "<span></span>") +
+      "</nav>"
+    : "";
+  return pageHead(title + " · " + SITE_NAME, entry.summary || "", "page-post") +
     '<article class="article">' +
-    '<a class="back-link" href="/">← 回到首页</a>' +
-    "<h1>" + escapeHtml(title) + "</h1>" +
-    '<div class="post-meta">' +
-    "<span>" + escapeHtml(date) + "</span><span>·</span><span>全文约 " + chars + " 字 · 读完约 " + minutes + " 分钟</span>" +
-    (tagsHtml ? '<span class="post-tags">' + tagsHtml + "</span>" : "") +
-    "</div>" +
-    '<div class="post-content">' + entry.html + "</div>" +
+    '<div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">长文</span></div>' +
+    cover +
+    '<header class="article-head">' +
+    '<p class="kicker">' + escapeHtml(fmtDate(date)) + " · 约 " + minutes + " 分钟</p>" +
+    '<h1 class="article-title">' + escapeHtml(title) + "</h1>" +
+    dek +
+    "</header>" +
+    '<div class="article-body post-content">' + prepareBody(entry.html, entry.cover, entry.date) + "</div>" +
+    '<div class="endmark" aria-hidden="true">· · ·</div>' +
     navHtml +
-    '<a class="back-link bottom" href="/">← 回到首页</a>' +
+    '<p class="article-back"><a class="crumb" href="/">← 回到花园</a></p>' +
     "</article>" + pageFoot;
 }
 function renderPageHtml(name, meta, html) {
   const title = meta.title || name;
-  return pageHead(title + " · " + SITE_NAME) +
-    '<article class="article">' +
-    '<a class="back-link" href="/">← 回到首页</a>' +
-    "<h1>" + escapeHtml(title) + "</h1>" +
-    '<div class="post-content">' + html + "</div>" +
+  const lead = meta.summary || "";
+  return pageHead(title + " · " + SITE_NAME, lead, "page-" + name) +
+    '<article class="article page-article">' +
+    '<div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">' + escapeHtml(title) + "</span></div>" +
+    '<header class="article-head">' +
+    '<h1 class="article-title">' + escapeHtml(title) + "</h1>" +
+    (lead ? '<p class="article-dek">' + escapeHtml(lead) + "</p>" : "") +
+    "</header>" +
+    '<div class="article-body post-content prose">' + prepareBody(html, "") + "</div>" +
     "</article>" + pageFoot;
 }
 
@@ -271,23 +350,31 @@ async function sync() {
   for (const item of publishList) {
     const f = item.f;
     const meta = item.meta;
-    const src = readFileSync(join(sourceDir, f), "utf8");
     const isPage = f.startsWith("page-");
+    if (isPage && pagesFrom !== "vault") continue;
+    const src = readFileSync(join(sourceDir, f), "utf8");
     const title = meta.title || basename(f, ".md");
     const stat = statSync(join(sourceDir, f));
     const date = meta.date ? String(meta.date).slice(0, 10) : stat.birthtime.toISOString().slice(0, 10);
     let body = src.replace(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/, "").trim();
-    const rawFirst = body.split("\n").filter((l) => l.trim() && !l.startsWith("#") && !l.startsWith("!") && !l.startsWith(">"))[0] || "";
+    const rawFirst = firstSentence(body.split("\n"));
     const before = (body.match(/\[\[/g) || []).length;
     body = convertWikilinks(body);
     linkCount += before;
     const tags = [];
     (meta.tags || []).concat(meta.categories || []).forEach((t) => { if (t && tags.indexOf(t) === -1) tags.push(t); });
-    const summary = meta.summary || cleanSummary(rawFirst);
+    const summarySlug = slugMap[f];
+    const curated = (summarySlug && deks[summarySlug]) || meta.summary || "";
+    const dek = curated ? cleanSummary(curated, 120) : "";
+    const summary = dek || cleanSummary(rawFirst, 64);
+    const cover = isPage ? "" : pickCover(meta, body);
     const fm = ["---", "title: " + title, "date: " + date];
     if (tags.length) fm.push("tags: [" + tags.join(", ") + "]");
     fm.push("summary: " + summary.replace(/\n/g, " "));
+    if (dek) fm.push("dek: " + dek);
+    if (cover) fm.push("cover: " + cover);
     if (meta.featured) fm.push("featured: true");
+    if (meta.lead) fm.push("lead: true");
     let target;
     if (isPage) {
       target = join(pagesDir, f.replace(/^page-/, ""));
@@ -300,26 +387,33 @@ async function sync() {
     fm.push("---", "", body);
     writeFileSync(target, fm.join("\n") + "\n", "utf8");
   }
-  console.log("共处理 " + postCount + " 篇文章、" + pageCount + " 个页面，转换 [[链接]] " + linkCount + " 处。");
+  console.log("共处理 " + postCount + " 篇文章、" + readdirSync(pagesDir).filter((x) => x.endsWith(".md")).length + " 个页面，转换 [[链接]] " + linkCount + " 处。");
 
   // 建索引（含正文 HTML）
   const entries = [];
   for (const f of readdirSync(postsDir).filter((x) => x.endsWith(".md"))) {
     const src = readFileSync(join(postsDir, f), "utf8");
     const out = mdToHtml(src);
+    const plain = out.html.replace(/<[^>]+>/g, "");
+    const date = out.meta.date || "1970-01-01";
     entries.push({
       slug: f.replace(/\.md$/, ""),
       title: out.meta.title || f,
-      date: out.meta.date || "1970-01-01",
+      date: date,
+      year: String(date).slice(0, 4),
       tags: out.meta.tags || [],
       summary: out.meta.summary || "",
+      dek: out.meta.dek || "",
       featured: out.meta.featured === true,
+      lead: out.meta.lead === true,
+      cover: out.meta.cover || "",
+      minutes: Math.max(1, Math.round(plain.length / 400)),
       html: out.html
     });
   }
   entries.sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.slug < b.slug ? -1 : 1));
   const indexData = entries.map(function (e) {
-    return { slug: e.slug, title: e.title, date: e.date, tags: e.tags, summary: e.summary, featured: e.featured };
+    return { slug: e.slug, title: e.title, date: e.date, year: e.year, tags: e.tags, summary: e.summary, dek: e.dek, featured: e.featured, lead: e.lead, cover: e.cover, minutes: e.minutes };
   });
   writeFileSync(join(postsDir, "index.json"), JSON.stringify(indexData, null, 2) + "\n", "utf8");
   console.log("文章索引已重建（共 " + entries.length + " 篇）。");

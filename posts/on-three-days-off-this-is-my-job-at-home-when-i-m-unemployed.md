@@ -1,7 +1,7 @@
 ---
 title: 上三休一，这是我失业在家的作息
 date: 2026-01-15
-summary: 2026年1月15日 星期四
+summary: 上三休一，这是我失业在家的作息
 slug: on-three-days-off-this-is-my-job-at-home-when-i-m-unemployed
 ---
 

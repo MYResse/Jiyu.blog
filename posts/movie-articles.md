@@ -2,6 +2,7 @@
 title: 电影文章
 date: 2022-07-27
 summary: 这个内容是我比较感兴趣的一个主题，和大家一起分享自己平常看的书籍和电影。
+cover: https://img1.imgtp.com/2022/07/29/j1TQLUW1.png
 slug: movie-articles
 ---
 

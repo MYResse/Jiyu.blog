@@ -1,7 +1,7 @@
 ---
 title: 用Typeless解锁三个高效学习技巧
 date: 2026-01-31
-summary: 2026年1月31日 星期六
+summary: 用 Typeless 解锁三个高效学习技巧
 slug: unlock-3-efficient-learning-tips-with-typeless
 ---
 

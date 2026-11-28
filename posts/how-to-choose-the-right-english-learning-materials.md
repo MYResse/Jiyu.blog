@@ -1,7 +1,7 @@
 ---
 title: 如何选择合适的英语学习材料
 date: 2025-05-20
-summary: 2025年5月20日 星期二
+summary: 如何选择合适的英语学习材料？
 slug: how-to-choose-the-right-english-learning-materials
 ---
 

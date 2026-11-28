@@ -1,7 +1,7 @@
 ---
 title: 我有很多没有用完的笔和本子
 date: 2026-06-13
-summary: 2026年6月13日 星期六
+summary: 我有很多没有用完的笔和本子
 slug: i-have-a-lot-of-unused-pens-and-notebooks
 ---
 

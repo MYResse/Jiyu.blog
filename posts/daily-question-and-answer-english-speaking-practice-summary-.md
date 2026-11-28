@@ -1,7 +1,7 @@
 ---
 title: 豆包每天自问自答之英语口语练习总结
 date: 2026-01-14
-summary: 2026年1月13日 星期二
+summary: 豆包每天自问自答之英语口语练习总结
 slug: daily-question-and-answer-english-speaking-practice-summary-
 ---
 

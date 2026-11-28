@@ -1,7 +1,7 @@
 ---
 title: 整理完8年的房间，我看到了过去
 date: 2026-01-09
-summary: 2026年1月9日 星期五
+summary: 整理完 8 年的房间，我看到了过去
 slug: after-organizing-the-room-for-8-years-i-saw-the-past
 ---
 

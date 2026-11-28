@@ -1,7 +1,7 @@
 ---
 title: 2025年公众号文章合集
 date: 2026-05-05
-summary: 2026年5月5日 星期二
+summary: 五一假期圆满结束！
 slug: 2025-official-account-article-collection
 ---
 

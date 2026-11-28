@@ -1,7 +1,7 @@
 ---
 title: 《大剑》
 date: 2025-12-11
-summary: 2025年12月17日 星期三
+summary: 《大剑》漫画：
 slug: claymore
 ---
 

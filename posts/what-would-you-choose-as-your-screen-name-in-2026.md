@@ -1,7 +1,7 @@
 ---
 title: 2026年，你会选择什么作为你的网名？
 date: 2026-02-09
-summary: 2026年2月9日 星期一
+summary: 2026年，你会选择什么作为你的网名？
 slug: what-would-you-choose-as-your-screen-name-in-2026
 ---
 

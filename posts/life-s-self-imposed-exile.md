@@ -1,7 +1,7 @@
 ---
 title: 生命的自我放逐
 date: 2026-01-24
-summary: 2026年1月24日 星期六
+summary: 生命的自我放逐
 slug: life-s-self-imposed-exile
 ---
 

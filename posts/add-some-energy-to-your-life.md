@@ -1,7 +1,7 @@
 ---
 title: 给生活补充一些能量
 date: 2025-12-08
-summary: 2025年12月8日 星期一
+summary: ---
 slug: add-some-energy-to-your-life
 ---
 

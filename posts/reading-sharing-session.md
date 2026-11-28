@@ -2,6 +2,7 @@
 title: 阅读分享会
 date: 2022-08-02
 summary: 发现了一次较好的英语阅读分享，可以汇总在这里。
+cover: https://i.bmp.ovh/imgs/2022/08/02/718a41d29cecf5f4.jpg
 slug: reading-sharing-session
 ---
 

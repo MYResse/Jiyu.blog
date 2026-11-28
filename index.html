@@ -4,56 +4,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>纪遇的花 · Jiyu's Flowers</title>
-<meta name="description" content="纪遇的花：网站是花园，网页里的内容是花。记录生活随笔、读书笔记与英语语言学的小天地。">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="纪遇的花：一座慢慢生长的个人花园。写生活、读书、语言，也写还没想清楚的事。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="page-home">
 <div class="layout">
   <header class="topbar" id="site-topbar"></header>
   <main class="main">
     <div class="main-inner">
 
-      <section class="hero">
-        <div class="home-name"><h1>纪遇的花</h1><span class="home-dot" title="花园营业中"></span></div>
-        <div class="home-en">Jiyu's Flowers</div>
-        <div class="home-introduction">
-          <p>「纪遇的花园」是这座网站的名字——网站是花园，网页里的内容是花。</p>
-          <p>这里种着我的生活随笔、读书笔记，和一点点语言学的好奇心。慢慢写，慢慢长。</p>
+      <header class="masthead">
+        <div class="masthead-main">
+          <p class="masthead-kicker"><span id="issue-line">正在装订</span></p>
+          <h1 class="masthead-title">纪遇的花</h1>
+          <p class="masthead-en">Jiyu's Flowers</p>
         </div>
-        <div class="hero-count" id="hero-count">正在统计……</div>
+        <div class="masthead-side">
+          <p class="masthead-sub">网站是花园，网页里的内容是花。这里不赶时间，只把想到的事慢慢写下来。</p>
+          <p class="masthead-meta">
+            <span id="meta-total">…</span>
+            <span id="meta-span">…</span>
+            <span id="meta-latest">…</span>
+          </p>
+        </div>
+      </header>
+
+      <section class="lead" id="lead" aria-label="本期主文"></section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>近作</h2>
+          <a class="section-more" href="/archives">全部文章</a>
+        </div>
+        <ol class="recent" id="recent"><li class="placeholder">正在加载……</li></ol>
+      </section>
+
+      <section class="section" id="plates-section" hidden>
+        <div class="section-head">
+          <h2>图版</h2>
+          <span class="section-more">文章带来的图</span>
+        </div>
+        <div class="plates" id="plates"></div>
       </section>
 
       <section class="section">
-        <div class="section-header">
-          <span class="section-tag"><span class="section-tag-index">01</span><span class="section-tag-label">精选 · 正在盛开</span></span>
-          <a class="view-all" href="archives">全部文章 →</a>
+        <div class="section-head">
+          <h2>年表</h2>
+          <a class="section-more" href="/archives">按年份读</a>
         </div>
-        <div class="card-grid" id="featured-grid"><p class="placeholder">正在加载……</p></div>
+        <ul class="years" id="years"><li class="placeholder">正在整理……</li></ul>
       </section>
 
-      <section class="section">
-        <div class="section-header">
-          <span class="section-tag"><span class="section-tag-index">02</span><span class="section-tag-label">最近更新</span></span>
-          <a class="view-all" href="archives">归档 →</a>
+      <section class="duo">
+        <div class="duo-col">
+          <h2>在场</h2>
+          <p class="duo-lead">我正在做的事，和我做事的方式。</p>
+          <ul class="duo-list">
+            <li><span>一</span>把散在各处的旧文章，一篇篇搬进这座花园。</li>
+            <li><span>二</span>整理 Obsidian 里的卡片，让旧笔记重新连起来。</li>
+            <li><span>三</span>学英语，也学着把「怎么学」写清楚。</li>
+          </ul>
+          <a class="duo-more" href="/now">看完整的一页 →</a>
         </div>
-        <ul class="post-list" id="post-list"><li class="placeholder">正在加载……</li></ul>
+        <div class="duo-col">
+          <h2>碎片</h2>
+          <div id="sparks"><p class="placeholder">正在加载……</p></div>
+          <a class="duo-more" href="/talk">更多碎片 →</a>
+        </div>
       </section>
 
-      <section class="section">
-        <div class="section-header">
-          <span class="section-tag"><span class="section-tag-index">03</span><span class="section-tag-label">Sparks · 随想</span></span>
-        </div>
-        <div id="sparks"><p class="placeholder">正在加载……</p></div>
-      </section>
       <footer class="site-footer" id="site-footer"></footer>
     </div>
   </main>
 </div>
 
-<script src="js/common.js"></script>
-<script src="js/app.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/app.js"></script>
 </body>
 </html>

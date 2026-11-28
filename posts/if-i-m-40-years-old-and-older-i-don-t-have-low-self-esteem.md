@@ -1,7 +1,7 @@
 ---
 title: 假如我四十岁“年长有为”不自卑
 date: 2026-06-21
-summary: 2026年6月21日 星期日
+summary: 现在是 6 月 21 日晚，刚洗完澡，脑海里有一些想法。
 slug: if-i-m-40-years-old-and-older-i-don-t-have-low-self-esteem
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 关于AI，我所能想到的事
 date: 2025-03-18
-summary: 2025年3月24日 星期一
+summary: 文章链接：关于AI，我所知道的事
 slug: what-i-can-think-of-about-ai
 ---
 

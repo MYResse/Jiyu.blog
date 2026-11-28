@@ -1,7 +1,7 @@
 ---
 title: 有钱不赚王八蛋
 date: 2026-01-06
-summary: 2026年1月6日 星期二
+summary: ---
 slug: wealthy-undeserved-bastards
 ---
 

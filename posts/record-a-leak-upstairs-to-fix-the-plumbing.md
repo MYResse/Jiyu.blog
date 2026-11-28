@@ -1,7 +1,7 @@
 ---
 title: 记录一次楼上漏水修水管事情
 date: 2026-03-15
-summary: 2026年3月15日 星期日：记录一次楼上漏水修水管事情
+summary: 今天是周日，原本我今天可以把之前提到的整理房间给全部做完，但中间出了一个事情，也就是今天要写的事情。
 slug: record-a-leak-upstairs-to-fix-the-plumbing
 ---
 

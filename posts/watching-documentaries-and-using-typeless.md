@@ -1,7 +1,7 @@
 ---
 title: 看纪录片和使用 Typeless 一些感想
 date: 2026-01-28
-summary: 2026年1月28日 星期三：看纪录片和使用 Typeless 一些感想
+summary: 今天这篇文章是由我的好朋友 DC 推荐的 Typeless 软件，通过语音输入来展示打出的字。
 slug: watching-documentaries-and-using-typeless
 ---
 

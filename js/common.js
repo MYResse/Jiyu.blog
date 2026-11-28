@@ -1,10 +1,10 @@
 (function () {
   var THEME_KEY = "blog-theme";
-  var theme = localStorage.getItem(THEME_KEY) || "light";
+  var theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", theme);
 
   function escapeHtml(s) {
-    return String(s)
+    return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -12,49 +12,53 @@
   }
   window.escapeHtml = escapeHtml;
 
+  var NAV = [
+    { href: "/archives", file: "archives", label: "年表" },
+    { href: "/now", file: "now", label: "在场" },
+    { href: "/about", file: "about", label: "关于" },
+    { href: "/talk", file: "talk", label: "碎片" }
+  ];
+
+  function currentFile() {
+    var f = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    return f.replace(/\.html$/, "");
+  }
+
   function renderTopbar() {
     var el = document.getElementById("site-topbar");
     if (!el) return;
-    var path = location.pathname;
-    var file = path.split("/").pop() || "";
-    var nav = [
-      { href: "/", label: "首页", active: file === "" || file === "index.html" },
-      { href: "archives", label: "归档", active: file === "archives" },
-      { href: "now", label: "Now", active: file === "now" },
-      { href: "about", label: "关于", active: file === "about" },
-      { href: "discover", label: "发现", active: file === "discover" }
-    ];
-    var links = nav.map(function (n) {
-      return '<a class="' + (n.active ? "active" : "") + '" href="' + n.href + '">' + n.label + "</a>";
+    var cur = currentFile();
+    var links = NAV.map(function (n) {
+      return '<a class="' + (n.file === cur ? "active" : "") + '" href="' + n.href + '">' + n.label + "</a>";
     }).join("");
     el.innerHTML =
       '<div class="topbar-inner">' +
-      '<div class="tb-brand"><a class="brand" href="/">纪遇的花</a><div class="brand-en">Jiyu\'s Flowers</div></div>' +
-      '<nav class="tb-nav">' + links + "</nav>" +
-      '<div class="tb-right">' +
-      '<button class="theme-btn" id="theme-btn" type="button" title="切换深色 / 浅色模式">' + (theme === "dark" ? "☀" : "☾") + "</button>" +
-      '<div class="tb-profile">' +
-      '<img class="profile-avatar" src="/avatar.svg" alt="纪遇的头像">' +
-      '<div class="tb-profile-text"><div class="profile-name">纪遇</div><div class="profile-bio">网站是花园，网页里的内容是花</div></div>' +
-      "</div></div></div>";
-    document.getElementById("theme-btn").addEventListener("click", function () {
-      theme = theme === "dark" ? "light" : "dark";
-      localStorage.setItem(THEME_KEY, theme);
-      document.documentElement.setAttribute("data-theme", theme);
-      var btn = document.getElementById("theme-btn");
-      if (btn) btn.textContent = theme === "dark" ? "☀" : "☾";
-    });
+      '<div class="tb-brand"><a class="brand" href="/">纪遇的花</a><span class="brand-en">Jiyu\'s Flowers</span></div>' +
+      '<nav class="tb-nav" aria-label="栏目">' + links + "</nav>" +
+      '<div class="tb-right"><button class="theme-btn" id="theme-btn" type="button" title="切换深色 / 浅色模式" aria-label="切换深色模式">' +
+      (theme === "dark" ? "☀" : "☾") +
+      "</button></div>" +
+      "</div>";
+    var btn = document.getElementById("theme-btn");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, theme);
+        document.documentElement.setAttribute("data-theme", theme);
+        btn.textContent = theme === "dark" ? "☀" : "☾";
+      });
+    }
   }
 
   function renderFooter() {
     var el = document.getElementById("site-footer");
     if (!el) return;
+    var y = new Date().getFullYear();
     el.innerHTML =
-      '<div class="footer-info">' +
-      "<p>「纪遇的花园」是这座网站的名字——网站是花园，网页里的内容是花。本站由 GitHub Pages 免费托管。</p>" +
-      '<p><a href="archives">归档</a> · <a href="now">Now</a> · <a href="about">关于</a> · <a href="discover">发现</a></p>' +
-      "</div>" +
-      '<p class="footer-copy">© ' + new Date().getFullYear() + " 纪遇的花 · 开在花园里的文字</p>";
+      '<p class="footer-copy">© ' + y + ' 纪遇的花 · 网站是花园，网页里的内容是花。</p>' +
+      '<nav class="footer-nav" aria-label="页脚">' +
+      '<a href="/archives">年表</a><a href="/now">在场</a><a href="/about">关于</a><a href="/talk">碎片</a>' +
+      "</nav>";
   }
 
   renderTopbar();

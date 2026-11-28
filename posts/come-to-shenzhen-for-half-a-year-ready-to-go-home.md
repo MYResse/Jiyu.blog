@@ -1,7 +1,7 @@
 ---
 title: 来深圳半年，准备回家了
 date: 2025-12-22
-summary: 2025年12月22日 星期一
+summary: 来深圳半年，准备回家了
 slug: come-to-shenzhen-for-half-a-year-ready-to-go-home
 ---
 

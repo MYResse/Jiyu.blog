@@ -1,7 +1,7 @@
 ---
 title: 我放弃了玩鸣潮，尽管它很优秀
 date: 2026-05-12
-summary: 2026年5月12日 星期二
+summary: 我放弃了玩鸣潮，尽管它很优秀
 slug: i-gave-up-on-the-tidal-wave-even-though-it-was-excellent
 ---
 

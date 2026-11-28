@@ -1,7 +1,7 @@
 ---
 title: 2025年是找工作是最难的一年
 date: 2025-12-10
-summary: 2025年12月10日 星期三
+summary: 2025 年是找工作是最难的一年
 slug: 2025-is-the-hardest-year-to-find-a-job
 ---
 

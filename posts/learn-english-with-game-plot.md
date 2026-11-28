@@ -1,7 +1,7 @@
 ---
 title: 利用游戏剧情学习英语
 date: 2025-04-03
-summary: 2025年4月8日 星期二
+summary: 文章发表：利用游戏剧情文本学习英语
 slug: learn-english-with-game-plot
 ---
 

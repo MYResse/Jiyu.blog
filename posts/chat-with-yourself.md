@@ -1,7 +1,7 @@
 ---
 title: 和自己聊聊天
 date: 2025-12-18
-summary: 2025年12月18日 星期四
+summary: ---
 slug: chat-with-yourself
 ---
 

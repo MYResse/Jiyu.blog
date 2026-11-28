@@ -1,7 +1,7 @@
 ---
 title: 推荐两个电脑上电子书软件
 date: 2026-01-20
-summary: 2026年1月20日 星期二
+summary: 推荐两个电脑上电子书阅读软件
 slug: recommended-e-book-software-on-two-computers
 ---
 

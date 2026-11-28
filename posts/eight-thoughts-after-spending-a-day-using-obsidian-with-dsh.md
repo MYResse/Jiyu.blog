@@ -1,7 +1,9 @@
 ---
 title: 用DSH玩了一天的Obsidian，我的8个思考
 date: 2026-11-22
-summary: 2026年11月22日 星期日
+summary: 把 Obsidian 交给 DSH 玩了一天，留下八条关于工具、笔记与人的体会。
+dek: 把 Obsidian 交给 DSH 玩了一天，留下八条关于工具、笔记与人的体会。
+cover: https://cdn.pixabay.com/photo/2024/02/26/09/17/synthetic-8597464_1280.jpg
 slug: eight-thoughts-after-spending-a-day-using-obsidian-with-dsh
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 2024年公众号文章合集
 date: 2026-02-12
-summary: 2026年2月12日 星期四
+summary: 本来打算这篇文章明天发，因为我印象中微信公众号一天只有一次发表的机会。
 slug: 2024-official-account-article-collection
 ---
 

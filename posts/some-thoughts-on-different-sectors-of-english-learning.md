@@ -1,7 +1,7 @@
 ---
 title: 英语学习不同板块的一些思考
 date: 2025-12-14
-summary: 2025年12月14日 星期日
+summary: ---
 slug: some-thoughts-on-different-sectors-of-english-learning
 ---
 

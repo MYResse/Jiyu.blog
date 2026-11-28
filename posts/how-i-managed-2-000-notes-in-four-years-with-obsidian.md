@@ -1,7 +1,7 @@
 ---
 title: 使用Obsidian四年我是怎么管理2000条笔记的
 date: 2025-03-16
-summary: 2025年3月16日 星期日
+summary: 前些天整理 Obsidian 笔记，大约有 2000 条，这并不算很多，也算是自己从 2021 年开始就已经记录，到现在也快四年…
 featured: true
 slug: how-i-managed-2-000-notes-in-four-years-with-obsidian
 ---

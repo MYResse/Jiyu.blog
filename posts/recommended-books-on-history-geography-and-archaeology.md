@@ -1,7 +1,7 @@
 ---
 title: 历史学、地理学和考古学书籍推荐
 date: 2025-04-18
-summary: 2025年4月18日 星期五
+summary: 这个是我在大华文章学到的一个选书Prompt，尝试了一下感觉很不错。
 slug: recommended-books-on-history-geography-and-archaeology
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 做菜原理
 date: 2025-04-21
-summary: 2025年4月21日 星期一
+summary: 我平常喜欢看一些做菜视频，很多视频里面步骤讲得很详细，操作起来很方便。
 slug: how-cooking-works
 ---
 

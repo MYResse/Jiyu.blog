@@ -1,7 +1,7 @@
 ---
 title: 春节后怎么快速恢复状态
 date: 2026-02-22
-summary: 2026年2月22日 星期日
+summary: 春节后怎么快速恢复状态
 slug: how-to-recover-quickly-after-the-spring-festival
 ---
 

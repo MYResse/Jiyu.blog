@@ -1,7 +1,7 @@
 ---
 title: 因为懂得，所以慈悲
 date: 2025-12-23
-summary: 2025年12月23日 星期二
+summary: 复盘：
 slug: because-of-knowing-so-compassion
 ---
 

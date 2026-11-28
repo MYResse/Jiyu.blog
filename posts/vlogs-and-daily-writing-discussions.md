@@ -1,7 +1,7 @@
 ---
 title: Vlog 与日常写作讨论
 date: 2026-09-16
-summary: 2026年9月16日 星期三
+summary: Vlog 与日常写作讨论
 slug: vlogs-and-daily-writing-discussions
 ---
 

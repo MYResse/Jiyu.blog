@@ -1,7 +1,7 @@
 ---
 title: 10年后，这个世界会更好吗 人文十问
 date: 2026-05-03
-summary: 2026年5月3日 星期日
+summary: 这10个问题原本是 B 站4月份的一个活动，叫“人文十问”。
 slug: will-the-world-be-better-in-ten-years
 ---
 

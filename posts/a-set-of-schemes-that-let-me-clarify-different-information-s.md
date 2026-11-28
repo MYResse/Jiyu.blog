@@ -1,7 +1,7 @@
 ---
 title: 一套让我厘清各个领域不同信息搜索归纳整理方案
 date: 2026-02-08
-summary: 2026年2月8日 星期日
+summary: 一套让我厘清各个领域不同信息管理方案
 slug: a-set-of-schemes-that-let-me-clarify-different-information-s
 ---
 

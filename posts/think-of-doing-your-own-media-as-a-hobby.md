@@ -1,7 +1,7 @@
 ---
 title: 把做自媒体当成一个爱好
 date: 2026-01-25
-summary: 2026年1月25日 星期日
+summary: 把做自媒体当成一个爱好
 slug: think-of-doing-your-own-media-as-a-hobby
 ---
 

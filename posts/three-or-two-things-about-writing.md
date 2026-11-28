@@ -1,7 +1,7 @@
 ---
 title: 写作的三两事
 date: 2022-05-07
-summary: 2022-05-07
+summary: 文章链接：传统写作的两三事
 slug: three-or-two-things-about-writing
 ---
 
