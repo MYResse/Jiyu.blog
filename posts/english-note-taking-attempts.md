@@ -1,11 +1,11 @@
 ---
 title: 英语笔记尝试
 date: 2023-03-04
-summary: Reference：2023-03-04
+summary: Reference：2023年3月报告
 slug: english-note-taking-attempts
 ---
 
-**Reference：**2023-03-04
+**Reference：**2023年3月报告
 - [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 
 > 声明：因为本人目前只会英语，所以常常以英语为例。但是，这个思路完全可以用于学习其他语言。

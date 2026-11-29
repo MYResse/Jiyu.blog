@@ -1,11 +1,11 @@
 ---
 title: 团结就是力量
 date: 2023-03-07
-summary: Reference：2023-03-07
+summary: Reference：2023年3月报告
 slug: unity-is-strength
 ---
 
-**Reference：**2023-03-07
+**Reference：**2023年3月报告
 - [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 - [A comment article on collective honor (qq.com)](https://mp.weixin.qq.com/s/kFemVDSKbji9euMpKAQSWA)
 
