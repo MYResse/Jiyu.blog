@@ -1,11 +1,11 @@
 ---
 title: 浏览器使用微习惯 上篇
 date: 2023-02-23
-summary: Reference：2023-01-29
+summary: Reference：2023年1月报告
 slug: browser-usage-microhabits-part-1
 ---
 
-**Reference：**2023-01-29
+**Reference：**2023年1月报告
 - [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 
 > 注：本文中的 Notion 和其他类似于 Notion 的笔记思路是一样的，你也可以用Wolai，息流等其他工具来做这个事情。
