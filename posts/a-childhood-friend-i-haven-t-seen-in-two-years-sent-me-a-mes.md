@@ -2,10 +2,13 @@
 title: 两年没见的发小发消息想和我聊聊
 date: 2026-11-28
 summary: 这周五凌晨四点时，发小发消息和我说想聊聊。我想着下一时半会说不出来什么，就想等着周六中午再打电话。
+cover: https://cdn.pixabay.com/photo/2026/11/29/07/39/07-39-48-4_1280.png
 slug: a-childhood-friend-i-haven-t-seen-in-two-years-sent-me-a-mes
 ---
 
-2026年11月29日 星期日
+![07-39-48-4_1280.png (1280×720)](https://cdn.pixabay.com/photo/2026/11/29/07/39/07-39-48-4_1280.png)
+
+2026年11月29日* 星期日
 
 公众号：[两年没见的发小发消息想和我聊聊](https://mp.weixin.qq.com/s/fI4wS8ToQ64bqj7uDFAc7w) 
 
