@@ -1,11 +1,11 @@
 ---
 title: 一份月份视图，让自己触摸着生活
 date: 2023-04-04
-summary: Reference：2023-04-04
+summary: Reference：2023年4月报告
 slug: a-month-view-to-allow-yourself-to-touch-life
 ---
 
-**Reference：**2023-04-04
+**Reference：**2023年4月报告
 
 - **排版器：** [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 - **文章链接：** [一份月份视图，让自己触摸着生活 (qq.com)](https://mp.weixin.qq.com/s/gR2jaa77bdKH13peFNodjg)

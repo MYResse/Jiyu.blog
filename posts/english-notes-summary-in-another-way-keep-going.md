@@ -1,11 +1,11 @@
 ---
 title: 英语笔记小结 换一种方式继续前进
 date: 2023-04-04
-summary: Reference：2023-04-04
+summary: Reference：2023年4月报告
 slug: english-notes-summary-in-another-way-keep-going
 ---
 
-**Reference：**2023-04-04
+**Reference：**2023年4月报告
 
 - **排版器：** [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 - **文章链接：** [英语笔记小结 | 换一种方式继续前进 (qq.com)](https://mp.weixin.qq.com/s/XA5C3QgTbsr9JzPAmsQJdg)
