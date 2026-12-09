@@ -1,11 +1,11 @@
 ---
 title: INKP 搭建PKM系统 上篇
 date: 2023-05-22
-summary: Reference：2023-05-22
+summary: Reference：2023年5月报告
 slug: inkp-build-pkm-system-prev
 ---
 
-**Reference：**2023-05-22
+**Reference：**2023年5月报告
 - **排版器：** [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 - **文章链接：** [理解笔记，从头搭建你的PKM系统 | 上篇 (qq.com)](https://mp.weixin.qq.com/s/cxfuBq6ourxWNsCe69EkGA)
 
