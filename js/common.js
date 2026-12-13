@@ -16,7 +16,8 @@
     { href: "/archives", file: "archives", label: "年表" },
     { href: "/now", file: "now", label: "在场" },
     { href: "/about", file: "about", label: "关于" },
-    { href: "/talk", file: "talk", label: "碎片" }
+    { href: "/talk", file: "talk", label: "碎片" },
+    { href: "/links", file: "links", label: "友链" }
   ];
 
   function currentFile() {
@@ -57,7 +58,7 @@
     el.innerHTML =
       '<p class="footer-copy">© ' + y + ' 纪遇的花 · 网站是花园，网页里的内容是花。</p>' +
       '<nav class="footer-nav" aria-label="页脚">' +
-      '<a href="/archives">年表</a><a href="/now">在场</a><a href="/about">关于</a><a href="/talk">碎片</a>' +
+      '<a href="/archives">年表</a><a href="/now">在场</a><a href="/about">关于</a><a href="/talk">碎片</a><a href="/links">友链</a>' +
       "</nav>";
   }
 

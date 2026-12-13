@@ -47,7 +47,7 @@ published: true            # false = 不发布
 
 - `index.html` —— 首页（刊头 / 主文 / 图版 / 碎片 / 在场 7·项目 3 / 最近三年）
 - `archives.html` —— 年表，按年份列出全部文章
-- `pages/about.md`、`pages/now.md` —— 关于、在场（Markdown，脚本渲染成 about.html / now.html）
+- `pages/about.md`、`pages/now.md`、`pages/links.md` —— 关于、在场、友链（Markdown，脚本渲染成 about.html / now.html / links.html）
 - `talk.html` —— 碎片页，内容来自 `sparks.json`
 - `css/style.css` —— 全站样式（v6 纸上刊物）
 - `js/common.js` —— 顶栏与页脚；`js/app.js` —— 首页；`js/archives.js` —— 年表；`js/talk.js` —— 碎片
