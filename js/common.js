@@ -23,7 +23,7 @@
 
   function currentFile() {
     var path = (location.pathname || "/").toLowerCase();
-    if (path.indexOf("/note/") === 0) return "notes";
+    if (path.indexOf("/note/") === 0 || path.indexOf("/tag/") === 0) return "notes";
     var f = (path.split("/").pop() || "index.html");
     return f.replace(/\.html$/, "");
   }

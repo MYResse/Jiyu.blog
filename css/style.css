@@ -718,7 +718,31 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
   letter-spacing: 0.12em;
   color: var(--muted);
 }
+.notes-meta a { color: var(--muted); transition: color 0.15s ease; }
+.notes-meta a:hover { color: var(--accent); }
 .page-notes .article-top { max-width: none; margin-left: 0; }
+.notes-issue { padding-top: 2.4rem; }
+.notes-issue + .notes-issue { margin-top: 0.4rem; border-top: 1px solid var(--rule-2); }
+.notes-issue-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+}
+.notes-issue-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.notes-issue-count {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
 .note-entry {
   display: grid;
   grid-template-columns: 8.5rem minmax(0, 1fr);
@@ -727,6 +751,7 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
   border-bottom: 1px solid var(--rule);
 }
 .note-entry:last-child { border-bottom: 0; }
+.notes-issue .note-entry { padding-top: 2.7rem; }
 .note-entry-side { padding-top: 0.45rem; }
 .note-entry-date {
   display: block;
@@ -761,6 +786,21 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
 }
 .note-entry-title a { transition: color 0.15s ease; }
 .note-entry-title a:hover { color: var(--accent); }
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  margin: 0.85rem 0 0;
+}
+.note-tag {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  transition: color 0.15s ease;
+}
+.note-tag:hover { color: var(--ink); }
+.note-article .note-tags { margin-top: 1.05rem; }
 .note-entry-dek {
   margin: 0.95rem 0 0;
   font-size: 1rem;
@@ -903,6 +943,9 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
   .notes-head { padding: 2rem 0 1.5rem; }
   .notes-head-row { grid-template-columns: 1fr; gap: 1rem; align-items: start; }
   .notes-intro { justify-self: start; max-width: none; margin-bottom: 0; font-size: 0.98rem; }
+  .notes-issue { padding-top: 1.8rem; }
+  .notes-issue-head { padding-bottom: 0.7rem; }
+  .notes-issue .note-entry { padding: 2rem 0 2.2rem; }
   .note-entry { grid-template-columns: 1fr; gap: 1rem; padding: 2.2rem 0 2.4rem; }
   .note-entry-side { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.65rem; padding-top: 0; }
   .note-entry-weekday { margin-top: 0; }

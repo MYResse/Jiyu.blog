@@ -1,18 +1,24 @@
 [
   {
-    "slug": "essay-for-december-2026",
-    "title": "随笔2026年12月份",
+    "slug": "self-accusation-and-self-proof",
+    "title": "自罪自证",
     "date": "2026-12-19",
-    "summary": "【文学想法】",
-    "dek": "",
-    "minutes": 4
+    "tags": [
+      "文学想法"
+    ],
+    "issue": "2026年12月",
+    "summary": "有时，一个人会替自己写下一份有罪的证明，哪怕那并不是他的罪。要解开它，或许只需要另一个人说一句：这不是你的罪。",
+    "dek": "有时，一个人会替自己写下一份有罪的证明，哪怕那并不是他的罪。要解开它，或许只需要另一个人说一句：这不是你的罪。",
+    "minutes": 1
   },
   {
-    "slug": "untitled",
-    "title": "未命名",
-    "date": "2026-12-19",
-    "summary": "",
-    "dek": "",
-    "minutes": 1
+    "slug": "melancholy-youth-writing-notes",
+    "title": "忧郁的少年创作随笔",
+    "date": "2026-12-18",
+    "tags": [],
+    "issue": "2026年12月",
+    "summary": "想写一个忧郁的少年，落笔时却发现自己写的，其实是中年。",
+    "dek": "想写一个忧郁的少年，落笔时却发现自己写的，其实是中年。",
+    "minutes": 2
   }
 ]

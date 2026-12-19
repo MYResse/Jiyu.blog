@@ -2,7 +2,7 @@
 // 产物：
 //   posts/<slug>.md   —— 规范化文章源
 //   post/<slug>.html  —— 每篇文章的静态网页（网址 /post/<slug>，无需 ?slug=）
-//   随笔（写作库/随笔/*.md）→ note-src/<slug>.md、note/<slug>.html、notes.html、notes.json
+//   随笔（月度文件里的每个一级标题）→ note-src/<slug>.md、note/<slug>.html、tag/<slug>.html、notes.html、notes.json
 //   <name>.html       —— 独立页面（/about /now /discover）
 //   posts/index.json  —— 首页与归档的列表数据
 // 规则：普通 .md → 文章；page- 开头 → 页面；_ 开头忽略；published: false 跳过
@@ -20,6 +20,7 @@ const noteSrcDir = join(root, "note-src");
 const noteHtmlDir = join(root, "note");
 const notesDataPath = join(root, "notes.json");
 const notesIndexPath = join(root, "notes.html");
+const tagHtmlDir = join(root, "tag");
 const configPath = join(root, "publish-config.json");
 const tokenPath = join(root, ".publish-token.txt");
 const slugsPath = join(root, "slugs.json");
@@ -27,7 +28,7 @@ const deksPath = join(root, "deks.json");
 const dryRun = process.argv.includes("--dry-run");
 const SITE_NAME = "纪遇的花";
 const SITE_URL = "https://jiyusflowers.com";
-const ASSET_VERSION = "20261219a";
+const ASSET_VERSION = "20261219b";
 
 console.log("==========================================");
 console.log("  纪遇的花 · 一键发布");
@@ -39,10 +40,10 @@ if (existsSync(configPath)) {
 }
 const sourceDir = String(config.sourceDir || "").replace(/\\/g, "/");
 const notesDir = String(config.notesDir || join(sourceDir, "..", "随笔")).replace(/\\/g, "/");
-// 独立页面（关于 / 在场 / 碎片）的来源：blog = 直接改本目录下的 pages/*.md；
-// vault = 继续从 Obsidian 写作库的 page-*.md 同步（旧行为）
-const pagesFrom = String(config.pagesFrom || "blog").toLowerCase();
-console.log(pagesFrom === "vault" ? "页面来源：Obsidian 写作库的 page-*.md" : "页面来源：本目录 pages/（写作库的 page-*.md 不参与）");
+const cardsDir = String(config.cardsDir || join(sourceDir, "..", "纪遇的花")).replace(/\\/g, "/");
+// 独立页面（关于 / 在场 / 发现 / 友链）默认从 Obsidian 的「纪遇的花」文件夹读取 page-*.md
+const pagesFrom = String(config.pagesFrom || "cards").toLowerCase();
+console.log(pagesFrom === "blog" ? "页面来源：本目录 pages/" : "页面来源：Obsidian「纪遇的花」的 page-*.md");
 if (!sourceDir || !existsSync(sourceDir)) {
   console.log("");
   console.log("【首次使用】请先配置 Obsidian 写作库路径（编辑 " + configPath + "）。");
@@ -323,12 +324,86 @@ function renderPageHtml(name, meta, html) {
 }
 
 // ================= 随笔 =================
+function parseNoteDate(line) {
+  const s = String(line || "").trim();
+  let m = s.match(/^(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*(?:星期|周)[一二三四五六日天])?$/);
+  if (!m) m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+  if (!m) return "";
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return "";
+  return y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+}
+function parseNoteTagLine(line) {
+  const s = String(line || "").trim();
+  if (!s) return [];
+  const parts = s.match(/【[^】\n]+】/g);
+  if (!parts) return [];
+  if (s.replace(/【[^】\n]+】/g, "").trim() !== "") return [];
+  return parts.map(function (x) { return x.slice(1, -1).trim(); }).filter(Boolean);
+}
+// 一个月份文件可以包含多条随笔：每个一级标题是一条。
+function splitNoteIssue(raw) {
+  const src = String(raw || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/, "");
+  const lines = src.split("\n");
+  const sections = [];
+  let current = null, inFence = false;
+  for (const line of lines) {
+    if (/^```/.test(line.trim())) inFence = !inFence;
+    const h = !inFence && line.match(/^#\s+(.+?)\s*$/);
+    if (h) {
+      if (current) sections.push(current);
+      current = { title: h[1].replace(/\s+#+\s*$/, "").trim(), lines: [] };
+    } else if (current) {
+      current.lines.push(line);
+    }
+  }
+  if (current) sections.push(current);
+  return sections.map(function (sec) {
+    let date = "", tags = [], i = 0;
+    while (i < sec.lines.length) {
+      const t = sec.lines[i].trim();
+      if (!t) { i++; continue; }
+      if (!date) {
+        const d = parseNoteDate(t);
+        if (d) { date = d; i++; continue; }
+      }
+      const tt = parseNoteTagLine(t);
+      if (tt.length) {
+        tt.forEach(function (x) { if (tags.indexOf(x) === -1) tags.push(x); });
+        i++;
+        continue;
+      }
+      break;
+    }
+    return { title: sec.title, date: date, tags: tags, body: sec.lines.slice(i).join("\n").trim() };
+  });
+}
+function issueLabelFromFile(base) {
+  const s = String(base || "").replace(/^随笔[\s_\-]*/, "").replace(/份$/, "").trim();
+  return s || base || "随笔";
+}
+function issueAnchorFromLabel(label, fallback) {
+  const m = String(label || "").match(/^(\d{4})\s*年\s*(\d{1,2})\s*月$/);
+  return m ? "issue-" + m[1] + "-" + String(m[2]).padStart(2, "0") : "issue-" + shortHash(String(fallback || label || "issue"), 6);
+}
+function noteTagHref(tag) {
+  const slug = slugsCache["标签/" + tag] || "tag-" + shortHash(tag, 6);
+  return "/tag/" + encodeURIComponent(slug);
+}
+function renderNoteTags(entry) {
+  if (!entry.tags || !entry.tags.length) return "";
+  return '<p class="note-tags">' + entry.tags.map(function (tag) {
+    return '<a class="note-tag" href="' + noteTagHref(tag) + '">【' + escapeHtml(tag) + '】</a>';
+  }).join("") + "</p>";
+}
 function renderNoteHtml(entry, prev, next) {
   const title = entry.title || "随笔";
   const date = entry.date || "";
   const minutes = entry.minutes || 1;
   const desc = entry.dek || entry.summary || "";
   const url = SITE_URL + "/note/" + encodeURIComponent(entry.slug);
+  const kicker = [entry.issue, fmtDate(date), "约 " + minutes + " 分钟"].filter(Boolean).join(" · ");
   const cover = entry.cover
     ? '<figure class="article-cover"><img src="' + escapeHtml(entry.cover) + '" alt="' + escapeHtml(title) + '"></figure>'
     : "";
@@ -344,8 +419,9 @@ function renderNoteHtml(entry, prev, next) {
     '<div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><a class="crumb" href="/notes">随笔</a><span class="crumb-sep">/</span><span class="crumb-cur">' + escapeHtml(title) + "</span></div>" +
     cover +
     '<header class="article-head note-head">' +
-    '<p class="kicker">随笔 · ' + escapeHtml(fmtDate(date)) + " · 约 " + minutes + " 分钟</p>" +
+    '<p class="kicker">' + escapeHtml(kicker) + "</p>" +
     '<h1 class="article-title">' + escapeHtml(title) + "</h1>" +
+    renderNoteTags(entry) +
     dek +
     "</header>" +
     '<div class="article-body post-content note-body">' + prepareBody(entry.html, entry.cover || "", entry.date) + "</div>" +
@@ -355,28 +431,49 @@ function renderNoteHtml(entry, prev, next) {
     "</article>" + pageFoot;
 }
 
+function renderNoteCard(entry) {
+  const href = "/note/" + encodeURIComponent(entry.slug);
+  return '<article class="note-entry" id="note-' + escapeHtml(entry.slug) + '">' +
+    '<header class="note-entry-side">' +
+    '<time class="note-entry-date" datetime="' + escapeHtml(entry.date) + '">' + escapeHtml(fmtDate(entry.date)) + "</time>" +
+    '<span class="note-entry-weekday">' + escapeHtml(fmtWeekday(entry.date)) + "</span>" +
+    '<span class="note-entry-mark" aria-hidden="true"></span>' +
+    "</header>" +
+    '<div class="note-entry-main">' +
+    '<h2 class="note-entry-title"><a href="' + href + '">' + escapeHtml(entry.title) + "</a></h2>" +
+    renderNoteTags(entry) +
+    (entry.dek ? '<p class="note-entry-dek">' + escapeHtml(entry.dek) + "</p>" : "") +
+    '<div class="article-body note-entry-body">' + prepareBody(entry.html, entry.cover || "", entry.date) + "</div>" +
+    '<footer class="note-entry-foot"><span>约 ' + entry.minutes + ' 分钟</span><a class="note-permalink" href="' + href + '">打开这篇随笔 <span aria-hidden="true">→</span></a></footer>' +
+    "</div></article>";
+}
+
+function renderNotesByIssueHtml(entries) {
+  const groups = [];
+  const byAnchor = {};
+  entries.forEach(function (entry) {
+    const anchor = entry.issueAnchor || issueAnchorFromLabel(entry.issue, entry.slug);
+    if (!byAnchor[anchor]) {
+      byAnchor[anchor] = { anchor: anchor, label: entry.issue || "随笔", entries: [] };
+      groups.push(byAnchor[anchor]);
+    }
+    byAnchor[anchor].entries.push(entry);
+  });
+  return groups.map(function (group) {
+    return '<section class="notes-issue" id="' + escapeHtml(group.anchor) + '">' +
+      '<header class="notes-issue-head"><h2 class="notes-issue-title">' + escapeHtml(group.label) + "</h2>" +
+      '<span class="notes-issue-count">' + group.entries.length + " 篇</span></header>" +
+      group.entries.map(renderNoteCard).join("") +
+      "</section>";
+  }).join("");
+}
+
 function renderNotesIndexHtml(entries) {
   const intro = "比碎片完整一点，比长文轻一点。路上想到的，先在这里落下来。";
   const desc = "纪遇的花 · 随笔：" + intro;
   const latest = entries.length ? entries[0].date : "";
   const stats = entries.length ? "共 " + entries.length + " 篇 · 最近更新 " + fmtDate(latest) : "还没有随笔";
-  const cards = entries.length
-    ? entries.map(function (entry) {
-      const href = "/note/" + encodeURIComponent(entry.slug);
-      return '<article class="note-entry" id="note-' + escapeHtml(entry.slug) + '">' +
-        '<header class="note-entry-side">' +
-        '<time class="note-entry-date" datetime="' + escapeHtml(entry.date) + '">' + escapeHtml(fmtDate(entry.date)) + "</time>" +
-        '<span class="note-entry-weekday">' + escapeHtml(fmtWeekday(entry.date)) + "</span>" +
-        '<span class="note-entry-mark" aria-hidden="true"></span>' +
-        "</header>" +
-        '<div class="note-entry-main">' +
-        '<h2 class="note-entry-title"><a href="' + href + '">' + escapeHtml(entry.title) + "</a></h2>" +
-        (entry.dek ? '<p class="note-entry-dek">' + escapeHtml(entry.dek) + "</p>" : "") +
-        '<div class="article-body note-entry-body">' + prepareBody(entry.html, entry.cover || "", entry.date) + "</div>" +
-        '<footer class="note-entry-foot"><span>随笔 · 约 ' + entry.minutes + ' 分钟</span><a class="note-permalink" href="' + href + '">打开这篇随笔 <span aria-hidden="true">→</span></a></footer>' +
-        "</div></article>";
-    }).join("")
-    : '<p class="notes-empty">这里还没有落下的字。</p>';
+  const cards = entries.length ? renderNotesByIssueHtml(entries) : '<p class="notes-empty">这里还没有落下的字。</p>';
 
   return pageHead("随笔 · " + SITE_NAME, desc, "page-notes", socialHead("随笔 · " + SITE_NAME, desc, SITE_URL + "/notes", "website")) +
     '<article class="article notes-article">' +
@@ -393,49 +490,82 @@ function renderNotesIndexHtml(entries) {
     "</article>" + pageFoot;
 }
 
+function renderTagPageHtml(tag, entries) {
+  const desc = "纪遇的花 · 随笔标签「" + tag + "」下的 " + entries.length + " 篇随笔。";
+  const url = SITE_URL + "/tag/" + encodeURIComponent(slugsCache["标签/" + tag] || "");
+  const cards = entries.length ? renderNotesByIssueHtml(entries) : '<p class="notes-empty">这个标签下还没有随笔。</p>';
+
+  return pageHead(tag + " · 随笔标签 · " + SITE_NAME, desc, "page-notes page-tag", socialHead(tag + " · 随笔标签 · " + SITE_NAME, desc, url, "website")) +
+    '<article class="article notes-article tag-article">' +
+    '<div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><a class="crumb" href="/notes">随笔</a><span class="crumb-sep">/</span><span class="crumb-cur">标签</span></div>' +
+    '<header class="notes-head">' +
+    '<p class="kicker">Tag · 随笔标签</p>' +
+    '<div class="notes-head-row">' +
+    '<h1 class="notes-title">' + escapeHtml(tag) + "</h1>" +
+    '<p class="notes-intro">带有「' + escapeHtml(tag) + "」这个标签的随笔，按时间从新到旧排列。</p>" +
+    "</div>" +
+    '<p class="notes-meta"><span>共 ' + entries.length + ' 篇</span><a href="/notes">← 全部随笔</a></p>' +
+    "</header>" +
+    '<section class="notes-list" aria-label="按标签查看随笔">' + cards + "</section>" +
+    "</article>" + pageFoot;
+}
+
 async function syncNotes() {
   if (!existsSync(noteSrcDir)) mkdirSync(noteSrcDir, { recursive: true });
   if (!existsSync(noteHtmlDir)) mkdirSync(noteHtmlDir, { recursive: true });
+  if (!existsSync(tagHtmlDir)) mkdirSync(tagHtmlDir, { recursive: true });
   const files = existsSync(notesDir)
     ? readdirSync(notesDir).filter(function (f) { return f.toLowerCase().endsWith(".md") && !f.startsWith("_"); })
     : [];
   const records = [];
+  const usedSlugs = new Set();
+  let entryOrder = 0;
   for (const f of files) {
     const raw = readFileSync(join(notesDir, f), "utf8");
     const meta = parseMeta(raw);
     if (meta.published === false) { console.log("⏭ 跳过（未发布的随笔）: " + f); continue; }
-    const key = "随笔/" + f;
-    let slug = "";
-    if (meta.slug) slug = slugify(meta.slug);
-    else if (slugsCache[key]) slug = slugsCache[key];
-    else {
-      const base = basename(f, ".md");
-      if (/^[a-z0-9-]+$/i.test(base)) slug = base.toLowerCase();
-      else {
-        const en = await translateTitle(meta.title || base);
-        if (en) slug = slugify(en);
-        else slug = "note-" + shortHash(key);
+    if (!raw.trim()) { console.log("⏭ 跳过（空白随笔文件）: " + f); continue; }
+    const sections = splitNoteIssue(raw);
+    if (!sections.length) { console.log("⏭ 跳过（没有一级标题的随笔文件）: " + f); continue; }
+    const base = basename(f, ".md");
+    const issue = issueLabelFromFile(base);
+    const issueAnchor = issueAnchorFromLabel(issue, base);
+    const stat = statSync(join(notesDir, f));
+    const fallbackDate = stat.birthtime.toISOString().slice(0, 10);
+    for (const sec of sections) {
+      const title = sec.title;
+      if (!title) continue;
+      const key = "随笔/" + f + "#" + title;
+      let slug = slugsCache[key] || "";
+      if (!slug) {
+        const legacyKey = "随笔/" + title + ".md";
+        if (slugsCache[legacyKey]) slug = slugsCache[legacyKey];
+        else if (/^[a-z0-9-]+$/i.test(title)) slug = slugify(title);
+        else {
+          const en = await translateTitle(title);
+          if (en) slug = slugify(en);
+        }
       }
+      if (!slug) slug = "note-" + shortHash(key, 8);
+      if (usedSlugs.has(slug)) slug += "-" + shortHash(key, 4);
+      usedSlugs.add(slug);
+      slugsCache[key] = slug;
+      const date = sec.date || fallbackDate;
+      const body = sec.body;
+      const rawFirst = firstSentence(body.split("\n"));
+      const curated = deks[slug] || "";
+      const dek = curated ? cleanSummary(curated, 120) : "";
+      const summary = dek || cleanSummary(rawFirst, 96);
+      const fm = ["---", "title: " + title, "date: " + date];
+      if (sec.tags.length) fm.push("tags: [" + sec.tags.join(", ") + "]");
+      fm.push("issue: " + issue);
+      if (summary) fm.push("summary: " + summary.replace(/\n/g, " "));
+      if (dek) fm.push("dek: " + dek.replace(/\n/g, " "));
+      if (meta.cover) fm.push("cover: " + meta.cover);
+      fm.push("slug: " + slug, "---", "", body);
+      writeFileSync(join(noteSrcDir, slug + ".md"), fm.join("\n") + "\n", "utf8");
+      records.push({ slug: slug, title: title, date: date, tags: sec.tags, issue: issue, issueAnchor: issueAnchor, summary: summary, dek: dek, cover: meta.cover || "", order: entryOrder++ });
     }
-    if (!slug) slug = "note-" + shortHash(key);
-    if (records.some(function (r) { return r.slug === slug; })) slug += "-" + shortHash(f, 4);
-    slugsCache[key] = slug;
-    const fullPath = join(notesDir, f);
-    const stat = statSync(fullPath);
-    const date = meta.date ? String(meta.date).slice(0, 10) : stat.birthtime.toISOString().slice(0, 10);
-    let body = raw.replace(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/, "").trim();
-    const title = meta.title || basename(f, ".md");
-    const rawFirst = firstSentence(body.split("\n"));
-    const curated = deks[slug] || meta.dek || meta.summary || "";
-    const dek = curated ? cleanSummary(curated, 120) : "";
-    const summary = dek || cleanSummary(rawFirst, 96);
-    const fm = ["---", "title: " + title, "date: " + date];
-    if (summary) fm.push("summary: " + summary.replace(/\n/g, " "));
-    if (dek) fm.push("dek: " + dek.replace(/\n/g, " "));
-    if (meta.cover) fm.push("cover: " + meta.cover);
-    fm.push("slug: " + slug, "---", "", body);
-    writeFileSync(join(noteSrcDir, slug + ".md"), fm.join("\n") + "\n", "utf8");
-    records.push({ slug: slug, title: title, date: date, summary: summary, dek: dek, cover: meta.cover || "" });
   }
 
   const entries = records.map(function (rec) {
@@ -445,7 +575,8 @@ async function syncNotes() {
   });
   entries.sort(function (a, b) {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-    return a.slug < b.slug ? -1 : 1;
+    if (a.issueAnchor !== b.issueAnchor) return a.issueAnchor < b.issueAnchor ? -1 : 1;
+    return a.order - b.order;
   });
 
   const activeSlugs = new Set(entries.map(function (e) { return e.slug; }));
@@ -456,8 +587,35 @@ async function syncNotes() {
     if (!activeSlugs.has(f.replace(/\.html$/, ""))) { rmSync(join(noteHtmlDir, f)); console.log("已清理旧随笔页: " + f); }
   }
 
+  const tags = [];
+  entries.forEach(function (entry) {
+    entry.tags.forEach(function (tag) { if (tags.indexOf(tag) === -1) tags.push(tag); });
+  });
+  const usedTagSlugs = new Set();
+  for (const tag of tags) {
+    const key = "标签/" + tag;
+    let tagSlug = slugsCache[key] || "";
+    if (!tagSlug) {
+      const en = await translateTitle(tag);
+      tagSlug = en ? slugify(en) : "";
+      if (!tagSlug) tagSlug = "tag-" + shortHash(key, 6);
+    }
+    let candidate = tagSlug, n = 2;
+    while (usedTagSlugs.has(candidate)) { candidate = tagSlug + "-" + n; n++; }
+    usedTagSlugs.add(candidate);
+    slugsCache[key] = candidate;
+  }
+  for (const f of readdirSync(tagHtmlDir).filter(function (x) { return x.endsWith(".html"); })) {
+    const slug = f.replace(/\.html$/, "");
+    if (!tags.some(function (tag) { return slugsCache["标签/" + tag] === slug; })) { rmSync(join(tagHtmlDir, f)); console.log("已清理旧标签页: " + f); }
+  }
+  for (const tag of tags) {
+    const tagged = entries.filter(function (e) { return e.tags.indexOf(tag) !== -1; });
+    writeFileSync(join(tagHtmlDir, slugsCache["标签/" + tag] + ".html"), renderTagPageHtml(tag, tagged), "utf8");
+  }
+
   const publicEntries = entries.map(function (e) {
-    return { slug: e.slug, title: e.title, date: e.date, summary: e.summary, dek: e.dek, minutes: e.minutes };
+    return { slug: e.slug, title: e.title, date: e.date, tags: e.tags, issue: e.issue, summary: e.summary, dek: e.dek, minutes: e.minutes };
   });
   writeFileSync(notesDataPath, JSON.stringify(publicEntries, null, 2) + "\n", "utf8");
   for (let i = 0; i < entries.length; i++) {
@@ -467,7 +625,35 @@ async function syncNotes() {
   }
   writeFileSync(notesIndexPath, renderNotesIndexHtml(entries), "utf8");
   writeFileSync(slugsPath, JSON.stringify(slugsCache, null, 2) + "\n", "utf8");
-  console.log("已渲染 " + entries.length + " 篇随笔 → /notes");
+  console.log("已渲染 " + entries.length + " 篇随笔 → /notes" + (tags.length ? "；标签：" + tags.join("、") + " → /tag/<slug>" : ""));
+}
+
+// 「纪遇的花」里的 page-*.md → 独立页面（关于 / 在场 / 发现 / 友链）
+function syncCardPages() {
+  if (pagesFrom === "blog") return;
+  if (!cardsDir || !existsSync(cardsDir)) {
+    console.log("⚠ 未找到博客卡片文件夹: " + cardsDir);
+    return;
+  }
+  const files = readdirSync(cardsDir).filter(function (f) { return /^page-.*\.md$/i.test(f); });
+  const active = new Set();
+  for (const f of files) {
+    const raw = readFileSync(join(cardsDir, f), "utf8");
+    const meta = parseMeta(raw);
+    if (meta.published === false) { console.log("⏭ 跳过（未发布的页面）: " + f); continue; }
+    const target = f.replace(/^page-/i, "");
+    active.add(target);
+    writeFileSync(join(pagesDir, target), raw.replace(/^\uFEFF/, "").trim() + "\n", "utf8");
+    console.log("已同步页面卡片: " + f + " → pages/" + target);
+  }
+  for (const f of readdirSync(pagesDir).filter(function (x) { return x.endsWith(".md"); })) {
+    if (!active.has(f)) {
+      rmSync(join(pagesDir, f));
+      const htmlPath = join(root, f.replace(/\.md$/, ".html"));
+      if (existsSync(htmlPath)) rmSync(htmlPath);
+      console.log("已清理页面: " + f);
+    }
+  }
 }
 
 // ================= 主流程 =================
@@ -522,6 +708,7 @@ async function sync() {
   }
 
   if (!existsSync(pagesDir)) mkdirSync(pagesDir, { recursive: true });
+  syncCardPages();
   let postCount = 0, pageCount = 0, linkCount = 0;
   for (const item of publishList) {
     const f = item.f;

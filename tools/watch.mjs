@@ -1,4 +1,4 @@
-// 自动发布守望：盯着 Obsidian 写作库和随笔文件夹，停手 3 分钟后自动跑一次 publish.mjs
+// 自动发布守望：盯着写作库、随笔文件夹和「纪遇的花」页面卡片，停手 3 分钟后自动跑一次 publish.mjs
 // 用法：node tools/watch.mjs   （开机自启由启动文件夹里的 vbs 负责）
 // 日志：tools/publish.log
 import { watch, existsSync, readFileSync, writeFileSync, appendFileSync, statSync, unlinkSync } from "node:fs";
@@ -18,6 +18,7 @@ let config = {};
 try { config = JSON.parse(readFileSync(configPath, "utf8")); } catch (e) {}
 const sourceDir = String(config.sourceDir || "").replace(/\\/g, "/");
 const notesDir = String(config.notesDir || join(sourceDir, "..", "随笔")).replace(/\\/g, "/");
+const cardsDir = String(config.cardsDir || join(sourceDir, "..", "纪遇的花")).replace(/\\/g, "/");
 
 function stamp() {
   const d = new Date();
@@ -58,7 +59,6 @@ function ignore(name) {
   const n = String(name);
   if (!n.toLowerCase().endsWith(".md")) return true;
   if (n.startsWith("_")) return true;
-  if (n.startsWith("page-")) return true; // 页面现在从博客目录走，不再同步写作库
   return false;
 }
 
@@ -105,16 +105,24 @@ function onChange(dir) {
   };
 }
 
-log("守望启动，盯着：" + sourceDir + (notesDir && notesDir !== sourceDir ? "；随笔：" + notesDir : ""));
+const dirs = [
+  { label: "写作库", dir: sourceDir },
+  { label: "随笔", dir: notesDir },
+  { label: "纪遇的花", dir: cardsDir }
+].filter(function (item, index, all) {
+  return item.dir && all.findIndex(function (x) { return x.dir === item.dir; }) === index;
+});
+log("守望启动，盯着：" + dirs.map(function (item) { return item.label + "：" + item.dir; }).join("；"));
 try {
-  watch(sourceDir, { persistent: true }, onChange(sourceDir));
-  if (notesDir && notesDir !== sourceDir && existsSync(notesDir)) {
-    watch(notesDir, { persistent: true }, onChange(notesDir));
-  } else if (notesDir && notesDir !== sourceDir) {
-    log("随笔文件夹暂不存在，启动时未监听：" + notesDir);
+  for (const item of dirs) {
+    if (existsSync(item.dir)) {
+      watch(item.dir, { persistent: true }, onChange(item.dir));
+    } else {
+      log(item.label + "文件夹暂不存在，启动时未监听：" + item.dir);
+    }
   }
 } catch (e) {
-  log("无法监听写作库：" + e.message);
+  log("无法监听文件夹：" + e.message);
   process.exit(1);
 }
 

@@ -94,12 +94,15 @@
     notesSection.hidden = list.length === 0;
     homeNotesEl.innerHTML = list.map(function (n) {
       var desc = n.dek || n.summary || "";
+      var meta = ["随笔"];
+      if (n.tags && n.tags.length) meta.push(n.tags.map(function (t) { return "【" + t + "】"; }).join(""));
+      meta.push("约 " + (n.minutes || 1) + " 分钟");
       return '<a class="home-note" href="/note/' + encodeURIComponent(n.slug) + '">' +
         '<span class="home-note-date">' + esc(fmtDate(n.date)) + "</span>" +
         '<span class="home-note-body">' +
         '<span class="home-note-title">' + esc(n.title) + "</span>" +
         (desc ? '<span class="home-note-summary">' + esc(desc) + "</span>" : "") +
-        '<span class="home-note-meta">随笔 · 约 ' + (n.minutes || 1) + " 分钟</span>" +
+        '<span class="home-note-meta">' + esc(meta.join(" · ")) + "</span>" +
         "</span>" +
         '<span class="home-note-arrow" aria-hidden="true">→</span>' +
         "</a>";
