@@ -2,6 +2,8 @@
   var leadEl = document.getElementById("lead");
   var platesEl = document.getElementById("plates");
   var platesSection = document.getElementById("plates-section");
+  var notesSection = document.getElementById("notes-section");
+  var homeNotesEl = document.getElementById("home-notes");
   var yearsEl = document.getElementById("years");
   var sparksEl = document.getElementById("sparks");
 
@@ -22,7 +24,7 @@
   }
   function postUrl(p) { return "/post/" + encodeURIComponent(p.slug); }
 
-  function fillMasthead(posts) {
+  function fillMasthead(posts, notes) {
     var now = new Date();
     var issueLine = document.getElementById("issue-line");
     if (issueLine) issueLine.textContent = cnNum(now.getFullYear()) + " · " + season(now.getMonth() + 1);
@@ -31,11 +33,12 @@
     var first = years.length ? Math.min.apply(null, years) : now.getFullYear();
     var last = years.length ? Math.max.apply(null, years) : now.getFullYear();
     var latest = posts[0] ? posts[0].date : "";
+    if (notes[0] && notes[0].date > latest) latest = notes[0].date;
 
     var total = document.getElementById("meta-total");
     var span = document.getElementById("meta-span");
     var lat = document.getElementById("meta-latest");
-    if (total) total.textContent = posts.length + " 篇";
+    if (total) total.textContent = posts.length + " 篇长文" + (notes.length ? " · " + notes.length + " 则随笔" : "");
     if (span) span.textContent = first + " — " + last;
     if (lat) lat.textContent = latest ? "最近更新 " + fmtDate(latest) : "";
 
@@ -85,6 +88,24 @@
       : '<p class="placeholder">还没有碎片。</p>';
   }
 
+  function renderNotes(notes) {
+    if (!notesSection || !homeNotesEl) return;
+    var list = (notes || []).slice(0, 2);
+    notesSection.hidden = list.length === 0;
+    homeNotesEl.innerHTML = list.map(function (n) {
+      var desc = n.dek || n.summary || "";
+      return '<a class="home-note" href="/note/' + encodeURIComponent(n.slug) + '">' +
+        '<span class="home-note-date">' + esc(fmtDate(n.date)) + "</span>" +
+        '<span class="home-note-body">' +
+        '<span class="home-note-title">' + esc(n.title) + "</span>" +
+        (desc ? '<span class="home-note-summary">' + esc(desc) + "</span>" : "") +
+        '<span class="home-note-meta">随笔 · 约 ' + (n.minutes || 1) + " 分钟</span>" +
+        "</span>" +
+        '<span class="home-note-arrow" aria-hidden="true">→</span>' +
+        "</a>";
+    }).join("");
+  }
+
   function renderYears(posts) {
     if (!yearsEl) return;
     var counts = {};
@@ -108,9 +129,14 @@
     return r.json();
   });
   var pSparks = fetch("/sparks.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  var pNotes = fetch("/notes.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
 
-  Promise.all([pPosts, pSparks]).then(function (res) {
+  Promise.all([pPosts, pSparks, pNotes]).then(function (res) {
     var posts = res[0].slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.slug < b.slug ? -1 : 1;
+    });
+    var notes = res[2].slice().sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.slug < b.slug ? -1 : 1;
     });
@@ -121,10 +147,11 @@
       posts[0];
     var rest = posts.filter(function (p) { return p.slug !== lead.slug; });
 
-    fillMasthead(posts);
+    fillMasthead(posts, notes);
     renderLead(lead);
     renderPlates(rest.filter(function (p) { return p.cover; }).slice(0, 3));
     renderSparks(res[1]);
+    renderNotes(notes);
     renderYears(posts);
   }).catch(function () {
     if (leadEl) leadEl.innerHTML = '<p class="placeholder">内容加载失败，请刷新重试。</p>';

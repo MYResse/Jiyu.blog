@@ -5,9 +5,9 @@
 
 ## 日常发布
 
-1. 在 Obsidian 的写作库里写 .md；
+1. 在 Obsidian 的写作库根目录写长文，或在「随笔」文件夹写一张卡片；
 2. 双击 [一键发布.bat](一键发布.bat)（桌面上的「发布博客」快捷方式也是它）；
-3. 脚本会：整理文章 → 生成静态页 → 重建索引 → 提交 → 推送；
+3. 脚本会：整理文章与随笔 → 生成静态页 → 重建索引 → 提交 → 推送；
 4. 等 1–3 分钟，刷新网站。
 
 ## 文章怎么写
@@ -31,12 +31,26 @@ published: true            # false = 不发布
 - `[[双链]]` 会自动转成站内 `/post/<slug>` 链接；
 - 网址由 `slugs.json` 记住，标题改了网址不变。
 
+## 随笔怎么写
+
+把 Markdown 文件放进 `E:\Obsidian\信息流\随笔`（路径由 `publish-config.json` 的 `notesDir` 指定），它会成为「随笔」：
+
+- 首页会显示最新随笔，`/notes` 是可直接往下读的随笔流；
+- 每篇随笔有独立地址 `/note/<slug>`，带标题、简介和链接预览信息，可以直接复制分享；
+- 文件名就是默认标题；没写日期时取文件创建日期；简介取 `deks.json` 中对应 slug 的一句，没有则取正文第一句；
+- 可选 frontmatter 与长文相同：`title`、`date`、`summary`、`slug`、`cover`、`published: false`；
+- `_` 开头的文件和 `published: false` 的随笔不会发布；已经发布的随笔被删除或设为不发布后，旧页面会从站点清理。
+
+随笔里的图片上传还没有接通：目前不要把本地图片当作正文图片发布，等图片链路做好后再使用。
+
+`notes.html`、`note/`、`note-src/`、`notes.json` 都由发布脚本生成，不要手改。
+
 ## 自动发布（已装好）
 
 后台有一个守望进程 `tools/watch.mjs`：
 
 - 开机自启（启动文件夹里的 `jiyu-blog-autopublish.vbs`，静默运行）；
-- 盯着写作库根目录的 `.md`，**停手 3 分钟**后自动跑一次发布；
+- 盯着写作库根目录、以及 `notesDir` 的 `.md`，**停手 3 分钟**后自动跑一次发布；
 - 失败每 10 分钟重试，最多 6 次；开机时会补发一次（关机期间写的东西也能上去）；
 - 日志在 `tools/publish.log`（超过 300KB 自动清空）；
 - `page-*.md` 的改动不会触发（页面走 `pages/`）。
@@ -45,14 +59,16 @@ published: true            # false = 不发布
 
 ## 目录结构
 
-- `index.html` —— 首页（刊头 / 主文 / 图版 / 碎片 / 在场 7·项目 3 / 最近三年）
+- `index.html` —— 首页（刊头 / 主文 / 图版 / 最新随笔 / 碎片 / 在场 7·项目 3 / 最近三年）
 - `archives.html` —— 年表，按年份列出全部文章
+- `notes.html` —— 随笔流（自动生成）；`note/<slug>.html` —— 每篇随笔的独立页（自动生成）；`notes.json` —— 首页用的随笔索引
 - `pages/about.md`、`pages/now.md`、`pages/links.md` —— 关于、在场、友链（Markdown，脚本渲染成 about.html / now.html / links.html）
 - `talk.html` —— 碎片页，内容来自 `sparks.json`
 - `css/style.css` —— 全站样式（v6 纸上刊物）
 - `js/common.js` —— 顶栏与页脚；`js/app.js` —— 首页；`js/archives.js` —— 年表；`js/talk.js` —— 碎片
 - `posts/*.md` + `posts/index.json` —— 文章源与索引（自动生成）
 - `post/<slug>.html` —— 每篇文章的静态页（自动生成）
+- `note-src/*.md` —— 规范化后的随笔源（自动生成）
 - `deks.json` —— 首页导语（按 slug 写一句，会显示在卡片和文章页）
 - `sparks.json` —— 碎片
 - `tools/publish.mjs` —— 发布脚本

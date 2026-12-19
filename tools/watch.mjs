@@ -1,4 +1,4 @@
-// 自动发布守望：盯着 Obsidian 写作库，停手 3 分钟后自动跑一次 publish.mjs
+// 自动发布守望：盯着 Obsidian 写作库和随笔文件夹，停手 3 分钟后自动跑一次 publish.mjs
 // 用法：node tools/watch.mjs   （开机自启由启动文件夹里的 vbs 负责）
 // 日志：tools/publish.log
 import { watch, existsSync, readFileSync, writeFileSync, appendFileSync, statSync, unlinkSync } from "node:fs";
@@ -17,6 +17,7 @@ const MAX_LOG = 300 * 1024;
 let config = {};
 try { config = JSON.parse(readFileSync(configPath, "utf8")); } catch (e) {}
 const sourceDir = String(config.sourceDir || "").replace(/\\/g, "/");
+const notesDir = String(config.notesDir || join(sourceDir, "..", "随笔")).replace(/\\/g, "/");
 
 function stamp() {
   const d = new Date();
@@ -95,14 +96,23 @@ function runPublish() {
   });
 }
 
-log("守望启动，盯着：" + sourceDir);
-try {
-  watch(sourceDir, { persistent: true }, (event, name) => {
+function onChange(dir) {
+  return function (event, name) {
     if (ignore(name)) return;
     retries = 0;
-    log("检测到改动：" + name);
+    log("检测到改动：" + name + "（" + dir + "）");
     schedule(QUIET_MS, "停手后");
-  });
+  };
+}
+
+log("守望启动，盯着：" + sourceDir + (notesDir && notesDir !== sourceDir ? "；随笔：" + notesDir : ""));
+try {
+  watch(sourceDir, { persistent: true }, onChange(sourceDir));
+  if (notesDir && notesDir !== sourceDir && existsSync(notesDir)) {
+    watch(notesDir, { persistent: true }, onChange(notesDir));
+  } else if (notesDir && notesDir !== sourceDir) {
+    log("随笔文件夹暂不存在，启动时未监听：" + notesDir);
+  }
 } catch (e) {
   log("无法监听写作库：" + e.message);
   process.exit(1);

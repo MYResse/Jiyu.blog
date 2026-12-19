@@ -13,6 +13,7 @@
   window.escapeHtml = escapeHtml;
 
   var NAV = [
+    { href: "/notes", file: "notes", label: "随笔" },
     { href: "/archives", file: "archives", label: "年表" },
     { href: "/now", file: "now", label: "在场" },
     { href: "/about", file: "about", label: "关于" },
@@ -21,7 +22,9 @@
   ];
 
   function currentFile() {
-    var f = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    var path = (location.pathname || "/").toLowerCase();
+    if (path.indexOf("/note/") === 0) return "notes";
+    var f = (path.split("/").pop() || "index.html");
     return f.replace(/\.html$/, "");
   }
 
@@ -58,7 +61,7 @@
     el.innerHTML =
       '<p class="footer-copy">© ' + y + ' 纪遇的花 · 网站是花园，网页里的内容是花。</p>' +
       '<nav class="footer-nav" aria-label="页脚">' +
-      '<a href="/archives">年表</a><a href="/now">在场</a><a href="/about">关于</a><a href="/talk">碎片</a><a href="/links">友链</a>' +
+      '<a href="/notes">随笔</a><a href="/archives">年表</a><a href="/now">在场</a><a href="/about">关于</a><a href="/talk">碎片</a><a href="/links">友链</a>' +
       "</nav>";
   }
 
