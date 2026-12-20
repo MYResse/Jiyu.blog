@@ -28,7 +28,7 @@ const deksPath = join(root, "deks.json");
 const dryRun = process.argv.includes("--dry-run");
 const SITE_NAME = "纪遇的花";
 const SITE_URL = "https://jiyusflowers.com";
-const ASSET_VERSION = "20261219b";
+const ASSET_VERSION = "20261220a";
 
 console.log("==========================================");
 console.log("  纪遇的花 · 一键发布");
