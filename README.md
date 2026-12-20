@@ -56,6 +56,13 @@ published: true            # false = 不发布
 
 `notes.html`、`note/`、`tag/`、`note-src/`、`notes.json` 都由发布脚本生成，不要手改。
 
+## 页面卡片与碎片
+
+- 「纪遇的花」文件夹里的 `page-*.md` 会同步成独立页面：`page-about.md` → `/about`、`page-now.md` → `/now`、`page-links.md` → `/links` 等。
+- 首页「在场」显示的是 `/now` 的摘要（自动生成 `now.json`），改完 `page-now.md` 后首页也会跟着更新。
+- 碎片卡片：文件名不限，但开头写 `title: 碎片`（例如 `page-small records.md`）就会被识别为碎片页，自动生成 `talk.json` 与 `sparks.json`，页面在 `/talk`、首页显示最新一条。碎片按 `YYYY.MM.DD` 日期行分段，日期后面可以直接写内容，也可以另起一段。
+- 文章开头的 `公众号：链接`、`原文：链接` 会自动从正文移到标题下方的小字「公众号 / 原文」；正文首图如果和 `cover` 相同会自动去重。
+
 ## 自动发布（已装好）
 
 后台有一个守望进程 `tools/watch.mjs`：
@@ -69,19 +76,20 @@ published: true            # false = 不发布
 
 ## 目录结构
 
-- `index.html` —— 首页（刊头 / 主文 / 图版 / 最新随笔 / 碎片 / 在场 7·项目 3 / 最近三年）
-- `archives.html` —— 年表，按年份列出全部文章
+- `index.html` —— 首页（刊头 / 主文 / 图版 / 随笔 / 碎片 / 在场 / 项目 / 文章）
+- `archives.html` —— 文章，按年份列出全部文章
 - `notes.html` —— 按月分组的随笔流（自动生成）；`note/<slug>.html` —— 每条随笔的独立页；`tag/<slug>.html` —— 标签页；`notes.json` —— 首页用的随笔索引（均自动生成）
 - `pages/*.md` —— 由 Obsidian「纪遇的花」里的 `page-*.md` 同步而来（关于 / 在场 / 发现 / 友链），再渲染成 about.html / now.html / discover.html / links.html
-- `talk.html` —— 碎片页，内容来自 `sparks.json`
+- `talk.html` —— 碎片页，内容来自 `talk.json`（由碎片卡片生成）
 - `css/style.css` —— 全站样式（v6 纸上刊物）
-- `js/common.js` —— 顶栏与页脚；`js/app.js` —— 首页；`js/archives.js` —— 年表；`js/talk.js` —— 碎片
+- `js/common.js` —— 顶栏与页脚；`js/app.js` —— 首页；`js/archives.js` —— 文章；`js/talk.js` —— 碎片
 - `posts/*.md` + `posts/index.json` —— 文章源与索引（自动生成）
 - `post/<slug>.html` —— 每篇文章的静态页（自动生成）
 - `note-src/*.md` —— 规范化后的随笔源（自动生成）
 - `tag/<slug>.html` —— 点击随笔标签后进入的标签页（自动生成）
 - `deks.json` —— 首页导语（按 slug 写一句，会显示在卡片和文章页）
-- `sparks.json` —— 碎片
+- `talk.json` / `sparks.json` —— 碎片（由卡片自动生成）
+- `now.json` / `site.json` —— 首页「在场」摘要与构建时间（自动生成）
 - `tools/publish.mjs` —— 发布脚本
 - `publish-config.json`、`.publish-token.txt` —— 本地配置与令牌（不进版本库）
 
@@ -103,6 +111,6 @@ published: true            # false = 不发布
 
 ## 设计约定
 
-- 纸色 `#f7f3e8`、墨色 `#1c1914`、印泥红 `#9c4229`
-- 正文字体霞鹜文楷；数字用 Georgia
+- 纸色 `#fbf9f2`、墨色 `#1c1914`、印泥红 `#9c4229`
+- 全站统一霞鹜文楷（只有代码块用等宽字体）
 - 随笔按原稿的【】显示标签并生成标签页，但不做标签云、目录墙；仍以少组件、留白为主

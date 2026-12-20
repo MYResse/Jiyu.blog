@@ -838,6 +838,45 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
 }
 .home-note:hover .home-note-arrow { transform: translateX(0.25rem); }
 
+/* ---------- 首页紧凑栏目 ---------- */
+.section.compact { padding: 1.9rem 0; }
+.section.compact .section-head { margin-bottom: 0.85rem; }
+.compact-note {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+.compact-date { margin-right: 0.7em; font-size: 0.84rem; color: var(--muted); }
+.compact-meta { margin: 0.45rem 0 0; font-size: 0.76rem; color: var(--muted); }
+.projects-inline { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; }
+.projects-inline li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.88rem;
+}
+.projects-inline .meta { font-size: 0.76rem; }
+.section-years .years a { padding: 0.25rem 0 0.15rem; }
+.section-years .year-label .y { font-size: 1.3rem; }
+.section-years .year-count { font-size: 0.76rem; }
+
+/* ---------- 文章页：公众号 / 原文链接 ---------- */
+.article-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.article-link { display: inline-flex; align-items: baseline; gap: 0.45em; }
+.article-link-label { color: var(--faint); letter-spacing: 0.04em; }
+.article-links a { color: var(--ink-2); text-decoration: none; }
+.article-links a:hover { color: var(--accent); }
+
 /* ---------- 通用 ---------- */
 .placeholder { color: var(--muted); }
 .page-article .article-head { margin-top: 1.2rem; }

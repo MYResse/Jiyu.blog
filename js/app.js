@@ -22,7 +22,8 @@
     if (month >= 9 && month <= 10) return "秋";
     return "冬";
   }
-  function postUrl(p) { return "/post/" + encodeURIComponent(p.slug); }
+  var built = "";
+  function postUrl(p) { return "/post/" + encodeURIComponent(p.slug) + (built ? "?v=" + encodeURIComponent(built) : ""); }
 
   function fillMasthead(posts, notes) {
     var now = new Date();
@@ -76,16 +77,27 @@
     }).join("");
   }
 
-  function renderSparks(sparks) {
+  function renderSparks(talk) {
     if (!sparksEl) return;
-    var list = (sparks || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
+    var list = ((talk && talk.items) || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 1);
     sparksEl.innerHTML = list.length
       ? list.map(function (s) {
-        return '<div class="fragment">' +
-          '<span class="fragment-date">' + esc(fmtDate(s.date)) + "</span>" +
-          '<p class="fragment-text">' + esc(s.text) + "</p></div>";
+        return '<p class="compact-note"><span class="compact-date">' + esc(fmtDate(s.date)) + "</span>" +
+          esc(String(s.text).split("\n")[0]) + "</p>";
       }).join("")
       : '<p class="placeholder">还没有碎片。</p>';
+  }
+
+  function renderNow(now) {
+    var el = document.getElementById("now-teaser");
+    var metaEl = document.getElementById("now-updated");
+    if (!el) return;
+    if (!now || !now.excerpt) {
+      el.innerHTML = '<p class="compact-note">正在做的事，写在「在场」那一页。</p>';
+      return;
+    }
+    el.innerHTML = '<p class="compact-note">' + esc(now.excerpt) + "</p>";
+    if (metaEl && now.updated) metaEl.textContent = "最近更新 " + fmtDate(now.updated);
   }
 
   function renderNotes(notes) {
@@ -127,14 +139,22 @@
     }).join("");
   }
 
-  var pPosts = fetch("/posts/index.json").then(function (r) {
+  var stamp = "?t=" + Date.now();
+  var pPosts = fetch("/posts/index.json" + stamp, { cache: "no-store" }).then(function (r) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   });
-  var pSparks = fetch("/sparks.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
-  var pNotes = fetch("/notes.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  var pTalk = fetch("/talk.json" + stamp, { cache: "no-store" }).then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).catch(function () {
+    return fetch("/sparks.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  });
+  var pNotes = fetch("/notes.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  var pNow = fetch("/now.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var pSite = fetch("/site.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
 
-  Promise.all([pPosts, pSparks, pNotes]).then(function (res) {
+  Promise.all([pPosts, pTalk, pNotes, pNow, pSite]).then(function (res) {
     var posts = res[0].slice().sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.slug < b.slug ? -1 : 1;
@@ -143,6 +163,8 @@
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.slug < b.slug ? -1 : 1;
     });
+    var talk = Array.isArray(res[1]) ? { items: res[1] } : (res[1] || {});
+    built = (res[4] && res[4].built) || "";
     if (!posts.length) throw new Error("empty");
 
     var lead = posts.filter(function (p) { return p.lead; })[0] ||
@@ -153,7 +175,8 @@
     fillMasthead(posts, notes);
     renderLead(lead);
     renderPlates(rest.filter(function (p) { return p.cover; }).slice(0, 3));
-    renderSparks(res[1]);
+    renderSparks(talk);
+    renderNow(res[3]);
     renderNotes(notes);
     renderYears(posts);
   }).catch(function () {

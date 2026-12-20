@@ -28,7 +28,7 @@ const deksPath = join(root, "deks.json");
 const dryRun = process.argv.includes("--dry-run");
 const SITE_NAME = "纪遇的花";
 const SITE_URL = "https://jiyusflowers.com";
-const ASSET_VERSION = "20261220b";
+const ASSET_VERSION = "20261220c";
 
 console.log("==========================================");
 console.log("  纪遇的花 · 一键发布");
@@ -280,10 +280,72 @@ function prepareBody(html, cover, date) {
   return out;
 }
 
+// 文章页专用：去重封面、去掉日期行、把顶部「公众号：链接」摘出来、给首段首字下沉
+function prepareArticleBody(html, cover, date) {
+  let out = String(html || "");
+  if (cover) {
+    out = out.replace(/<p>\s*<img[^>]*src="([^"]+)"[^>]*>\s*<\/p>\s*/g, function (m, src) {
+      return src === cover ? "" : m;
+    });
+  }
+  out = out.replace(/^<p>([\s\S]*?)<\/p>/, function (m, inner) {
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    if (!/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日/.test(text)) return m;
+    const parts = String(date || "").split("-").map(function (x) { return parseInt(x, 10); });
+    if (parts.length === 3) {
+      const same = new RegExp("^" + parts[0] + "\\s*年\\s*0?" + parts[1] + "\\s*月\\s*0?" + parts[2] + "\\s*日");
+      if (same.test(text)) return "";
+    }
+    return '<p class="dateline">' + inner + "</p>";
+  });
+  const links = [];
+  let stopped = false;
+  out = out.replace(/<p>([\s\S]*?)<\/p>/g, function (m, inner) {
+    if (stopped) return m;
+    const anchors = inner.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || [];
+    const rest = inner.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").trim();
+    const hasImg = /<img\b/i.test(inner);
+    if (!hasImg && anchors.length === 1) {
+      const labelMatch = rest.match(/^(公众号链接|公众号|原文链接|原文|文章来源|来源|文章链接|文章)\s*[:：]?\s*$/);
+      if (labelMatch) {
+        const rawLabel = labelMatch[1];
+        const label = /^公众号/.test(rawLabel) ? "公众号" : (/^原文/.test(rawLabel) ? "原文" : "来源");
+        links.push({ label: label, anchor: anchors[0] });
+        return "";
+      }
+      if (rest === "") {
+        links.push({ label: "原文", anchor: anchors[0] });
+        return "";
+      }
+    }
+    if (hasImg) return m;
+    if (rest) stopped = true;
+    return m;
+  });
+  const re = /<p([^>]*)>/g;
+  let m;
+  while ((m = re.exec(out))) {
+    if (/dateline|metaline/.test(m[1])) continue;
+    const open = "<p" + m[1] + ">";
+    const cls = /class="/.test(m[1])
+      ? open.replace(/class="([^"]*)"/, 'class="$1 lede"')
+      : '<p class="lede">';
+    out = out.slice(0, m.index) + cls + out.slice(m.index + open.length);
+    break;
+  }
+  return { html: out, links: links };
+}
+
 function renderPostHtml(entry, prev, next) {
   const title = entry.title || "文章";
   const date = entry.date || "";
   const minutes = entry.minutes || 1;
+  const prepared = prepareArticleBody(entry.html, entry.cover, entry.date);
+  const linksHtml = prepared.links.length
+    ? '<p class="article-links">' + prepared.links.map(function (l) {
+        return '<span class="article-link"><span class="article-link-label">' + escapeHtml(l.label) + "</span>" + l.anchor + "</span>";
+      }).join("") + "</p>"
+    : "";
   const cover = entry.cover
     ? '<figure class="article-cover"><img src="' + escapeHtml(entry.cover) + '" alt="' + escapeHtml(title) + '"></figure>'
     : "";
@@ -302,8 +364,9 @@ function renderPostHtml(entry, prev, next) {
     '<p class="kicker">' + escapeHtml(fmtDate(date)) + " · 约 " + minutes + " 分钟</p>" +
     '<h1 class="article-title">' + escapeHtml(title) + "</h1>" +
     dek +
+    linksHtml +
     "</header>" +
-    '<div class="article-body post-content">' + prepareBody(entry.html, entry.cover, entry.date) + "</div>" +
+    '<div class="article-body post-content">' + prepared.html + "</div>" +
     '<div class="endmark" aria-hidden="true">· · ·</div>' +
     navHtml +
     '<p class="article-back"><a class="crumb" href="/">← 回到花园</a></p>' +
@@ -628,7 +691,39 @@ async function syncNotes() {
   console.log("已渲染 " + entries.length + " 篇随笔 → /notes" + (tags.length ? "；标签：" + tags.join("、") + " → /tag/<slug>" : ""));
 }
 
-// 「纪遇的花」里的 page-*.md → 独立页面（关于 / 在场 / 发现 / 友链）
+// 「碎片」卡片（title: 碎片，如 page-small records.md）→ talk.json / sparks.json
+function parseFragments(raw) {
+  const text = String(raw || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const fm = text.match(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/);
+  const body = fm ? text.slice(fm[0].length) : text;
+  const lines = body.split("\n");
+  const dateRe = /^(\d{4})\s*[.\-/年]\s*(\d{1,2})\s*[.\-/月]\s*(\d{1,2})\s*日?\s*(.*)$/;
+  const intro = [];
+  const items = [];
+  let i = 0;
+  while (i < lines.length && !dateRe.test(lines[i].trim())) {
+    const t = lines[i].trim();
+    if (t) intro.push(t);
+    i++;
+  }
+  while (i < lines.length) {
+    const m = lines[i].trim().match(dateRe);
+    if (!m) { i++; continue; }
+    const date = m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
+    const parts = [];
+    if ((m[4] || "").trim()) parts.push(m[4].trim());
+    i++;
+    while (i < lines.length && !dateRe.test(lines[i].trim())) {
+      const t2 = lines[i].trim();
+      if (t2) parts.push(t2);
+      i++;
+    }
+    if (parts.length) items.push({ date: date, text: parts.join("\n") });
+  }
+  return { intro: intro.join("\n").trim(), items: items };
+}
+
+// 「纪遇的花」里的 page-*.md → 独立页面（关于 / 在场 / 发现 / 友链）；「碎片」卡片 → talk.json
 function syncCardPages() {
   if (pagesFrom === "blog") return;
   if (!cardsDir || !existsSync(cardsDir)) {
@@ -637,14 +732,28 @@ function syncCardPages() {
   }
   const files = readdirSync(cardsDir).filter(function (f) { return /^page-.*\.md$/i.test(f); });
   const active = new Set();
+  let talk = null;
   for (const f of files) {
     const raw = readFileSync(join(cardsDir, f), "utf8");
     const meta = parseMeta(raw);
     if (meta.published === false) { console.log("⏭ 跳过（未发布的页面）: " + f); continue; }
+    const title = String(meta.title || "").trim();
+    if (title === "碎片" || /^page-(talk|sparks|small[ _-]?records)\.md$/i.test(f)) {
+      talk = parseFragments(raw);
+      console.log("识别为碎片卡片: " + f);
+      continue;
+    }
     const target = f.replace(/^page-/i, "");
     active.add(target);
     writeFileSync(join(pagesDir, target), raw.replace(/^\uFEFF/, "").trim() + "\n", "utf8");
     console.log("已同步页面卡片: " + f + " → pages/" + target);
+  }
+  if (talk) {
+    const items = talk.items.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    const updated = items.length ? items[0].date : "";
+    writeFileSync(join(root, "talk.json"), JSON.stringify({ intro: talk.intro, updated: updated, items: items }, null, 2) + "\n", "utf8");
+    writeFileSync(join(root, "sparks.json"), JSON.stringify(items, null, 2) + "\n", "utf8");
+    console.log("已同步碎片卡片：导语 + " + items.length + " 条");
   }
   for (const f of readdirSync(pagesDir).filter(function (x) { return x.endsWith(".md"); })) {
     if (!active.has(f)) {
@@ -654,6 +763,32 @@ function syncCardPages() {
       console.log("已清理页面: " + f);
     }
   }
+}
+
+function writeNowJson() {
+  const p = join(pagesDir, "now.md");
+  if (!existsSync(p)) return;
+  const raw = readFileSync(p, "utf8");
+  const meta = parseMeta(raw);
+  const out = mdToHtml(raw);
+  const pieces = [];
+  const re = /<p>([\s\S]*?)<\/p>/g;
+  let m;
+  while ((m = re.exec(out.html))) {
+    const t = m[1].replace(/<[^>]+>/g, "").trim();
+    if (!t) continue;
+    if (/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日/.test(t)) continue;
+    if (/^这里是「?Now」?页面/.test(t)) continue;
+    pieces.push(t);
+    if (pieces.join(" ").length > 110) break;
+  }
+  let excerpt = pieces.join(" ");
+  if (excerpt.length > 130) excerpt = excerpt.slice(0, 130).trim() + "…";
+  const dm = String(raw).match(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+  const updated = dm
+    ? dm[1] + "-" + String(dm[2]).padStart(2, "0") + "-" + String(dm[3]).padStart(2, "0")
+    : statSync(p).mtime.toISOString().slice(0, 10);
+  writeFileSync(join(root, "now.json"), JSON.stringify({ title: meta.title || "在场", updated: updated, excerpt: excerpt }, null, 2) + "\n", "utf8");
 }
 
 // ================= 主流程 =================
@@ -804,6 +939,8 @@ async function sync() {
     writeFileSync(join(root, name + ".html"), renderPageHtml(name, out.meta, out.html), "utf8");
     console.log("已渲染页面: /" + name);
   }
+  writeNowJson();
+  writeFileSync(join(root, "site.json"), JSON.stringify({ built: new Date().toISOString() }, null, 2) + "\n", "utf8");
 
   // 写作库「随笔」文件夹 → 独立随笔流
   await syncNotes();

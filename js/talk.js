@@ -5,10 +5,20 @@
   function esc(s) { return window.escapeHtml(s); }
   function fmtDate(d) { return String(d || "").replace(/-/g, "."); }
 
-  fetch("/sparks.json")
+  var stamp = "?t=" + Date.now();
+  fetch("/talk.json" + stamp, { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (list) {
-      list = (list || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    .catch(function () {
+      return fetch("/sparks.json" + stamp, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (list) { return { items: list }; });
+    })
+    .then(function (data) {
+      var list = ((data && data.items) || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      if (data && data.intro) {
+        var dek = document.querySelector(".page-talk .article-dek");
+        if (dek) dek.textContent = data.intro;
+      }
       el.innerHTML = list.length
         ? list.map(function (s) {
           return '<div class="talk-item">' +

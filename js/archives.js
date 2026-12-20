@@ -11,11 +11,17 @@
   function cnNum(n) {
     return String(n).split("").map(function (c) { return "〇一二三四五六七八九"[Number(c)] || c; }).join("");
   }
-  function postUrl(p) { return "/post/" + encodeURIComponent(p.slug); }
+  var built = "";
+  function postUrl(p) { return "/post/" + encodeURIComponent(p.slug) + (built ? "?v=" + encodeURIComponent(built) : ""); }
 
-  fetch("/posts/index.json")
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (posts) {
+  var stamp = "?t=" + Date.now();
+  Promise.all([
+    fetch("/posts/index.json" + stamp, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+    fetch("/site.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ])
+    .then(function (res) {
+      var posts = res[0];
+      built = (res[1] && res[1].built) || "";
       posts.sort(function (a, b) {
         if (a.date !== b.date) return a.date < b.date ? 1 : -1;
         return a.slug < b.slug ? -1 : 1;
@@ -52,6 +58,6 @@
       }).join("") || '<p class="placeholder">还没有文章。</p>';
     })
     .catch(function () {
-      el.innerHTML = '<p class="placeholder">年表加载失败，请刷新重试。</p>';
+      el.innerHTML = '<p class="placeholder">文章加载失败，请刷新重试。</p>';
     });
 })();
