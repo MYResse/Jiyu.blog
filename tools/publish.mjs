@@ -21,6 +21,10 @@ const noteHtmlDir = join(root, "note");
 const notesDataPath = join(root, "notes.json");
 const notesIndexPath = join(root, "notes.html");
 const tagHtmlDir = join(root, "tag");
+const englishSrcDir = join(root, "english-src");
+const englishHtmlDir = join(root, "english-note");
+const englishDataPath = join(root, "english.json");
+const englishIndexPath = join(root, "english.html");
 const configPath = join(root, "publish-config.json");
 const tokenPath = join(root, ".publish-token.txt");
 const slugsPath = join(root, "slugs.json");
@@ -28,7 +32,7 @@ const deksPath = join(root, "deks.json");
 const dryRun = process.argv.includes("--dry-run");
 const SITE_NAME = "纪遇的花";
 const SITE_URL = "https://jiyusflowers.com";
-const ASSET_VERSION = "20261220c";
+const ASSET_VERSION = "20261220d";
 
 console.log("==========================================");
 console.log("  纪遇的花 · 一键发布");
@@ -63,7 +67,7 @@ if (existsSync(deksPath)) {
 
 // ================= 工具函数 =================
 function parseMeta(src) {
-  const meta = { title: "", slug: "", date: "", tags: [], categories: [], summary: "", featured: false, published: true, cover: "", lead: false, kicker: "" };
+  const meta = { title: "", slug: "", date: "", tags: [], categories: [], summary: "", featured: false, published: true, cover: "", lead: false, kicker: "", kind: "", movie: "", movie_en: "", word_count: 0, reading_minutes: 0 };
   const m = src.match(/^\s*---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/);
   if (!m) return meta;
   const lines = m[1].split(/\n/);
@@ -87,6 +91,11 @@ function parseMeta(src) {
     else if (key === "cover" || key === "image") { meta.cover = val; }
     else if (key === "dek") { meta.dek = val; }
     else if (key === "kicker" || key === "section") { meta.kicker = val; }
+    else if (key === "kind") { meta.kind = val; }
+    else if (key === "movie") { meta.movie = val; }
+    else if (key === "movie_en") { meta.movie_en = val; }
+    else if (key === "word_count") { meta.word_count = parseInt(val, 10) || 0; }
+    else if (key === "reading_minutes") { meta.reading_minutes = parseInt(val, 10) || 0; }
     else if (key === "lead") { meta.lead = val === "true" || val === "yes"; }
     else if (key === "featured") { meta.featured = val === "true" || val === "yes"; }
     else if (key === "published") { meta.published = val !== "false"; }
@@ -691,6 +700,137 @@ async function syncNotes() {
   console.log("已渲染 " + entries.length + " 篇随笔 → /notes" + (tags.length ? "；标签：" + tags.join("、") + " → /tag/<slug>" : ""));
 }
 
+// ================= 英文笔记（观影查词） =================
+// 源文件：english-src/*.md；生成：/english 索引、/english-note/<slug> 详情、english.json
+function englishChips(words) {
+  return '<div class="english-chips" aria-label="本片词表">' + (words || []).map(function (w) {
+    return "<span>" + escapeHtml(w) + "</span>";
+  }).join("") + "</div>";
+}
+
+function renderEnglishCard(entry) {
+  const href = "/english-note/" + encodeURIComponent(entry.slug);
+  return '<article class="english-card"><a class="english-card-link" href="' + href + '">' +
+    '<div class="english-card-top"><span class="english-card-kicker">' + escapeHtml(entry.kicker || "英文笔记 · 观影查词") + "</span>" +
+    '<time class="english-card-date" datetime="' + escapeHtml(entry.date) + '">' + escapeHtml(fmtDate(entry.date)) + "</time></div>" +
+    '<h2 class="english-card-title">' + escapeHtml(entry.title) + "</h2>" +
+    (entry.movieEn ? '<p class="english-card-en">' + escapeHtml(entry.movieEn) + "</p>" : "") +
+    (entry.dek ? '<p class="english-card-dek">' + escapeHtml(entry.dek) + "</p>" : "") +
+    englishChips(entry.words) +
+    '<div class="english-card-foot"><span>' + (entry.wordCount ? entry.wordCount + " 个词 · " : "") + "约 " + entry.minutes + ' 分钟</span><span class="english-card-more">打开这份笔记 <span aria-hidden="true">→</span></span></div>' +
+    "</a></article>";
+}
+
+function renderEnglishIndexHtml(entries) {
+  const intro = "在电影、对白和字幕里遇见一个词，就把它留下来。这里收着观影查词后的单词笔记：有原句，有解释，也有当时的语境。";
+  const desc = "纪遇的花 · 英文笔记：" + intro;
+  const latest = entries.length ? entries[0].date : "";
+  const wordTotal = entries.reduce(function (n, e) { return n + (e.wordCount || 0); }, 0);
+  const stats = entries.length ? "共 " + entries.length + " 份 · " + wordTotal + " 个词 · 最近更新 " + fmtDate(latest) : "还没有英文笔记";
+  const cards = entries.length ? entries.map(renderEnglishCard).join("") : '<p class="notes-empty">这里还没有英文笔记。</p>';
+  return pageHead("英文笔记 · " + SITE_NAME, desc, "page-english", socialHead("英文笔记 · " + SITE_NAME, desc, SITE_URL + "/english", "website")) +
+    '<article class="article english-index">' +
+    '<div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">英文笔记</span></div>' +
+    '<header class="notes-head english-head">' +
+    '<p class="kicker">English Notes · 观影拾词</p>' +
+    '<div class="notes-head-row">' +
+    '<h1 class="notes-title">英文笔记</h1>' +
+    '<p class="notes-intro">' + intro + "</p>" +
+    "</div>" +
+    '<p class="notes-meta"><span>' + stats + "</span></p>" +
+    "</header>" +
+    '<section class="english-list" aria-label="英文笔记列表">' + cards + "</section>" +
+    "</article>" + pageFoot;
+}
+
+function renderEnglishNoteHtml(entry, prev, next) {
+  const title = entry.title || "英文笔记";
+  const desc = entry.dek || entry.summary || "";
+  const url = SITE_URL + "/english-note/" + encodeURIComponent(entry.slug);
+  const kicker = (entry.kicker || "英文笔记 · 观影查词") + " · " + fmtDate(entry.date) + " · 约 " + entry.minutes + " 分钟";
+  const facts = [entry.movieEn, entry.wordCount ? entry.wordCount + " 个词" : ""].filter(Boolean).join(" · ");
+  const factsHtml = facts ? '<p class="english-note-facts">' + escapeHtml(facts) + "</p>" : "";
+  const toc = entry.words && entry.words.length
+    ? '<nav class="english-toc" aria-label="词表"><span class="english-toc-label">词表</span>' + entry.words.map(function (w, i) {
+        return '<a href="#word-' + slugify(w) + '"><span class="english-toc-num">' + String(i + 1).padStart(2, "0") + '</span><span class="english-toc-word">' + escapeHtml(w) + "</span></a>";
+      }).join("") + "</nav>"
+    : "";
+  const navHtml = (prev || next)
+    ? '<nav class="post-nav english-nav">' +
+      (prev ? '<a class="prev" href="/english-note/' + encodeURIComponent(prev.slug) + '"><span class="dir">上一篇英文笔记</span><span class="ttl">' + escapeHtml(prev.title) + "</span></a>" : "<span></span>") +
+      (next ? '<a class="next" href="/english-note/' + encodeURIComponent(next.slug) + '"><span class="dir">下一篇英文笔记</span><span class="ttl">' + escapeHtml(next.title) + "</span></a>" : "<span></span>") +
+      "</nav>"
+    : "";
+  return pageHead(title + " · 英文笔记 · " + SITE_NAME, desc, "page-english page-english-note", socialHead(title + " · 英文笔记 · " + SITE_NAME, desc, url, "article")) +
+    '<article class="article english-article">' +
+    '<div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><a class="crumb" href="/english">英文笔记</a><span class="crumb-sep">/</span><span class="crumb-cur">' + escapeHtml(title) + "</span></div>" +
+    '<header class="article-head">' +
+    '<p class="kicker">' + escapeHtml(kicker) + "</p>" +
+    '<h1 class="article-title">' + escapeHtml(title) + "</h1>" +
+    (entry.dek ? '<p class="article-dek">' + escapeHtml(entry.dek) + "</p>" : "") +
+    factsHtml +
+    "</header>" +
+    toc +
+    '<div class="article-body english-note-body">' + entry.html + "</div>" +
+    '<div class="endmark" aria-hidden="true">· · ·</div>' +
+    navHtml +
+    '<p class="article-back"><a class="crumb" href="/english">← 回到英文笔记</a></p>' +
+    "</article>" + pageFoot;
+}
+
+function syncEnglishNotes() {
+  if (!existsSync(englishSrcDir)) return;
+  if (!existsSync(englishHtmlDir)) mkdirSync(englishHtmlDir, { recursive: true });
+  const entries = [];
+  for (const f of readdirSync(englishSrcDir).filter(function (x) { return x.endsWith(".md") && !x.startsWith("_"); })) {
+    const src = readFileSync(join(englishSrcDir, f), "utf8");
+    const meta = parseMeta(src);
+    if (meta.published === false) continue;
+    const out = mdToHtml(src);
+    const words = [];
+    let hm;
+    const hre = /<h2>([^<]+)<\/h2>/g;
+    while ((hm = hre.exec(out.html))) words.push(hm[1].trim());
+    const decorated = out.html.replace(/<h2>([^<]+)<\/h2>/g, function (m, heading) {
+      return '<h2 class="english-word-title" id="word-' + slugify(heading.trim()) + '">' + heading.trim() + "</h2>";
+    });
+    const plain = decorated.replace(/<[^>]+>/g, "");
+    const date = meta.date || statSync(join(englishSrcDir, f)).mtime.toISOString().slice(0, 10);
+    const slug = slugify(meta.slug || basename(f, ".md"));
+    entries.push({
+      slug: slug,
+      title: meta.title || basename(f, ".md"),
+      date: date,
+      year: String(date).slice(0, 4),
+      kicker: meta.kicker || "英文笔记 · 观影查词",
+      summary: meta.summary || "",
+      dek: meta.dek || meta.summary || "",
+      movie: meta.movie || "",
+      movieEn: meta.movie_en || "",
+      wordCount: meta.word_count || words.length,
+      minutes: meta.reading_minutes || Math.max(1, Math.round(plain.length / 400)),
+      words: words,
+      html: decorated
+    });
+  }
+  entries.sort(function (a, b) { return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (a.slug < b.slug ? -1 : 1); });
+  const publicEntries = entries.map(function (e) {
+    return { slug: e.slug, title: e.title, date: e.date, year: e.year, kicker: e.kicker, summary: e.summary, dek: e.dek, movie: e.movie, movieEn: e.movieEn, wordCount: e.wordCount, minutes: e.minutes, words: e.words };
+  });
+  writeFileSync(englishDataPath, JSON.stringify(publicEntries, null, 2) + "\n", "utf8");
+  for (let i = 0; i < entries.length; i++) {
+    const prev = i > 0 ? entries[i - 1] : null;
+    const next = i < entries.length - 1 ? entries[i + 1] : null;
+    writeFileSync(join(englishHtmlDir, entries[i].slug + ".html"), renderEnglishNoteHtml(entries[i], prev, next), "utf8");
+  }
+  const active = new Set(entries.map(function (e) { return e.slug + ".html"; }));
+  for (const f of readdirSync(englishHtmlDir).filter(function (x) { return x.endsWith(".html"); })) {
+    if (!active.has(f)) rmSync(join(englishHtmlDir, f));
+  }
+  writeFileSync(englishIndexPath, renderEnglishIndexHtml(entries), "utf8");
+  console.log("已渲染 " + entries.length + " 份英文笔记 → /english；详情 → /english-note/<slug>");
+}
+
 // 「碎片」卡片（title: 碎片，如 page-small records.md）→ talk.json / sparks.json
 function parseFragments(raw) {
   const text = String(raw || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
@@ -944,6 +1084,8 @@ async function sync() {
 
   // 写作库「随笔」文件夹 → 独立随笔流
   await syncNotes();
+  // 英文笔记（观影查词）：english-src/*.md → /english 与 /english-note/<slug>
+  syncEnglishNotes();
 }
 
 function commitAll(msg) {

@@ -1,4 +1,4 @@
-// 自动发布守望：盯着写作库、随笔文件夹和「纪遇的花」页面卡片，停手 3 分钟后自动跑一次 publish.mjs
+// 自动发布守望：盯着写作库、随笔文件夹、「纪遇的花」页面卡片和英文笔记源，停手 3 分钟后自动跑一次 publish.mjs
 // 用法：node tools/watch.mjs   （开机自启由启动文件夹里的 vbs 负责）
 // 日志：tools/publish.log
 import { watch, existsSync, readFileSync, writeFileSync, appendFileSync, statSync, unlinkSync } from "node:fs";
@@ -19,6 +19,7 @@ try { config = JSON.parse(readFileSync(configPath, "utf8")); } catch (e) {}
 const sourceDir = String(config.sourceDir || "").replace(/\\/g, "/");
 const notesDir = String(config.notesDir || join(sourceDir, "..", "随笔")).replace(/\\/g, "/");
 const cardsDir = String(config.cardsDir || join(sourceDir, "..", "纪遇的花")).replace(/\\/g, "/");
+const englishDir = join(root, "english-src");
 
 function stamp() {
   const d = new Date();
@@ -108,7 +109,8 @@ function onChange(dir) {
 const dirs = [
   { label: "写作库", dir: sourceDir },
   { label: "随笔", dir: notesDir },
-  { label: "纪遇的花", dir: cardsDir }
+  { label: "纪遇的花", dir: cardsDir },
+  { label: "英文笔记", dir: englishDir }
 ].filter(function (item, index, all) {
   return item.dir && all.findIndex(function (x) { return x.dir === item.dir; }) === index;
 });

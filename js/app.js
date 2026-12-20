@@ -4,6 +4,8 @@
   var platesSection = document.getElementById("plates-section");
   var notesSection = document.getElementById("notes-section");
   var homeNotesEl = document.getElementById("home-notes");
+  var englishSection = document.getElementById("english-section");
+  var homeEnglishEl = document.getElementById("home-english");
   var yearsEl = document.getElementById("years");
   var sparksEl = document.getElementById("sparks");
 
@@ -121,6 +123,24 @@
     }).join("");
   }
 
+  function renderEnglish(entries) {
+    if (!englishSection || !homeEnglishEl) return;
+    var list = (entries || []).slice(0, 1);
+    englishSection.hidden = list.length === 0;
+    homeEnglishEl.innerHTML = list.map(function (e) {
+      var href = "/english-note/" + encodeURIComponent(e.slug);
+      var chips = (e.words || []).map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("");
+      return '<a class="home-english-card" href="' + href + '">' +
+        '<span class="home-english-top"><span class="home-english-kicker">' + esc(e.kicker || "英文笔记 · 观影查词") + '</span><time datetime="' + esc(e.date) + '">' + esc(fmtDate(e.date)) + "</time></span>" +
+        '<span class="home-english-title">' + esc(e.title) + "</span>" +
+        (e.movieEn ? '<span class="home-english-en">' + esc(e.movieEn) + "</span>" : "") +
+        (e.dek ? '<span class="home-english-dek">' + esc(e.dek) + "</span>" : "") +
+        '<span class="english-chips" aria-label="本片词表">' + chips + "</span>" +
+        '<span class="home-english-foot"><span>' + (e.wordCount ? esc(e.wordCount) + " 个词 · " : "") + "约 " + esc(e.minutes || 1) + ' 分钟</span><span class="home-english-more">打开这份笔记 <span aria-hidden="true">→</span></span></span>' +
+        "</a>";
+    }).join("");
+  }
+
   function renderYears(posts) {
     if (!yearsEl) return;
     var counts = {};
@@ -152,9 +172,10 @@
   });
   var pNotes = fetch("/notes.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   var pNow = fetch("/now.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  var pEnglish = fetch("/english.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   var pSite = fetch("/site.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
 
-  Promise.all([pPosts, pTalk, pNotes, pNow, pSite]).then(function (res) {
+  Promise.all([pPosts, pTalk, pNotes, pNow, pSite, pEnglish]).then(function (res) {
     var posts = res[0].slice().sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.slug < b.slug ? -1 : 1;
@@ -178,6 +199,7 @@
     renderSparks(talk);
     renderNow(res[3]);
     renderNotes(notes);
+    renderEnglish(res[5]);
     renderYears(posts);
   }).catch(function () {
     if (leadEl) leadEl.innerHTML = '<p class="placeholder">内容加载失败，请刷新重试。</p>';
