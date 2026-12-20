@@ -56,6 +56,13 @@ published: true            # false = 不发布
 
 `notes.html`、`note/`、`tag/`、`note-src/`、`notes.json` 都由发布脚本生成，不要手改。
 
+## 英文笔记（观影查词）
+
+- 发布源放在 `english-src/<slug>.md`，一份 Markdown 是一张观影单词笔记；开头写 `kind: english-note`，以及 `title / date / slug / summary / dek / movie / movie_en / word_count / reading_minutes`。
+- 正文以 `## 单词` 组织每个词，下面可以放列表、引用和 `### / ####` 小标题。发布脚本会渲染 `/english` 索引、`/english-note/<slug>` 详情页和 `english.json`；首页显示最新一份。
+- 目前这张《蜘蛛侠：英雄无归》笔记的原始卡片先暂存在 `E:\Obsidian\信息流\1 Inbox\《蜘蛛侠：英雄无归》英文单词笔记.md`，后续再迁移；博客发布副本在 `english-src/`。
+- 首页的「英文笔记」栏和全站导航会自动出现；自动发布守望也会盯着 `english-src/`。
+
 ## 页面卡片与碎片
 
 - 「纪遇的花」文件夹里的 `page-*.md` 会同步成独立页面：`page-about.md` → `/about`、`page-now.md` → `/now`、`page-links.md` → `/links` 等。
@@ -68,7 +75,7 @@ published: true            # false = 不发布
 后台有一个守望进程 `tools/watch.mjs`：
 
 - 开机自启（启动文件夹里的 `jiyu-blog-autopublish.vbs`，静默运行）；
-- 盯着写作库根目录、`notesDir`（随笔）、`cardsDir`（「纪遇的花」页面卡片）里的 `.md`，**停手 3 分钟**后自动跑一次发布；
+- 盯着写作库根目录、`notesDir`（随笔）、`cardsDir`（「纪遇的花」页面卡片）和 `english-src/`（英文笔记）里的 `.md`，**停手 3 分钟**后自动跑一次发布；
 - 失败每 10 分钟重试，最多 6 次；开机时会补发一次（关机期间写的东西也能上去）；
 - 日志在 `tools/publish.log`（超过 300KB 自动清空）；
 
@@ -87,6 +94,7 @@ published: true            # false = 不发布
 - `post/<slug>.html` —— 每篇文章的静态页（自动生成）
 - `note-src/*.md` —— 规范化后的随笔源（自动生成）
 - `tag/<slug>.html` —— 点击随笔标签后进入的标签页（自动生成）
+- `english-src/*.md` —— 英文笔记发布源；`english-note/<slug>.html`、`english.html`、`english.json` 是生成的详情页、索引和首页数据
 - `deks.json` —— 首页导语（按 slug 写一句，会显示在卡片和文章页）
 - `talk.json` / `sparks.json` —— 碎片（由卡片自动生成）
 - `now.json` / `site.json` —— 首页「在场」摘要与构建时间（自动生成）
