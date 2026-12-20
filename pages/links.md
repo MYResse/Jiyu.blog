@@ -2,11 +2,21 @@
 title: 友链
 date: 2026-12-13
 ---
+创建：2026年12月13日
+更新：2026年12月20日 星期日
 
-2026年12月13日
+[关于 · 纪遇的花](https://jiyusflowers.com/about)：关于我和我的博客介绍。
 
-- [希路路克](https://xiluluke.com/)
-- [折木小记](https://zhemunotes.com/)
-- [月晖](https://yuehuiserendipity.com/)
-- [陈杨树下](https://demochen.com/)
-- [梁三川](https://liangmouyin.com/)
+下面是我一些经常看的朋友博客链接。我很想写一点东西，但我又写不出来什么。我希望朋友们看到了不会骂我。
+
+[希路路克](https://xiluluke.com/)：希路路克，一个辩证的极简主义者。他的写作让我感受到生活丰富的一面。
+
+[折木小记](https://zhemunotes.com/)：折木，公众号推流认识的朋友，他的知识管理理念我非常喜欢。
+
+[月晖](https://yuehuiserendipity.com/)：月晖，07后，北京人，日更选手。文章兼具深度和美感，文字平实又有趣。
+
+[陈杨树下](https://demochen.com/)：Demochen，最早认识的朋友。目前在看他的老树新芥，写得很好。
+
+[梁三川](https://liangmouyin.com/)：梁三川，日更选手。如果你不知道看点什么，看他准没有错。
+
+目前我知道的是这几位，如果你也想添加博客友链，欢迎和我交流。
