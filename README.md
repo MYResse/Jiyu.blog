@@ -78,6 +78,7 @@ published: true            # false = 不发布
 - 开机自启（启动文件夹里的 `jiyu-blog-autopublish.vbs`，静默运行）；
 - 盯着写作库根目录、`notesDir`（随笔）、`cardsDir`（「纪遇的花」页面卡片）和 `english-src/`（英文笔记）里的 `.md`，**停手 3 分钟**后自动跑一次发布；
 - 失败每 10 分钟重试，最多 6 次；开机时会补发一次（关机期间写的东西也能上去）；
+- 直连 `github.com` 失败时，发布脚本会自动改用 GitHub API 推送（不依赖本地远端历史）；
 - 日志在 `tools/publish.log`（超过 300KB 自动清空）；
 
 想停掉：删掉启动文件夹里的 `jiyu-blog-autopublish.vbs`，再在任务管理器里结束那个 node 进程。

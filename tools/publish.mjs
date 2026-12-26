@@ -1106,6 +1106,59 @@ function pushOnce() {
   const basic = Buffer.from(owner + ":" + token).toString("base64");
   execSync('git -c http.extraheader="AUTHORIZATION: basic ' + basic + '" push origin main', { cwd: root, stdio: "pipe" });
 }
+// 直连 github.com 被墙时，用 GitHub API 把本地树推上去（不依赖本地远端历史）
+async function pushViaApi() {
+  const token = readFileSync(tokenPath, "utf8").trim();
+  const owner = config.github.owner;
+  const repo = config.github.repo;
+  const headers = {
+    Authorization: "Bearer " + token,
+    "User-Agent": "jiyu-blog-publish",
+    Accept: "application/vnd.github+json",
+    "Content-Type": "application/json"
+  };
+  async function api(method, url, body) {
+    const res = await fetch("https://api.github.com" + url, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined });
+    const text = await res.text();
+    if (!res.ok) throw new Error(method + " " + url + " -> " + res.status + " " + text.slice(0, 200));
+    return text ? JSON.parse(text) : {};
+  }
+  const ref = await api("GET", "/repos/" + owner + "/" + repo + "/git/ref/heads/main");
+  const remoteSha = ref.object.sha;
+  const localSha = execSync("git rev-parse HEAD", { cwd: root, stdio: "pipe" }).toString().trim();
+  if (remoteSha === localSha) { console.log("API：远端与本地已经一致。"); return true; }
+  const remoteCommit = await api("GET", "/repos/" + owner + "/" + repo + "/git/commits/" + remoteSha);
+  const remoteTreeSha = remoteCommit.tree.sha;
+  const remoteTree = await api("GET", "/repos/" + owner + "/" + repo + "/git/trees/" + remoteTreeSha + "?recursive=1");
+  const remoteMap = new Map();
+  for (const item of (remoteTree.tree || [])) { if (item.type === "blob") remoteMap.set(item.path, item.sha); }
+  const localOut = execSync("git -c core.quotepath=false ls-tree -r HEAD", { cwd: root, stdio: "pipe" }).toString();
+  const localMap = new Map();
+  for (const line of localOut.split("\n")) {
+    const mm = line.match(/^(\d+) blob ([0-9a-f]+)\t(.+)$/);
+    if (mm) localMap.set(mm[3], { sha: mm[2], mode: mm[1] });
+  }
+  const entries = [];
+  for (const [p, info] of localMap) {
+    if (remoteMap.get(p) === info.sha) continue;
+    const buf = execSync("git cat-file blob " + info.sha, { cwd: root, maxBuffer: 200 * 1024 * 1024 });
+    const blob = await api("POST", "/repos/" + owner + "/" + repo + "/git/blobs", { content: Buffer.from(buf).toString("base64"), encoding: "base64" });
+    entries.push({ path: p, mode: info.mode === "100755" ? "100755" : "100644", type: "blob", sha: blob.sha });
+  }
+  for (const p of remoteMap.keys()) {
+    if (!localMap.has(p)) entries.push({ path: p, mode: "100644", type: "blob", sha: null });
+  }
+  if (!entries.length) { console.log("API：文件已经一致（只是提交不同），无需再推。"); return true; }
+  const tree = await api("POST", "/repos/" + owner + "/" + repo + "/git/trees", { base_tree: remoteTreeSha, tree: entries });
+  const commit = await api("POST", "/repos/" + owner + "/" + repo + "/git/commits", {
+    message: "publish: posts update " + new Date().toISOString().slice(0, 10),
+    tree: tree.sha,
+    parents: [remoteSha]
+  });
+  await api("PATCH", "/repos/" + owner + "/" + repo + "/git/refs/heads/main", { sha: commit.sha, force: false });
+  console.log("已通过 GitHub API 推送（" + entries.length + " 个文件变更）。");
+  return true;
+}
 
 async function main() {
   await sync();
@@ -1143,6 +1196,13 @@ async function main() {
       } else {
         console.log("推送失败（第 " + i + " 次），重试……");
       }
+    }
+  }
+  if (!pushed) {
+    try {
+      if (await pushViaApi()) pushed = true;
+    } catch (e) {
+      console.log("GitHub API 推送也失败：", String(e).slice(0, 200));
     }
   }
   if (pushed) {
