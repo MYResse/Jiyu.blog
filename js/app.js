@@ -7,7 +7,6 @@
   var englishSection = document.getElementById("english-section");
   var homeEnglishEl = document.getElementById("home-english");
   var yearsEl = document.getElementById("years");
-  var sparksEl = document.getElementById("sparks");
 
   function esc(s) { return window.escapeHtml(s); }
   function fmtDate(d) { return String(d || "").replace(/-/g, "."); }
@@ -77,17 +76,6 @@
         '<span class="plate-date">' + esc(fmtMD(p.date)) + "</span></figcaption>" +
         "</figure></a>";
     }).join("");
-  }
-
-  function renderSparks(talk) {
-    if (!sparksEl) return;
-    var list = ((talk && talk.items) || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 1);
-    sparksEl.innerHTML = list.length
-      ? list.map(function (s) {
-        return '<p class="compact-note"><span class="compact-date">' + esc(fmtDate(s.date)) + "</span>" +
-          esc(String(s.text).split("\n")[0]) + "</p>";
-      }).join("")
-      : '<p class="placeholder">还没有碎片。</p>';
   }
 
   function renderNow(now) {
@@ -164,28 +152,21 @@
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   });
-  var pTalk = fetch("/talk.json" + stamp, { cache: "no-store" }).then(function (r) {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
-  }).catch(function () {
-    return fetch("/sparks.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
-  });
   var pNotes = fetch("/notes.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   var pNow = fetch("/now.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   var pEnglish = fetch("/english.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   var pSite = fetch("/site.json" + stamp, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
 
-  Promise.all([pPosts, pTalk, pNotes, pNow, pSite, pEnglish]).then(function (res) {
+  Promise.all([pPosts, pNotes, pNow, pSite, pEnglish]).then(function (res) {
     var posts = res[0].slice().sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.slug < b.slug ? -1 : 1;
     });
-    var notes = res[2].slice().sort(function (a, b) {
+    var notes = res[1].slice().sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.slug < b.slug ? -1 : 1;
     });
-    var talk = Array.isArray(res[1]) ? { items: res[1] } : (res[1] || {});
-    built = (res[4] && res[4].built) || "";
+    built = (res[3] && res[3].built) || "";
     if (!posts.length) throw new Error("empty");
 
     var lead = posts.filter(function (p) { return p.lead; })[0] ||
@@ -196,14 +177,12 @@
     fillMasthead(posts, notes);
     renderLead(lead);
     renderPlates(rest.filter(function (p) { return p.cover; }).slice(0, 3));
-    renderSparks(talk);
-    renderNow(res[3]);
+    renderNow(res[2]);
     renderNotes(notes);
-    renderEnglish(res[5]);
+    renderEnglish(res[4]);
     renderYears(posts);
   }).catch(function () {
     if (leadEl) leadEl.innerHTML = '<p class="placeholder">内容加载失败，请刷新重试。</p>';
     if (yearsEl) yearsEl.innerHTML = '<li class="placeholder">内容加载失败。</li>';
-    if (sparksEl) sparksEl.innerHTML = '<p class="placeholder">内容加载失败。</p>';
   });
 })();

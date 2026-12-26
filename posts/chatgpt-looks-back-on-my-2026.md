@@ -1,7 +1,7 @@
 ---
 title: Chatgpt 回顾我的2026年
 date: 2026-12-22
-summary: 创建 - 2026年12月22日 星期二
+summary: 说明：这个是我看到好友阿江发的公众号，我看完后觉得很有意思。昨天我也搞了一个AI记忆文档，但没有这个有人味，所以就把这个放出来了…
 cover: https://cdn.pixabay.com/photo/2026/12/06/03/31/03-31-49-508_1280.jpg
 slug: chatgpt-looks-back-on-my-2026
 ---

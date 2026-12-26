@@ -32,7 +32,7 @@ const deksPath = join(root, "deks.json");
 const dryRun = process.argv.includes("--dry-run");
 const SITE_NAME = "纪遇的花";
 const SITE_URL = "https://jiyusflowers.com";
-const ASSET_VERSION = "20261220d";
+const ASSET_VERSION = "20261226a";
 
 console.log("==========================================");
 console.log("  纪遇的花 · 一键发布");
@@ -138,9 +138,10 @@ function firstSentence(lines) {
     const t = String(raw).trim();
     if (!t || /^#{1,6}\s/.test(t) || /^!/.test(t) || /^[>|]/.test(t)) continue;
     if (/^\d{4}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}/.test(t)) continue;
+    if (/^(创建|创建日期|创建时间|更新时间|更新日期)\s*[-—:：]?\s*\d{4}\s*年/.test(t)) continue;
     if (/^\d{1,2}[:：]\d{2}/.test(t)) continue;
     if (/^(星期|周)[一二三四五六日天]/.test(t)) continue;
-    if (/^(公众号|文章|链接|反馈|封面|原文|图片来源|参考资料|参考|标签|分类|声明|说明|导语)\s*[:：]/.test(t)) continue;
+    if (/^(公众号|文章|链接|反馈|封面|原文|图片来源|参考资料|参考|标签|分类|声明|导语)\s*[:：]/.test(t)) continue;
     if (/[|｜]/.test(t)) continue;
     return t;
   }
@@ -289,7 +290,7 @@ function prepareBody(html, cover, date) {
   return out;
 }
 
-// 文章页专用：去重封面、去掉日期行、把顶部「公众号：链接」摘出来、给首段首字下沉
+// 文章页专用：去重封面、识别日期/创建日期行、把顶部「公众号：链接」摘出来、给首段首字下沉
 function prepareArticleBody(html, cover, date) {
   let out = String(html || "");
   if (cover) {
@@ -297,24 +298,30 @@ function prepareArticleBody(html, cover, date) {
       return src === cover ? "" : m;
     });
   }
-  out = out.replace(/^<p>([\s\S]*?)<\/p>/, function (m, inner) {
-    const text = inner.replace(/<[^>]+>/g, "").trim();
-    if (!/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日/.test(text)) return m;
-    const parts = String(date || "").split("-").map(function (x) { return parseInt(x, 10); });
-    if (parts.length === 3) {
-      const same = new RegExp("^" + parts[0] + "\\s*年\\s*0?" + parts[1] + "\\s*月\\s*0?" + parts[2] + "\\s*日");
-      if (same.test(text)) return "";
-    }
-    return '<p class="dateline">' + inner + "</p>";
-  });
   const links = [];
+  const dateRe = /^(创建日期|创建时间|创建|更新时间|更新日期|日期|发布于|发表于)?\s*[-—–:：]?\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*(?:星期|周)[一二三四五六日天])?\s*$/;
   let stopped = false;
   out = out.replace(/<p>([\s\S]*?)<\/p>/g, function (m, inner) {
     if (stopped) return m;
+    const hasImg = /<img\b/i.test(inner);
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    if (hasImg && !text) return m;
+    const dm = text.match(dateRe);
+    if (dm) {
+      if (!dm[1]) {
+        const parts = String(date || "").split("-").map(function (x) { return parseInt(x, 10); });
+        if (parts.length === 3) {
+          const same = new RegExp("^" + parts[0] + "\\s*年\\s*0?" + parts[1] + "\\s*月\\s*0?" + parts[2] + "\\s*日");
+          if (same.test(text)) return "";
+        }
+      }
+      return '<p class="dateline">' + inner + "</p>";
+    }
+    if (hasImg) return m;
+    if (!text) return m;
     const anchors = inner.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) || [];
     const rest = inner.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").trim();
-    const hasImg = /<img\b/i.test(inner);
-    if (!hasImg && anchors.length === 1) {
+    if (anchors.length === 1) {
       const labelMatch = rest.match(/^(公众号链接|公众号|原文链接|原文|文章来源|来源|文章链接|文章)\s*[:：]?\s*$/);
       if (labelMatch) {
         const rawLabel = labelMatch[1];
@@ -327,8 +334,7 @@ function prepareArticleBody(html, cover, date) {
         return "";
       }
     }
-    if (hasImg) return m;
-    if (rest) stopped = true;
+    stopped = true;
     return m;
   });
   const re = /<p([^>]*)>/g;
@@ -345,11 +351,33 @@ function prepareArticleBody(html, cover, date) {
   return { html: out, links: links };
 }
 
+// 给文章里的大小标题加上锚点，并生成大纲
+function buildToc(html) {
+  const items = [];
+  let n = 0;
+  const out = String(html || "").replace(/<h([1-3])>([\s\S]*?)<\/h\1>/g, function (m, level, inner) {
+    const text = inner.replace(/<[^>]+>/g, "").trim();
+    if (!text) return m;
+    n++;
+    const id = "sec-" + n;
+    items.push({ level: Number(level), id: id, text: text });
+    return "<h" + level + ' id="' + id + '">' + inner + "</h" + level + ">";
+  });
+  return { html: out, items: items };
+}
+function renderTocList(items) {
+  return "<ul>" + items.map(function (it) {
+    return '<li class="toc-l' + it.level + '"><a href="#' + it.id + '">' + escapeHtml(it.text) + "</a></li>";
+  }).join("") + "</ul>";
+}
+
 function renderPostHtml(entry, prev, next) {
   const title = entry.title || "文章";
   const date = entry.date || "";
   const minutes = entry.minutes || 1;
   const prepared = prepareArticleBody(entry.html, entry.cover, entry.date);
+  const toc = buildToc(prepared.html);
+  const hasToc = toc.items.length >= 2;
   const linksHtml = prepared.links.length
     ? '<p class="article-links">' + prepared.links.map(function (l) {
         return '<span class="article-link"><span class="article-link-label">' + escapeHtml(l.label) + "</span>" + l.anchor + "</span>";
@@ -365,24 +393,43 @@ function renderPostHtml(entry, prev, next) {
       (next ? '<a class="next" href="/post/' + encodeURIComponent(next.slug) + '"><span class="dir">下一篇</span><span class="ttl">' + escapeHtml(next.title) + "</span></a>" : "<span></span>") +
       "</nav>"
     : "";
+  const tocAside = hasToc
+    ? '<aside class="article-toc" aria-label="目录"><p class="toc-title">目录</p>' + renderTocList(toc.items) + "</aside>"
+    : "";
+  const tocMobile = hasToc
+    ? '<details class="toc-mobile"><summary>目录</summary>' + renderTocList(toc.items) + "</details>"
+    : "";
   return pageHead(title + " · " + SITE_NAME, entry.summary || "", "page-post") +
-    '<article class="article">' +
+    '<article class="article' + (hasToc ? " has-toc" : "") + '">' +
     '<div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">长文</span></div>' +
     cover +
+    '<div class="article-layout' + (hasToc ? " with-toc" : " no-toc") + '">' +
+    '<div class="article-main">' +
     '<header class="article-head">' +
     '<p class="kicker">' + escapeHtml(fmtDate(date)) + " · 约 " + minutes + " 分钟</p>" +
     '<h1 class="article-title">' + escapeHtml(title) + "</h1>" +
     dek +
     linksHtml +
     "</header>" +
-    '<div class="article-body post-content">' + prepared.html + "</div>" +
+    tocMobile +
+    '<div class="article-body post-content">' + toc.html + "</div>" +
     '<div class="endmark" aria-hidden="true">· · ·</div>' +
     navHtml +
     '<p class="article-back"><a class="crumb" href="/">← 回到花园</a></p>' +
+    "</div>" +
+    tocAside +
+    "</div>" +
     "</article>" + pageFoot;
 }
 function renderPageHtml(name, meta, html) {
-  const title = meta.title || name;
+  let title = meta.title || name;
+  let body = String(html || "");
+  const leadH1 = body.match(/^\s*<h1>([\s\S]*?)<\/h1>\s*/);
+  if (leadH1) {
+    const t = leadH1[1].replace(/<[^>]+>/g, "").trim();
+    if (t) title = t;
+    body = body.slice(leadH1[0].length);
+  }
   const lead = meta.summary || "";
   return pageHead(title + " · " + SITE_NAME, lead, "page-" + name) +
     '<article class="article page-article">' +
@@ -391,7 +438,7 @@ function renderPageHtml(name, meta, html) {
     '<h1 class="article-title">' + escapeHtml(title) + "</h1>" +
     (lead ? '<p class="article-dek">' + escapeHtml(lead) + "</p>" : "") +
     "</header>" +
-    '<div class="article-body post-content prose">' + prepareBody(html, "") + "</div>" +
+    '<div class="article-body post-content prose">' + prepareBody(body, "") + "</div>" +
     "</article>" + pageFoot;
 }
 
@@ -831,39 +878,7 @@ function syncEnglishNotes() {
   console.log("已渲染 " + entries.length + " 份英文笔记 → /english；详情 → /english-note/<slug>");
 }
 
-// 「碎片」卡片（title: 碎片，如 page-small records.md）→ talk.json / sparks.json
-function parseFragments(raw) {
-  const text = String(raw || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
-  const fm = text.match(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/);
-  const body = fm ? text.slice(fm[0].length) : text;
-  const lines = body.split("\n");
-  const dateRe = /^(\d{4})\s*[.\-/年]\s*(\d{1,2})\s*[.\-/月]\s*(\d{1,2})\s*日?\s*(.*)$/;
-  const intro = [];
-  const items = [];
-  let i = 0;
-  while (i < lines.length && !dateRe.test(lines[i].trim())) {
-    const t = lines[i].trim();
-    if (t) intro.push(t);
-    i++;
-  }
-  while (i < lines.length) {
-    const m = lines[i].trim().match(dateRe);
-    if (!m) { i++; continue; }
-    const date = m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
-    const parts = [];
-    if ((m[4] || "").trim()) parts.push(m[4].trim());
-    i++;
-    while (i < lines.length && !dateRe.test(lines[i].trim())) {
-      const t2 = lines[i].trim();
-      if (t2) parts.push(t2);
-      i++;
-    }
-    if (parts.length) items.push({ date: date, text: parts.join("\n") });
-  }
-  return { intro: intro.join("\n").trim(), items: items };
-}
-
-// 「纪遇的花」里的 page-*.md → 独立页面（关于 / 在场 / 发现 / 友链）；「碎片」卡片 → talk.json
+// 「纪遇的花」里的 page-*.md → 独立页面（关于 / 在场 / 发现 / 友链）
 function syncCardPages() {
   if (pagesFrom === "blog") return;
   if (!cardsDir || !existsSync(cardsDir)) {
@@ -872,28 +887,14 @@ function syncCardPages() {
   }
   const files = readdirSync(cardsDir).filter(function (f) { return /^page-.*\.md$/i.test(f); });
   const active = new Set();
-  let talk = null;
   for (const f of files) {
     const raw = readFileSync(join(cardsDir, f), "utf8");
     const meta = parseMeta(raw);
     if (meta.published === false) { console.log("⏭ 跳过（未发布的页面）: " + f); continue; }
-    const title = String(meta.title || "").trim();
-    if (title === "碎片" || /^page-(talk|sparks|small[ _-]?records)\.md$/i.test(f)) {
-      talk = parseFragments(raw);
-      console.log("识别为碎片卡片: " + f);
-      continue;
-    }
     const target = f.replace(/^page-/i, "");
     active.add(target);
     writeFileSync(join(pagesDir, target), raw.replace(/^\uFEFF/, "").trim() + "\n", "utf8");
     console.log("已同步页面卡片: " + f + " → pages/" + target);
-  }
-  if (talk) {
-    const items = talk.items.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-    const updated = items.length ? items[0].date : "";
-    writeFileSync(join(root, "talk.json"), JSON.stringify({ intro: talk.intro, updated: updated, items: items }, null, 2) + "\n", "utf8");
-    writeFileSync(join(root, "sparks.json"), JSON.stringify(items, null, 2) + "\n", "utf8");
-    console.log("已同步碎片卡片：导语 + " + items.length + " 条");
   }
   for (const f of readdirSync(pagesDir).filter(function (x) { return x.endsWith(".md"); })) {
     if (!active.has(f)) {
@@ -911,19 +912,26 @@ function writeNowJson() {
   const raw = readFileSync(p, "utf8");
   const meta = parseMeta(raw);
   const out = mdToHtml(raw);
-  const pieces = [];
-  const re = /<p>([\s\S]*?)<\/p>/g;
+  const chunks = [];
+  const blockRe = /<h1[^>]*>([\s\S]*?)<\/h1>|<p>([\s\S]*?)<\/p>/g;
   let m;
-  while ((m = re.exec(out.html))) {
-    const t = m[1].replace(/<[^>]+>/g, "").trim();
+  while ((m = blockRe.exec(out.html))) {
+    if (m[1]) {
+      if (/碎片记录|Small Records/i.test(m[1].replace(/<[^>]+>/g, ""))) break;
+      continue;
+    }
+    if (!m[2] || /<img\b/i.test(m[2])) continue;
+    const t = m[2].replace(/<[^>]+>/g, "").trim();
     if (!t) continue;
     if (/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日/.test(t)) continue;
     if (/^这里是「?Now」?页面/.test(t)) continue;
-    pieces.push(t);
-    if (pieces.join(" ").length > 110) break;
+    if (/^(创建|更新|发布)/.test(t) && /\d{4}/.test(t)) continue;
+    chunks.push(t);
   }
-  let excerpt = pieces.join(" ");
-  if (excerpt.length > 130) excerpt = excerpt.slice(0, 130).trim() + "…";
+  const text = chunks.join("");
+  const three = text.match(/^[\s\S]*?。[\s\S]*?。[\s\S]*?。/);
+  let excerpt = (three ? three[0] : text).trim();
+  if (excerpt.length > 220) excerpt = excerpt.slice(0, 220).trim() + "…";
   const dm = String(raw).match(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
   const updated = dm
     ? dm[1] + "-" + String(dm[2]).padStart(2, "0") + "-" + String(dm[3]).padStart(2, "0")

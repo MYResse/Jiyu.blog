@@ -8,19 +8,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="/css/style.css?v=20261220d">
+<link rel="stylesheet" href="/css/style.css?v=20261226a">
 </head>
 <body class="page-post">
 <div class="layout">
   <header class="topbar" id="site-topbar"></header>
   <main class="main">
     <div class="main-inner">
-<article class="article"><div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">长文</span></div><header class="article-head"><p class="kicker">2023.05.22 · 约 19 分钟</p><h1 class="article-title">INKP 搭建PKM系统 上篇</h1></header><div class="article-body post-content"><p class="lede"><strong>Reference：</strong>2023年5月报告</p>
+<article class="article has-toc"><div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">长文</span></div><div class="article-layout with-toc"><div class="article-main"><header class="article-head"><p class="kicker">2023.05.22 · 约 19 分钟</p><h1 class="article-title">INKP 搭建PKM系统 上篇</h1></header><details class="toc-mobile"><summary>目录</summary><ul><li class="toc-l1"><a href="#sec-1">反馈</a></li><li class="toc-l3"><a href="#sec-2">资料</a></li><li class="toc-l3"><a href="#sec-3">草稿</a></li><li class="toc-l1"><a href="#sec-4">前言</a></li><li class="toc-l1"><a href="#sec-5">笔记内容</a></li><li class="toc-l1"><a href="#sec-6">笔记展示</a></li><li class="toc-l3"><a href="#sec-7">元信息 vs. 推进</a></li><li class="toc-l3"><a href="#sec-8">计算机 vs. 人脑</a></li><li class="toc-l1"><a href="#sec-9">展示思路</a></li><li class="toc-l3"><a href="#sec-10">常用的技巧</a></li><li class="toc-l3"><a href="#sec-11">核心理念</a></li><li class="toc-l1"><a href="#sec-12">INKP 拓展</a></li><li class="toc-l3"><a href="#sec-13">INKP 优势</a></li><li class="toc-l3"><a href="#sec-14">INKP+</a></li><li class="toc-l3"><a href="#sec-15">笔记系统</a></li><li class="toc-l1"><a href="#sec-16">结尾</a></li><li class="toc-l1"><a href="#sec-17">第一大脑</a></li><li class="toc-l3"><a href="#sec-18">贝叶斯法则</a></li><li class="toc-l1"><a href="#sec-19">Obsidian</a></li><li class="toc-l3"><a href="#sec-20">如何实践</a></li><li class="toc-l3"><a href="#sec-21">Obsidian 使用</a></li></ul></details><div class="article-body post-content"><p class="lede"><strong>Reference：</strong>2023年5月报告</p>
 <ul>
 <li><strong>排版器：</strong> <a href="https://md.openwrite.cn/" target="_blank" rel="noopener">微信 Markdown 编辑器 (openwrite.cn)</a></li>
 <li><strong>文章链接：</strong> <a href="https://mp.weixin.qq.com/s/cxfuBq6ourxWNsCe69EkGA" target="_blank" rel="noopener">理解笔记，从头搭建你的PKM系统 | 上篇 (qq.com)</a></li>
 </ul>
-<h1>反馈</h1>
+<h1 id="sec-1">反馈</h1>
 <p>反馈：</p>
 <ul>
 <li>这次写作暴露了很多问题，很多在阅读上，知识管理上面的问题。</li>
@@ -37,7 +37,7 @@
 <li>补充：发表文章时可以关掉，用手机流量发表，时间上差不多就可以。</li>
 </ul>
 <hr>
-<h3>资料</h3>
+<h3 id="sec-2">资料</h3>
 <ul>
 <li><a href="https://sspai.com/post/77144" target="_blank" rel="noopener">找笔记方便、写作又给力的知识库，我是这么搭建出来的 - 少数派 (sspai.com)</a></li>
 <li><a href="https://notes.oldwinter.top/lyt-%E7%AC%94%E8%AE%B0%E6%A1%86%E6%9E%B6" target="_blank" rel="noopener">LYT 笔记框架 — 🌱 oldwinterの数字花园</a></li>
@@ -50,7 +50,7 @@
 <li><a href="https://zhuanlan.zhihu.com/p/403324943" target="_blank" rel="noopener">什么是知识图谱？有哪些典型应用？终于有人讲明白了 - 知乎 (zhihu.com)</a></li>
 <li><a href="http://www.uml.org.cn/ai/202005131.asp" target="_blank" rel="noopener">知识图谱(Knowledge Graph)之综述理解-人工智能 (uml.org.cn)</a></li>
 </ul>
-<h3>草稿</h3>
+<h3 id="sec-3">草稿</h3>
 <ul>
 <li>双向链接</li>
 <li>知识图谱</li>
@@ -85,7 +85,7 @@
 <li>非要去说，它优先考虑的是信息的结构，也就是它是一个概念，还是一个案例等等。</li>
 </ul>
 <hr>
-<h1>前言</h1>
+<h1 id="sec-4">前言</h1>
 <p>相信很多人都听过知识管理，也看过别人分享的文章。</p>
 <p>可实际操作起来发现有很多不同，很多方法并不能完全照搬。</p>
 <p>这也是我在实践知识管理上的真实反馈，光有方法不懂原理也是一头黑。</p>
@@ -108,7 +108,7 @@
 <p> 笔记不同于一般的信息，甚至它的核心不在于信息整理，在于信息的<strong>流动</strong>。</p>
 <p>下面这张图是关于笔记在记录和展示过程中一些概念框架。</p>
 <p>那就开始分享我的笔记方法，也欢迎一起交流你的知识管理方法~</p>
-<h1>笔记内容</h1>
+<h1 id="sec-5">笔记内容</h1>
 <p>先从笔记入手。作为知识管理的核心——笔记，常常能够带来更大价值。</p>
 <p>可什么是笔记呢？</p>
 <p>从知识管理出发，能够带来<strong>生产力</strong>的就是笔记。从学习出发，由<strong>自己产生</strong>的是&quot;笔记&quot;。</p>
@@ -121,13 +121,13 @@
 <p>如果说第一步的信息加工和整合代表着大脑里的神经第一次融合，那么神经重塑就是在睡觉或休息时遗忘了又再一次融合起来。</p>
 <p>每一次的表述都是强化神经重塑这个过程，使得大脑对这个知识调用越来越顺利。</p>
 <p>笔记的内容是这样产生出来的。可笔记又不完全是这样展示的，所以下面我想谈谈笔记展示。</p>
-<h1>笔记展示</h1>
+<h1 id="sec-6">笔记展示</h1>
 <p>为什么想谈笔记展示的部分？原因是笔记本身作为知识已经被说的很详细了。</p>
 <p>那怕你并不知道神经学的知识，仅仅通过<strong>费曼学习法</strong>你也能完成这个过程，并写出笔记。</p>
 <p>而知识管理就是要这个基础之上，让它更好的完成<strong>从输入到输出</strong>的过程。</p>
 <p><strong>展示</strong>就是把笔记以一种怎样方式表现出来，不同的表现代表着不同内在逻辑。</p>
 <p>其中，笔记展示是记录管理里面最常见的形式，搞清这个问题就明白笔记结构是什么。</p>
-<h3>元信息 vs. 推进</h3>
+<h3 id="sec-7">元信息 vs. 推进</h3>
 <p>上中学时，老师常常让我们上课要做笔记，这样利于复习知识点。</p>
 <p>到大学后用电脑做笔记，比纸质笔记更加方便了。不用再做重复工作了。</p>
 <p>于是，很多人会想在完成笔记后就立马给笔记做一个<strong>编码</strong>让它放到合适的位置上。</p>
@@ -151,7 +151,7 @@
 <p>这也是在学习过程中常常忽略的「<strong>情绪思维</strong>」。</p>
 <p>我们以为会不会继续学习下去在于是否理解，是否掌握它等这些理性因素。</p>
 <p>其实，在学习过程中一些非理性因素也占了很大比例的影响。注重情绪思维，可以让你学得更多，也更愿意学习。</p>
-<h3>计算机 vs. 人脑</h3>
+<h3 id="sec-8">计算机 vs. 人脑</h3>
 <p>在这里我也想提一下关于整理笔记时，模仿的计算机输入和输出。</p>
 <p>想当然的把人脑比作计算机这是不对的，事实上人脑和计算机有很多地方不同。</p>
 <p>用计算机的理念去要求人脑做笔记是不合理的，更好的方式是用人脑来做笔记。</p>
@@ -161,13 +161,13 @@
 <p>它更多的是<strong>像冰化成水，又再次结成冰</strong>的过程。这更符合人脑。</p>
 <p>再者，计算机是没有感情的（暂时还没有）。它并不会像人一样在学习、过程中有很多感受。</p>
 <p>所以，我们人去学习时，适当注意学习以外的事能让我们更加适应学习内容。</p>
-<h1>展示思路</h1>
+<h1 id="sec-9">展示思路</h1>
 <p>在接触知识管理这个领域里面，我发现有很多人都是提到一种方法，然后展开自己讨论。</p>
 <p>没有说这样不好，只是<strong>单纯的高情境下方法人们很难迁移</strong>，更无法从头搭建。</p>
 <p>不知道去改变方法，那很大程度上要受到方法的制约。</p>
 <p>到最后你只能完全采用 ta 的方法，而无法根据自己实际情况搭建自己的方法。</p>
 <p>这是很可惜的。所以，我把常用的展示思路罗列出来，希望能够帮助你更全面的理解知识管理。</p>
-<h3>常用的技巧</h3>
+<h3 id="sec-10">常用的技巧</h3>
 <p><strong>1. 双向链接</strong></p>
 <p>从 2020 年开始爆火的 Obsidian，双向链接就开始进入大众的眼帘中。</p>
 <p>双向链接（bi-directional link）是从单向链接延伸出来的，也就是超链接。</p>
@@ -208,23 +208,23 @@
 <p>地理图表是我想把知识想地理图一样展示出来，这样把知识理论表明在上面能够快速进行讨论。</p>
 <p>许多知识往往是一个方面讨论，其实还可以利用其他维度和范畴进行讨论。</p>
 <p>这样在熟悉情况下，可以利用地理图表的形式快速进行更多的讨论。</p>
-<h3>核心理念</h3>
+<h3 id="sec-11">核心理念</h3>
 <p>从上面的思路来看，它们有很多共用的核心理念。比如联系、框架和信息组合。</p>
 <p>以联系为例， LYT （Liking Your Thinking）思路也是利用知识之间的联系。</p>
 <p>双向链接也是，笔记之间的链接是关键。</p>
 <p>同样，框架也是。单个的笔记并不能解释所有，能构建一个框架会清楚很多。</p>
 <p>这里的框架并不一定是要学术类的，完全可以按照自己的需求来搭建一个。</p>
 <p>而信息组合就是我利用做白板和地理图表经验尝试做出来的，多个信息组合在一起利于发散性思考。</p>
-<h1>INKP 拓展</h1>
+<h1 id="sec-12">INKP 拓展</h1>
 <p>INKP 法是 L 先生创造出来的。为什么我会把它放在第一位？原因很简单，他的方法是我目前在使用的。</p>
 <p>关于笔记的构建，背后可能涉及到很多知识。假如没有这个知识的基础，选择一个比较好的笔记系统模板去尝试会减少很多不必要的麻烦。</p>
 <p>等到后面有一定知识了，再来改造和升级。INKP 就是一种比较好的笔记系统模板。</p>
-<h3>INKP 优势</h3>
+<h3 id="sec-13">INKP 优势</h3>
 <p>INKP 优势在于它把一些重要的知识学习融入到系统里面去，那怕并不理解这些知识也能做好。</p>
 <p>表面上看做笔记好像很简单，但实际上，它要同学习里面的「<strong>信息加工</strong>」、「<strong>记忆</strong>」、「<strong>知识整理</strong>」等等给联系起来，这些都是一些储备知识。</p>
 <p>此外，INKP 还同其他知识如设计心理学、行动心理学等联系起来。这样就更加利于实践操作。</p>
 <p>理解了这些，利用 INKP 或别的笔记系统进行模仿时，就可以创造出更适应笔记的笔记系统。</p>
-<h3>INKP+</h3>
+<h3 id="sec-14">INKP+</h3>
 <p>我在实践 INKP 法一段时间后，我把后面的 <strong>K 和 P</strong> 的概念给延伸了一下，让它同数据库联系起来。</p>
 <p>比如，知识会有主题，会有项目。这些主题或项目下面肯定会需要一些基础数据，比如一本书，一个城市，一部电影等等。</p>
 <p>像这样的数据库卡片我也放在里面，在日后写作或复习当中都会把它链接上去。</p>
@@ -232,30 +232,30 @@
 <p>因此，我也把一些反馈和实践的卡片也记在上面。同时，拓展了文件夹，把一些整理好的信息放入到「<strong>House Card</strong>」里面去。</p>
 <p>像一些书籍、电影、人物卡片等数据库我也创建了文件夹，把它放在里面。</p>
 <p>剩下的就是不断实践，不断修改，不断复习，把不需要的清楚下去。从而保持自己笔记灵活性，高效性。</p>
-<h3>笔记系统</h3>
+<h3 id="sec-15">笔记系统</h3>
 <p>相较于其他作者的观点，我并不会只把笔记放在一个阅读或学习的范畴，更多的是实践和理论的范畴。</p>
 <p>这样一来我的笔记系统也就不仅仅是知识库，更多的还包括我的尝试。</p>
 <p>随着笔记不断增多，我已经把笔记系统同<strong>行动实践</strong>和<strong>输出创作</strong>联系起来，这样更好帮助我进一步学习、创作和成长。</p>
 <p>当我写作一段时间后，我发现<strong>最好的笔记是写作，最好的笔记工具是大脑🧠。</strong></p>
 <p>当你的脑海中有很多这样的笔记思维模型，那说明你就找到打开自己大门的钥匙🔑。</p>
 <p>渐渐的，我就把笔记——第二大脑这个方向转入到我的第一大脑，让自己更加适应知识管理。</p>
-<h1>结尾</h1>
+<h1 id="sec-16">结尾</h1>
 <p>本来后面还想把一些 Obsidian 具体实践给分享下，但字数太多了就放到下一期来做。</p>
 <p>总结一下，整个文章是把笔记系统从笔记出发，然后联系一个各个笔记思路和理念，让读者有一个更全面的认识。最后，重点推崇下先生的 INKP 笔记法。</p>
 <p>当然，这里面也分享了我一些实践过程中的思考。虽然没有具体笔记软件讨论，但我相信这些也能给你一个开始。</p>
 <p>最后，你是怎么做笔记的？你的知识管理有什么见解吗？欢迎在消息框里和我留言~</p>
 <hr>
-<h1>第一大脑</h1>
+<h1 id="sec-17">第一大脑</h1>
 <p>相比于构建自己的第二大脑——笔记系统，<strong>我更加愿意去构建我的第一大脑，也就是我的人脑和身体</strong>。这里的第一大脑，我私下认为并不能完全指人脑，还应该包括人的行为，也就是实践。</p>
 <p>很多人学习完之后，做了笔记就结束了，也就一直停在笔记的基础</p>
-<h3>贝叶斯法则</h3>
-<h1>Obsidian</h1>
-<h3>如何实践</h3>
-<h3>Obsidian 使用</h3>
-<p>Obsidian 有一些它自己的特性，也有一些不太好的地方。</p></div><div class="endmark" aria-hidden="true">· · ·</div><nav class="post-nav"><a class="prev" href="/post/successful-story-narrative-style-discussion"><span class="dir">上一篇</span><span class="ttl">Successful Story Narrative Style Discussion</span></a><a class="next" href="/post/staying-weight-loss-my-thoughts"><span class="dir">下一篇</span><span class="ttl">保持减肥，我的几点思考</span></a></nav><p class="article-back"><a class="crumb" href="/">← 回到花园</a></p></article>      <footer class="site-footer" id="site-footer"></footer>
+<h3 id="sec-18">贝叶斯法则</h3>
+<h1 id="sec-19">Obsidian</h1>
+<h3 id="sec-20">如何实践</h3>
+<h3 id="sec-21">Obsidian 使用</h3>
+<p>Obsidian 有一些它自己的特性，也有一些不太好的地方。</p></div><div class="endmark" aria-hidden="true">· · ·</div><nav class="post-nav"><a class="prev" href="/post/successful-story-narrative-style-discussion"><span class="dir">上一篇</span><span class="ttl">Successful Story Narrative Style Discussion</span></a><a class="next" href="/post/staying-weight-loss-my-thoughts"><span class="dir">下一篇</span><span class="ttl">保持减肥，我的几点思考</span></a></nav><p class="article-back"><a class="crumb" href="/">← 回到花园</a></p></div><aside class="article-toc" aria-label="目录"><p class="toc-title">目录</p><ul><li class="toc-l1"><a href="#sec-1">反馈</a></li><li class="toc-l3"><a href="#sec-2">资料</a></li><li class="toc-l3"><a href="#sec-3">草稿</a></li><li class="toc-l1"><a href="#sec-4">前言</a></li><li class="toc-l1"><a href="#sec-5">笔记内容</a></li><li class="toc-l1"><a href="#sec-6">笔记展示</a></li><li class="toc-l3"><a href="#sec-7">元信息 vs. 推进</a></li><li class="toc-l3"><a href="#sec-8">计算机 vs. 人脑</a></li><li class="toc-l1"><a href="#sec-9">展示思路</a></li><li class="toc-l3"><a href="#sec-10">常用的技巧</a></li><li class="toc-l3"><a href="#sec-11">核心理念</a></li><li class="toc-l1"><a href="#sec-12">INKP 拓展</a></li><li class="toc-l3"><a href="#sec-13">INKP 优势</a></li><li class="toc-l3"><a href="#sec-14">INKP+</a></li><li class="toc-l3"><a href="#sec-15">笔记系统</a></li><li class="toc-l1"><a href="#sec-16">结尾</a></li><li class="toc-l1"><a href="#sec-17">第一大脑</a></li><li class="toc-l3"><a href="#sec-18">贝叶斯法则</a></li><li class="toc-l1"><a href="#sec-19">Obsidian</a></li><li class="toc-l3"><a href="#sec-20">如何实践</a></li><li class="toc-l3"><a href="#sec-21">Obsidian 使用</a></li></ul></aside></div></article>      <footer class="site-footer" id="site-footer"></footer>
     </div>
   </main>
 </div>
-<script src="/js/common.js?v=20261220d"></script>
+<script src="/js/common.js?v=20261226a"></script>
 </body>
 </html>

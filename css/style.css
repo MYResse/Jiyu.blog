@@ -340,22 +340,6 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
 }
 .years a:hover .year-label .y { color: var(--accent); }
 
-/* ---------- 碎片 ---------- */
-.fragments {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.4rem;
-}
-.fragment { padding-top: 0; }
-.fragment-date {
-  display: block;
-  font-family: var(--serif);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-  color: var(--faint);
-}
-.fragment-text { margin: 0.4rem 0 0; font-size: 0.95rem; line-height: 1.85; color: var(--ink-2); }
-
 /* ---------- 在场 7 · 项目 3 ---------- */
 .split {
   display: block;
@@ -561,6 +545,52 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
 .post-nav .next { text-align: right; }
 .article-back { max-width: 42rem; margin: 2.2rem auto 0; font-size: 0.76rem; color: var(--muted); }
 
+/* ---------- 文章大纲 ---------- */
+.article-layout { display: block; }
+.article-main { max-width: 42rem; margin: 0 auto; min-width: 0; }
+.toc-mobile {
+  margin: 1.4rem auto 0;
+  max-width: 42rem;
+  font-size: 0.84rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.toc-mobile summary { cursor: pointer; letter-spacing: 0.06em; color: var(--muted); }
+.toc-mobile ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.toc-mobile li { margin: 0.25rem 0; }
+.toc-mobile .toc-l2 { padding-left: 0.9em; }
+.toc-mobile .toc-l3 { padding-left: 1.8em; font-size: 0.95em; }
+.toc-mobile a { color: var(--ink-2); }
+.toc-mobile a:hover { color: var(--accent); }
+.article-toc {
+  display: none;
+  position: sticky;
+  top: 5.6rem;
+  margin-top: 2.6rem;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.article-toc .toc-title { margin: 0 0 0.45rem; letter-spacing: 0.1em; font-size: 0.78rem; color: var(--muted); }
+.article-toc ul { list-style: none; margin: 0; padding: 0; }
+.article-toc li { margin: 0.28rem 0; }
+.article-toc .toc-l2 { padding-left: 0.85em; }
+.article-toc .toc-l3 { padding-left: 1.7em; font-size: 0.95em; }
+.article-toc a { color: var(--muted); }
+.article-toc a:hover { color: var(--accent); }
+@media (min-width: 1400px) {
+  .article-layout.with-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) 12rem;
+    gap: 1.6rem;
+    align-items: start;
+  }
+  .article-layout.with-toc .article-main { margin: 0; }
+  .article-layout.with-toc .article-toc { display: block; }
+  .article-layout.with-toc .toc-mobile { display: none; }
+}
+.article-body h1, .article-body h2, .article-body h3 { scroll-margin-top: 6rem; }
+
 /* ---------- 年表页 ---------- */
 .archive-intro {
   max-width: 42rem;
@@ -619,26 +649,6 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
 .arch-title { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.6; }
 .arch-item:hover .arch-title { color: var(--accent); }
 .arch-dek { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
-
-/* ---------- 碎片页 ---------- */
-.talk { max-width: 42rem; margin: 0 auto; }
-.talk-item {
-  display: grid;
-  grid-template-columns: 6.8rem 1fr;
-  gap: 1.4rem;
-  padding: 1.35rem 0;
-}
-.talk-date { padding-top: 0.2rem; font-family: var(--serif); font-size: 0.8rem; color: var(--faint); }
-.talk-text { margin: 0; font-size: 1.02rem; line-height: 1.9; }
-.talk-empty { color: var(--muted); padding: 2rem 0; }
-.talk-foot {
-  max-width: 42rem;
-  margin: 2.2rem auto 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  color: var(--faint);
-  text-align: right;
-}
 
 /* ---------- 随笔 ---------- */
 .notes-head {
@@ -916,14 +926,12 @@ html[data-theme="dark"] body::before { opacity: 0.05; }
   .lead { padding: 2.2rem 0 2.4rem; }
   .section { padding: 2.5rem 0; }
   .plates { grid-template-columns: 1fr; }
-  .fragments { grid-template-columns: 1fr; gap: 1.6rem; }
   .split { padding: 2.4rem 0; }
   .article-cover { margin-left: -1.15rem; margin-right: -1.15rem; }
   .article-body { font-size: 1.02rem; line-height: 1.95; }
   .article-body p.lede::first-letter { font-size: 2.7em; }
   .post-nav { grid-template-columns: 1fr; gap: 1.2rem; }
   .post-nav .next { text-align: left; }
-  .talk-item { grid-template-columns: 1fr; gap: 0.2rem; }
   .notes-head { padding: 2rem 0 1.5rem; }
   .notes-head-row { grid-template-columns: 1fr; gap: 1rem; align-items: start; }
   .notes-intro { justify-self: start; max-width: none; margin-bottom: 0; font-size: 0.98rem; }
