@@ -1,11 +1,11 @@
 ---
 title: 一番日语杂志推荐
 date: 2023-08-05
-summary: Reference：2023-08-05
+summary: Reference：2023年8月报告
 slug: some-japanese-magazines-recommend
 ---
 
-**Reference：**2023-08-05
+**Reference：**2023年8月报告
 # 反馈
 
 **文章链接：** [《一番日本语》杂志 | 日语学习推荐 (qq.com)](https://mp.weixin.qq.com/s/FUOe__KWSt0pNjWyHPVGCA)

@@ -1,11 +1,11 @@
 ---
 title: 相册展示
 date: 2023-08-30
-summary: Reference：2023-08-30
+summary: Reference：2023年8月报告
 slug: show-gallery
 ---
 
-**Reference：**2023-08-30
+**Reference：**2023年8月报告
 # 反馈
 
 **文章链接：** [给生活一点留念 | 相册展示 (qq.com)](https://mp.weixin.qq.com/s/7Aq11ItZljeMgjVH6QZUjQ)

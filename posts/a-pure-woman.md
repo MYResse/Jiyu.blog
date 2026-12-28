@@ -1,11 +1,11 @@
 ---
 title: 一个纯洁的女人
 date: 2023-08-24
-summary: Reference：2023-08-24
+summary: Reference：2023年8月报告
 slug: a-pure-woman
 ---
 
-**Reference：**2023-08-24
+**Reference：**2023年8月报告
 # 反馈
 
 **文章链接：** 一个纯洁的女人 书评 001

@@ -1,11 +1,11 @@
 ---
 title: 阅读，一种要思考的行为
 date: 2022-08-08
-summary: Reference：2023-08-09
+summary: Reference：2023年8月报告
 slug: reading-an-act-of-reflection
 ---
 
-**Reference：**2023-08-09
+**Reference：**2023年8月报告
 
 # 反馈
 

@@ -1,11 +1,11 @@
 ---
 title: 大脑和复杂性
 date: 2023-08-13
-summary: Reference：2023-08-14
+summary: Reference：2023年8月报告
 slug: brain-and-complexity
 ---
 
-**Reference：**2023-08-14
+**Reference：**2023年8月报告
 # 反馈
 
 **文章链接：** [大脑🧠复杂性和简洁性 | 浅谈 (qq.com)](https://mp.weixin.qq.com/s/qR0DIZpyNpIuVI4wB2sFTQ)
