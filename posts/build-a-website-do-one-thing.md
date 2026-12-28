@@ -1,11 +1,11 @@
 ---
 title: 搭建网站，动手去做一件事
 date: 2023-07-18
-summary: Reference：2023-07-18
+summary: Reference：2023年7月报告
 slug: build-a-website-do-one-thing
 ---
 
-**Reference：**2023-07-18
+**Reference：**2023年7月报告
 - **排版器：** [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 - **文章链接：** [搭建网站小结 | 动手去做一件事 (qq.com)](https://mp.weixin.qq.com/s/vjXz932ueIouwFCLXQn_WQ)
 

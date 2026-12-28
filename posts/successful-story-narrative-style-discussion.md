@@ -1,11 +1,11 @@
 ---
 title: Successful Story Narrative Style Discussion
 date: 2023-07-18
-summary: Reference：2023-07-18
+summary: Reference：2023年7月报告
 slug: successful-story-narrative-style-discussion
 ---
 
-**Reference：**2023-07-18
+**Reference：**2023年7月报告
 - **排版器：** [微信 Markdown 编辑器 (openwrite.cn)](https://md.openwrite.cn/)
 - **文章链接：** 
 
