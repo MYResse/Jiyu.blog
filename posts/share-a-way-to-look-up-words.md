@@ -1,11 +1,11 @@
 ---
 title: 分享一个查单词方法
 date: 2023-09-29
-summary: Reference：2023-09-29
+summary: Reference：2023年9月报告
 slug: share-a-way-to-look-up-words
 ---
 
-**Reference：**2023-09-29
+**Reference：**2023年9月报告
 # 反馈
 
 **文章链接：** [分享一个快速查多个单词方法 - 知乎 (zhihu.com)](https://zhuanlan.zhihu.com/p/659164100)

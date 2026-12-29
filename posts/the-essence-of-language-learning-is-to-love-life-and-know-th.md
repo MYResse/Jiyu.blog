@@ -1,12 +1,12 @@
 ---
 title: 语言学习的本质是热爱生活 知乎回答
 date: 2023-09-21
-summary: Reference：2023-09-21
+summary: Reference：2023年9月报告
 featured: true
 slug: the-essence-of-language-learning-is-to-love-life-and-know-th
 ---
 
-**Reference：**2023-09-21
+**Reference：**2023年9月报告
 # 反馈
 
 **文章链接：** [谁能告诉我，我不出国，不教英语，我根本就不会用到英语，为什么我要学习英语？ - 知乎 (zhihu.com)](https://www.zhihu.com/question/621454216/answer/3223729143)
