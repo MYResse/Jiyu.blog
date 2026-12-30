@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="/css/style.css?v=20261226a">
+<link rel="stylesheet" href="/css/style.css?v=20261230a">
 </head>
 <body class="page-post">
 <div class="layout">
@@ -16,96 +16,33 @@
   <main class="main">
     <div class="main-inner">
 <article class="article has-toc"><div class="article-top"><a class="crumb" href="/">纪遇的花</a><span class="crumb-sep">/</span><span class="crumb-cur">长文</span></div><div class="article-layout with-toc"><div class="article-main"><header class="article-head"><p class="kicker">2023.05.22 · 约 19 分钟</p><h1 class="article-title">INKP 搭建PKM系统 上篇</h1></header><details class="toc-mobile"><summary>目录</summary><ul><li class="toc-l1"><a href="#sec-1">反馈</a></li><li class="toc-l3"><a href="#sec-2">资料</a></li><li class="toc-l3"><a href="#sec-3">草稿</a></li><li class="toc-l1"><a href="#sec-4">前言</a></li><li class="toc-l1"><a href="#sec-5">笔记内容</a></li><li class="toc-l1"><a href="#sec-6">笔记展示</a></li><li class="toc-l3"><a href="#sec-7">元信息 vs. 推进</a></li><li class="toc-l3"><a href="#sec-8">计算机 vs. 人脑</a></li><li class="toc-l1"><a href="#sec-9">展示思路</a></li><li class="toc-l3"><a href="#sec-10">常用的技巧</a></li><li class="toc-l3"><a href="#sec-11">核心理念</a></li><li class="toc-l1"><a href="#sec-12">INKP 拓展</a></li><li class="toc-l3"><a href="#sec-13">INKP 优势</a></li><li class="toc-l3"><a href="#sec-14">INKP+</a></li><li class="toc-l3"><a href="#sec-15">笔记系统</a></li><li class="toc-l1"><a href="#sec-16">结尾</a></li><li class="toc-l1"><a href="#sec-17">第一大脑</a></li><li class="toc-l3"><a href="#sec-18">贝叶斯法则</a></li><li class="toc-l1"><a href="#sec-19">Obsidian</a></li><li class="toc-l3"><a href="#sec-20">如何实践</a></li><li class="toc-l3"><a href="#sec-21">Obsidian 使用</a></li></ul></details><div class="article-body post-content"><p class="lede"><strong>Reference：</strong>2023年5月报告</p>
-<ul>
-<li><strong>排版器：</strong> <a href="https://md.openwrite.cn/" target="_blank" rel="noopener">微信 Markdown 编辑器 (openwrite.cn)</a></li>
-<li><strong>文章链接：</strong> <a href="https://mp.weixin.qq.com/s/cxfuBq6ourxWNsCe69EkGA" target="_blank" rel="noopener">理解笔记，从头搭建你的PKM系统 | 上篇 (qq.com)</a></li>
-</ul>
+<ul><li><strong>排版器：</strong> <a href="https://md.openwrite.cn/" target="_blank" rel="noopener">微信 Markdown 编辑器 (openwrite.cn)</a></li><li><strong>文章链接：</strong> <a href="https://mp.weixin.qq.com/s/cxfuBq6ourxWNsCe69EkGA" target="_blank" rel="noopener">理解笔记，从头搭建你的PKM系统 | 上篇 (qq.com)</a></li></ul>
 <h1 id="sec-1">反馈</h1>
 <p>反馈：</p>
-<ul>
-<li>这次写作暴露了很多问题，很多在阅读上，知识管理上面的问题。</li>
-<li>比如，文章读完后没有进一步去搜索来源，就直接在上面评论，做思考。这个是不行的。</li>
-<li>像这次的文章，有很多专业词汇没有去查找，去理解。</li>
-<li>很多文章的思考也没有及时同步上去，导致写出来条理并不清楚。</li>
-<li>那怕就是自己的思考也没有及时整合，很多内容没有想清楚。</li>
-<li>所以，我打算下篇放到第四周来写，先写一番杂志推荐，再写有一天图片网站，最后来写这个。</li>
-<li>中间两周的时间好好做一下查找资料，学习的过程，避免出现说话不清楚。</li>
-<li>另外，写作结束后可以好好休息一下，毕竟长期做在这上面，同时还要去排版处理文章。</li>
-<li>公众号最好不要一直保持登录，它有时间限制，过一段时间需要重新登录，不然文章放不进。</li>
-<li>最后，文章发表后过一段时间（不要太长）再察看下，然后发朋友圈。记住前面放上公众号标签。</li>
-<li>虽然后面两篇文章都不是很难，但是自己需要把这个给做好来。</li>
-<li>补充：发表文章时可以关掉，用手机流量发表，时间上差不多就可以。</li>
-</ul>
+<ul><li>这次写作暴露了很多问题，很多在阅读上，知识管理上面的问题。</li><li>比如，文章读完后没有进一步去搜索来源，就直接在上面评论，做思考。这个是不行的。</li><li>像这次的文章，有很多专业词汇没有去查找，去理解。</li><li>很多文章的思考也没有及时同步上去，导致写出来条理并不清楚。</li><li>那怕就是自己的思考也没有及时整合，很多内容没有想清楚。</li><li>所以，我打算下篇放到第四周来写，先写一番杂志推荐，再写有一天图片网站，最后来写这个。</li><li>中间两周的时间好好做一下查找资料，学习的过程，避免出现说话不清楚。</li><li>另外，写作结束后可以好好休息一下，毕竟长期做在这上面，同时还要去排版处理文章。</li><li>公众号最好不要一直保持登录，它有时间限制，过一段时间需要重新登录，不然文章放不进。</li><li>最后，文章发表后过一段时间（不要太长）再察看下，然后发朋友圈。记住前面放上公众号标签。</li><li>虽然后面两篇文章都不是很难，但是自己需要把这个给做好来。</li><li>补充：发表文章时可以关掉，用手机流量发表，时间上差不多就可以。</li></ul>
 <hr>
 <h3 id="sec-2">资料</h3>
-<ul>
-<li><a href="https://sspai.com/post/77144" target="_blank" rel="noopener">找笔记方便、写作又给力的知识库，我是这么搭建出来的 - 少数派 (sspai.com)</a></li>
-<li><a href="https://notes.oldwinter.top/lyt-%E7%AC%94%E8%AE%B0%E6%A1%86%E6%9E%B6" target="_blank" rel="noopener">LYT 笔记框架 — 🌱 oldwinterの数字花园</a></li>
-<li><a href="https://boardmix.cn/article/conceptmaptypes/" target="_blank" rel="noopener">概念图的类型有哪些？一文带你全面了解！ (boardmix.cn)</a></li>
-<li><a href="https://maggieappleton.com/bidirectionals" target="_blank" rel="noopener">A Short History of Bi-Directional Links (maggieappleton.com)</a></li>
-<li><a href="https://wiki.mbalib.com/wiki/%E6%A6%82%E5%BF%B5%E5%9B%BE#.E6.A6.82.E5.BF.B5.E5.9B.BE.E4.B8.8E.E5.BF.83.E6.99.BA.E5.9B.BE.E7.9A.84.E6.AF.94.E8.BE.83" target="_blank" rel="noopener">概念图 - MBA智库百科 (mbalib.com)</a></li>
-<li><a href="https://sspai.com/post/67996" target="_blank" rel="noopener">我们需要什么样的双向链接，它适合你吗？ - 少数派 (sspai.com)</a></li>
-<li><a href="https://zhuanlan.zhihu.com/p/374178962" target="_blank" rel="noopener">TOC 和 MOC：重组我的 Obsidian 和 Zotero 知识管理系统 - 知乎 (zhihu.com)</a></li>
-<li><a href="https://zhuanlan.zhihu.com/p/31726910" target="_blank" rel="noopener">为什么需要知识图谱？什么是知识图谱？——KG的前世今生 - 知乎 (zhihu.com)</a></li>
-<li><a href="https://zhuanlan.zhihu.com/p/403324943" target="_blank" rel="noopener">什么是知识图谱？有哪些典型应用？终于有人讲明白了 - 知乎 (zhihu.com)</a></li>
-<li><a href="http://www.uml.org.cn/ai/202005131.asp" target="_blank" rel="noopener">知识图谱(Knowledge Graph)之综述理解-人工智能 (uml.org.cn)</a></li>
-</ul>
+<ul><li><a href="https://sspai.com/post/77144" target="_blank" rel="noopener">找笔记方便、写作又给力的知识库，我是这么搭建出来的 - 少数派 (sspai.com)</a></li><li><a href="https://notes.oldwinter.top/lyt-%E7%AC%94%E8%AE%B0%E6%A1%86%E6%9E%B6" target="_blank" rel="noopener">LYT 笔记框架 — 🌱 oldwinterの数字花园</a></li><li><a href="https://boardmix.cn/article/conceptmaptypes/" target="_blank" rel="noopener">概念图的类型有哪些？一文带你全面了解！ (boardmix.cn)</a></li><li><a href="https://maggieappleton.com/bidirectionals" target="_blank" rel="noopener">A Short History of Bi-Directional Links (maggieappleton.com)</a></li><li><a href="https://wiki.mbalib.com/wiki/%E6%A6%82%E5%BF%B5%E5%9B%BE#.E6.A6.82.E5.BF.B5.E5.9B.BE.E4.B8.8E.E5.BF.83.E6.99.BA.E5.9B.BE.E7.9A.84.E6.AF.94.E8.BE.83" target="_blank" rel="noopener">概念图 - MBA智库百科 (mbalib.com)</a></li><li><a href="https://sspai.com/post/67996" target="_blank" rel="noopener">我们需要什么样的双向链接，它适合你吗？ - 少数派 (sspai.com)</a></li><li><a href="https://zhuanlan.zhihu.com/p/374178962" target="_blank" rel="noopener">TOC 和 MOC：重组我的 Obsidian 和 Zotero 知识管理系统 - 知乎 (zhihu.com)</a></li><li><a href="https://zhuanlan.zhihu.com/p/31726910" target="_blank" rel="noopener">为什么需要知识图谱？什么是知识图谱？——KG的前世今生 - 知乎 (zhihu.com)</a></li><li><a href="https://zhuanlan.zhihu.com/p/403324943" target="_blank" rel="noopener">什么是知识图谱？有哪些典型应用？终于有人讲明白了 - 知乎 (zhihu.com)</a></li><li><a href="http://www.uml.org.cn/ai/202005131.asp" target="_blank" rel="noopener">知识图谱(Knowledge Graph)之综述理解-人工智能 (uml.org.cn)</a></li></ul>
 <h3 id="sec-3">草稿</h3>
-<ul>
-<li>双向链接</li>
-<li>知识图谱</li>
-<li>知识图谱并不完美，它只有链接，没有关系。很多内容是存在一定的关系。不能简单的划分就是有联系。</li>
-<li>主题卡片</li>
-<li>主题卡片分成两类，一类是自己指定的，另一类是客观存在的。如某个学者的书籍。</li>
-<li>概念图：是解决卡片与卡片之间的关系。</li>
-<li><strong>地理图谱</strong>。</li>
-<li>卡片箱子，或者说是一个项目的内容。关键是它是不是要做任务推进。另外一个是箱子的地图，也就是图。MOC</li>
-<li>最后，剩下的就是文章了。如果是别人的，看不明白，可以做笔记，做拆分。可自己的笔记，难道还不习惯吗？还不知道吗？</li>
-<li>另外，如果是读别人的文章，那么这个部分顶多是草稿，把内容给放进去。然后形成卡片，而不是非要把这个可视化出来。</li>
-<li>我想，剩下的就是只有白板功能可以做到。但是，Obsidian 的白板功能目前还是不行。这个需要打磨</li>
-<li>除了白板之外，能想到的就是项目卡片了。</li>
-<li>Obsidian:</li>
-<li>神经网络</li>
-<li>双链链接</li>
-</ul>
-<ul>
-<li>最好的笔记是写作，最好的笔记工具是大脑🧠。当你的脑海中有很多这样的笔记思维模型，那说明你就找到打开自己大门的钥匙🔑。</li>
-<li>而这个又分成两类，一类是结构型，另一类是创意型，两个正好相反。</li>
-<li>短期的文章可以，但是像毕生的研究这样比较长的文章呢？需要一定的图谱。这个可以用白板来展示，也可以用概念图来展示。</li>
-<li>因为链接最早只是引用功能，没有把为什么引用放进去。这种除了用白板自己来编辑外，其他的都不行。</li>
-</ul>
-<ul>
-<li>不知道你有没有尝试先生的INKP笔记法，我今天做笔记对比时就发现先生这套方法很贼，它更像是黑箱+实用主义。</li>
-<li>一般的笔记法会让你从第一信息就开始做好区分，也即「元信息」。这样做有没有好处呢？当然是有，第一次就整理好了，到后面再整理所需要的时间就不会那么多。</li>
-<li>但是，这也有一些不好的地方。比如，第一次整理所需要的时间很大，可能还没等看下去，收录信息就已经消耗了兴趣。大多数还是等进一步了解后才会去做这个准备。</li>
-<li>比如，我最近在看《EVA》。以前光听说过，没有认真看过。要是现在就查资料做它的元信息，那我想我很快就会放弃了。看的过程的确是有一些思考，但还不足以立马来写一张卡片，更不会为了写200字的思考写那么多。</li>
-<li>其次，这样元信息的收录和整理其实与自我的认知并不合理。随着时间变化，对某些事物的认识更加深刻，也就不会停留到表面上。以经典名著为例，总是等到了解了更多，才知道内容有多丰富。</li>
-<li>以元信息为核心的信息分类法不容易采取，再加上并不是每个人都会看一图书馆的书，过多的分类会增加整理的负担。</li>
-<li>INKP则没有停留在信息的内容上，也没有去考虑它的标签、收集，而是把矛头转向了信息的用途上。黑箱思维就是让你不需要过多的去考虑其他，首先是记录下来。</li>
-<li>非要去说，它优先考虑的是信息的结构，也就是它是一个概念，还是一个案例等等。</li>
-</ul>
+<ul><li>双向链接</li><li>知识图谱</li><li>知识图谱并不完美，它只有链接，没有关系。很多内容是存在一定的关系。不能简单的划分就是有联系。</li><li>主题卡片</li><li>主题卡片分成两类，一类是自己指定的，另一类是客观存在的。如某个学者的书籍。</li><li>概念图：是解决卡片与卡片之间的关系。</li><li><strong>地理图谱</strong>。</li><li>卡片箱子，或者说是一个项目的内容。关键是它是不是要做任务推进。另外一个是箱子的地图，也就是图。MOC</li><li>最后，剩下的就是文章了。如果是别人的，看不明白，可以做笔记，做拆分。可自己的笔记，难道还不习惯吗？还不知道吗？</li><li>另外，如果是读别人的文章，那么这个部分顶多是草稿，把内容给放进去。然后形成卡片，而不是非要把这个可视化出来。</li><li>我想，剩下的就是只有白板功能可以做到。但是，Obsidian 的白板功能目前还是不行。这个需要打磨</li><li>除了白板之外，能想到的就是项目卡片了。</li><li>Obsidian:</li><li>神经网络</li><li>双链链接</li><li>最好的笔记是写作，最好的笔记工具是大脑🧠。当你的脑海中有很多这样的笔记思维模型，那说明你就找到打开自己大门的钥匙🔑。</li><li>而这个又分成两类，一类是结构型，另一类是创意型，两个正好相反。</li><li>短期的文章可以，但是像毕生的研究这样比较长的文章呢？需要一定的图谱。这个可以用白板来展示，也可以用概念图来展示。</li><li>因为链接最早只是引用功能，没有把为什么引用放进去。这种除了用白板自己来编辑外，其他的都不行。</li><li>不知道你有没有尝试先生的INKP笔记法，我今天做笔记对比时就发现先生这套方法很贼，它更像是黑箱+实用主义。</li><li>一般的笔记法会让你从第一信息就开始做好区分，也即「元信息」。这样做有没有好处呢？当然是有，第一次就整理好了，到后面再整理所需要的时间就不会那么多。</li><li>但是，这也有一些不好的地方。比如，第一次整理所需要的时间很大，可能还没等看下去，收录信息就已经消耗了兴趣。大多数还是等进一步了解后才会去做这个准备。</li><li>比如，我最近在看《EVA》。以前光听说过，没有认真看过。要是现在就查资料做它的元信息，那我想我很快就会放弃了。看的过程的确是有一些思考，但还不足以立马来写一张卡片，更不会为了写200字的思考写那么多。</li><li>其次，这样元信息的收录和整理其实与自我的认知并不合理。随着时间变化，对某些事物的认识更加深刻，也就不会停留到表面上。以经典名著为例，总是等到了解了更多，才知道内容有多丰富。</li><li>以元信息为核心的信息分类法不容易采取，再加上并不是每个人都会看一图书馆的书，过多的分类会增加整理的负担。</li><li>INKP则没有停留在信息的内容上，也没有去考虑它的标签、收集，而是把矛头转向了信息的用途上。黑箱思维就是让你不需要过多的去考虑其他，首先是记录下来。</li><li>非要去说，它优先考虑的是信息的结构，也就是它是一个概念，还是一个案例等等。</li></ul>
 <hr>
 <h1 id="sec-4">前言</h1>
 <p>相信很多人都听过知识管理，也看过别人分享的文章。</p>
 <p>可实际操作起来发现有很多不同，很多方法并不能完全照搬。</p>
 <p>这也是我在实践知识管理上的真实反馈，光有方法不懂原理也是一头黑。</p>
 <p>也在想下面的这些问题：</p>
-<ul>
-<li>什么是笔记？笔记是什么？</li>
-<li>什么是知识管理？怎么做知识管理？</li>
-<li>怎样避免成为<strong>知道分子</strong>，把所学的利于起来？</li>
-</ul>
+<ul><li>什么是笔记？笔记是什么？</li><li>什么是知识管理？怎么做知识管理？</li><li>怎样避免成为<strong>知道分子</strong>，把所学的利于起来？</li></ul>
 <p>…………</p>
 <p>等等这些问题曾经也困扰我好久，不知道怎样去处理。</p>
 <p>在经过大量阅读和实践后，我找到了一条属于自己的方法。</p>
 <p>这套方法不仅让我重新认识知识管理，也改变了我对知识的很多看法。</p>
-<p> 正好前些天看到有人在讨论<strong>知识管理</strong>及笔记的心得，我也做了一些思考和整理。</p>
+<p>正好前些天看到有人在讨论<strong>知识管理</strong>及笔记的心得，我也做了一些思考和整理。</p>
 <blockquote><p>知识管理，是 <strong>Personal knowledge management</strong> （PKM），也有人把做知识管理的人称作 PKMer 。</p></blockquote>
-<p> 我的思路是从笔记核心概念入手，再慢慢搭建自己的知识管理体系。</p>
-<p> 关于笔记，我的想法和大多数人不一样。我不太喜欢去把笔记做成资料，而喜欢把它变成工具。</p>
-<p> <strong>一种我平常能做到，能用到，不用花费太多时间的工具</strong>。这才是我所想要的。</p>
-<p> 另外，我也并不认为单纯的把信息复制、摘抄、整理就能很好使用。</p>
-<p> 笔记不同于一般的信息，甚至它的核心不在于信息整理，在于信息的<strong>流动</strong>。</p>
+<p>我的思路是从笔记核心概念入手，再慢慢搭建自己的知识管理体系。</p>
+<p>关于笔记，我的想法和大多数人不一样。我不太喜欢去把笔记做成资料，而喜欢把它变成工具。</p>
+<p><strong>一种我平常能做到，能用到，不用花费太多时间的工具</strong>。这才是我所想要的。</p>
+<p>另外，我也并不认为单纯的把信息复制、摘抄、整理就能很好使用。</p>
+<p>笔记不同于一般的信息，甚至它的核心不在于信息整理，在于信息的<strong>流动</strong>。</p>
 <p>下面这张图是关于笔记在记录和展示过程中一些概念框架。</p>
 <p>那就开始分享我的笔记方法，也欢迎一起交流你的知识管理方法~</p>
 <h1 id="sec-5">笔记内容</h1>
@@ -256,6 +193,6 @@
     </div>
   </main>
 </div>
-<script src="/js/common.js?v=20261226a"></script>
+<script src="/js/common.js?v=20261230a"></script>
 </body>
 </html>

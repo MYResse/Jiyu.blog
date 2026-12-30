@@ -32,7 +32,7 @@ const deksPath = join(root, "deks.json");
 const dryRun = process.argv.includes("--dry-run");
 const SITE_NAME = "纪遇的花";
 const SITE_URL = "https://jiyusflowers.com";
-const ASSET_VERSION = "20261226a";
+const ASSET_VERSION = "20261230a";
 
 console.log("==========================================");
 console.log("  纪遇的花 · 一键发布");
@@ -165,7 +165,11 @@ function escapeHtml(s) {
 }
 function mdInline(text) {
   let t = escapeHtml(text);
-  t = t.replace(/\`([^\`\n]+)\`/g, "<code>$1</code>");
+  const codes = [];
+  t = t.replace(/\`([^\`\n]+)\`/g, function (m, code) {
+    codes.push(code);
+    return "\u0000CODE" + (codes.length - 1) + "\u0000";
+  });
   t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (match, alt, src) {
     var a = (alt || "").trim().toLowerCase();
     var cls = "";
@@ -173,60 +177,188 @@ function mdInline(text) {
     else if (a === "right" || a === "wrap-right" || a === "r") cls = ' class="img-right"';
     return '<img src="' + src + '" alt="' + escapeHtml(a) + '"' + cls + '>';
   });
-  t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, label, href) {
+    const external = /^https?:\/\//i.test(href);
+    return '<a href="' + href + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a>";
+  });
+  t = t.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+  t = t.replace(/\*\*\*([^*\n]+)\*\*\*/g, "<strong><em>$1</em></strong>");
   t = t.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
   t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  t = t.replace(/(^|[^\w])__([^_\n]+)__(?=[^\w]|$)/g, "$1<strong>$2</strong>");
+  t = t.replace(/(^|[^\w])_([^_\n]+)_(?=[^\w]|$)/g, "$1<em>$2</em>");
+  t = t.replace(/\u0000CODE(\d+)\u0000/g, function (m, idx) { return "<code>" + codes[Number(idx)] + "</code>"; });
   return t;
 }
-function mdToHtml(src) {
-  const meta = parseMeta(src);
-  const fm = src.match(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/);
-  const body = fm ? src.slice(fm[0].length) : src;
-  const ls = body.replace(/\r\n?/g, "\n").split("\n");
+const MD_LIST_RE = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+function mdIndent(s) { return String(s || "").replace(/\t/g, "    ").length; }
+function mdTableSplit(line) {
+  let s = String(line || "").trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|")) s = s.slice(0, -1);
+  return s.split("|").map(function (c) { return c.trim(); });
+}
+function mdIsTableSep(line) {
+  const s = String(line || "").trim();
+  if (s.indexOf("-") === -1 || s.indexOf("|") === -1) return false;
+  return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(s);
+}
+function mdTableAligns(line) {
+  return mdTableSplit(line).map(function (c) {
+    const l = c.startsWith(":"), r = c.endsWith(":");
+    if (l && r) return "center";
+    if (r) return "right";
+    if (l) return "left";
+    return "";
+  });
+}
+function mdListBlock(lines, start) {
+  const first = lines[start].match(MD_LIST_RE);
+  const base = mdIndent(first[1]);
+  let ordered = /^\d/.test(first[2]);
+  let startNum = ordered ? parseInt(first[2], 10) : 1;
+  let out = ordered ? (startNum !== 1 ? '<ol start="' + startNum + '">' : "<ol>") : "<ul>";
+  let i = start;
+  let open = false;
+  let hasTask = false;
+  while (i < lines.length) {
+    const line = lines[i];
+    const m = line.match(MD_LIST_RE);
+    if (m) {
+      const indent = mdIndent(m[1]);
+      if (indent < base) break;
+      if (indent > base) {
+        if (!open) { out += "<li>"; open = true; }
+        const sub = mdListBlock(lines, i);
+        out += sub.html;
+        i = sub.next;
+        continue;
+      }
+      if (open) out += "</li>";
+      let text = m[3];
+      let task = "";
+      const tm = text.match(/^\[([ xX])\]\s+(.*)$/);
+      if (tm) {
+        hasTask = true;
+        task = '<input class="task-check" type="checkbox" disabled' + (tm[1].toLowerCase() === "x" ? " checked" : "") + "> ";
+        text = tm[2];
+      }
+      out += "<li" + (task ? ' class="task-item"' : "") + ">" + task + mdInline(text);
+      open = true;
+      i++;
+      continue;
+    }
+    if (line.trim() === "") {
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === "") j++;
+      if (j < lines.length) {
+        const nm = lines[j].match(MD_LIST_RE);
+        if (nm && mdIndent(nm[1]) >= base) { i = j; continue; }
+      }
+      break;
+    }
+    if (open && (line.startsWith(" ") || line.startsWith("\t"))) {
+      out += " " + mdInline(line.trim());
+      i++;
+      continue;
+    }
+    break;
+  }
+  if (open) out += "</li>";
+  out += ordered ? "</ol>" : "</ul>";
+  if (hasTask && !ordered) out = out.replace(/^<ul>/, '<ul class="task-list">');
+  return { html: out, next: i };
+}
+function mdBlocks(lines) {
   const html = [];
-  let listType = null;
+  let i = 0;
   let quoteLines = [];
   let codeBuf = null;
-  function closeList() { if (listType) { html.push("</" + listType + ">"); listType = null; } }
-  function closeQuote() { if (quoteLines.length) { html.push("<blockquote>" + mdToHtml(quoteLines.join("\n")).html + "</blockquote>"); quoteLines = []; } }
-  function isBlockStart(line) { return /^(#{1,6}\s|>\s?|\`\`\`|[-*+]\s|\d+[.)]\s|-{3,}$)/.test(line); }
-  for (let i = 0; i < ls.length; i++) {
-    const line = ls[i];
+  function flushQuote() {
+    if (quoteLines.length) {
+      html.push("<blockquote>" + mdBlocks(quoteLines) + "</blockquote>");
+      quoteLines = [];
+    }
+  }
+  while (i < lines.length) {
+    const line = lines[i];
     const trimmed = line.trim();
     if (codeBuf !== null) {
       if (/^\`\`\`/.test(trimmed)) {
         const langAttr = codeBuf.lang ? ' class="language-' + codeBuf.lang + '"' : "";
         html.push("<pre><code" + langAttr + ">" + escapeHtml(codeBuf.lines.join("\n")) + "</code></pre>");
         codeBuf = null;
-      } else { codeBuf.lines.push(line); }
+      } else {
+        codeBuf.lines.push(line);
+      }
+      i++;
       continue;
     }
-    if (/^\`\`\`/.test(trimmed)) { closeList(); closeQuote(); codeBuf = { lang: trimmed.slice(3).trim(), lines: [] }; continue; }
-    if (trimmed === "") { closeList(); closeQuote(); continue; }
-    if (/^(-{3,}|\*{3,})$/.test(trimmed)) { closeList(); closeQuote(); html.push("<hr>"); continue; }
-    const h = trimmed.match(/^(#{1,6})\s+(.*)$/);
-    if (h) { closeList(); closeQuote(); const lv = h[1].length; html.push("<h" + lv + ">" + mdInline(h[2]) + "</h" + lv + ">"); continue; }
-    if (/^>\s?/.test(trimmed)) { closeList(); quoteLines.push(trimmed.replace(/^>\s?/, "")); continue; }
-    if (/^[-*+]\s+/.test(trimmed)) {
-      closeQuote();
-      if (listType !== "ul") { closeList(); html.push("<ul>"); listType = "ul"; }
-      html.push("<li>" + mdInline(trimmed.replace(/^[-*+]\s+/, "")) + "</li>");
+    if (/^\`\`\`/.test(trimmed)) { flushQuote(); codeBuf = { lang: trimmed.slice(3).trim(), lines: [] }; i++; continue; }
+    if (trimmed === "") { flushQuote(); i++; continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) { flushQuote(); html.push("<hr>"); i++; continue; }
+    const h = trimmed.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (h) { flushQuote(); const lv = h[1].length; html.push("<h" + lv + ">" + mdInline(h[2]) + "</h" + lv + ">"); i++; continue; }
+    if (/^>\s?/.test(trimmed)) { quoteLines.push(trimmed.replace(/^>\s?/, "")); i++; continue; }
+    flushQuote();
+    if (trimmed.startsWith("|") && i + 1 < lines.length && mdIsTableSep(lines[i + 1])) {
+      const header = mdTableSplit(trimmed);
+      const aligns = mdTableAligns(lines[i + 1]);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(mdTableSplit(lines[i]));
+        i++;
+      }
+      let table = '<div class="table-wrap"><table><thead><tr>';
+      header.forEach(function (c, idx) {
+        const al = aligns[idx] ? ' style="text-align:' + aligns[idx] + '"' : "";
+        table += "<th" + al + ">" + mdInline(c) + "</th>";
+      });
+      table += "</tr></thead><tbody>";
+      rows.forEach(function (row) {
+        table += "<tr>";
+        for (let c = 0; c < header.length; c++) {
+          const al = aligns[c] ? ' style="text-align:' + aligns[c] + '"' : "";
+          table += "<td" + al + ">" + mdInline(row[c] || "") + "</td>";
+        }
+        table += "</tr>";
+      });
+      table += "</tbody></table></div>";
+      html.push(table);
       continue;
     }
-    if (/^\d+[.)]\s+/.test(trimmed)) {
-      closeQuote();
-      if (listType !== "ol") { closeList(); html.push("<ol>"); listType = "ol"; }
-      html.push("<li>" + mdInline(trimmed.replace(/^\d+[.)]\s+/, "")) + "</li>");
+    if (MD_LIST_RE.test(line)) {
+      const res = mdListBlock(lines, i);
+      html.push(res.html);
+      i = res.next;
       continue;
     }
-    closeList(); closeQuote();
     const buf = [line];
-    while (i + 1 < ls.length && ls[i + 1].trim() !== "" && !isBlockStart(ls[i + 1].trim())) { buf.push(ls[i + 1]); i++; }
-    html.push("<p>" + mdInline(buf.join(" ")) + "</p>");
+    i++;
+    while (i < lines.length) {
+      const nt = lines[i].trim();
+      if (nt === "") break;
+      if (/^\`\`\`/.test(nt)) break;
+      if (/^#{1,6}\s/.test(nt)) break;
+      if (/^>\s?/.test(nt)) break;
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(nt)) break;
+      if (MD_LIST_RE.test(lines[i])) break;
+      if (nt.startsWith("|") && i + 1 < lines.length && mdIsTableSep(lines[i + 1])) break;
+      buf.push(lines[i]);
+      i++;
+    }
+    html.push("<p>" + buf.map(function (l) { return mdInline(l.trim()); }).join(" ") + "</p>");
   }
-  closeList(); closeQuote();
+  flushQuote();
   if (codeBuf !== null) html.push("<pre><code>" + escapeHtml(codeBuf.lines.join("\n")) + "</code></pre>");
-  return { meta: meta, html: html.join("\n") };
+  return html.join("\n");
+}
+function mdToHtml(src) {
+  const meta = parseMeta(src);
+  const fm = src.match(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/);
+  const body = fm ? src.slice(fm[0].length) : src;
+  return { meta: meta, html: mdBlocks(body.replace(/\r\n?/g, "\n").split("\n")) };
 }
 
 function fmtDate(d) { return String(d || "").replace(/-/g, "."); }
@@ -461,15 +593,29 @@ function parseNoteTagLine(line) {
   if (s.replace(/【[^】\n]+】/g, "").trim() !== "") return [];
   return parts.map(function (x) { return x.slice(1, -1).trim(); }).filter(Boolean);
 }
-// 一个月份文件可以包含多条随笔：每个一级标题是一条。
+// 一个月份文件可以包含多条随笔：用文件里最高一级的标题分条（#、##、### 都可以），更深的标题留在正文里。
 function splitNoteIssue(raw) {
   const src = String(raw || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/^\s*---\s*\n[\s\S]*?\n---\s*(?:\n|$)/, "");
   const lines = src.split("\n");
+  let entryLevel = 0, inFence = false;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^```/.test(trimmed)) { inFence = !inFence; continue; }
+    if (inFence) continue;
+    const hm = line.match(/^(#{1,6})\s+\S/);
+    if (hm) {
+      const lv = hm[1].length;
+      if (!entryLevel || lv < entryLevel) entryLevel = lv;
+    }
+  }
+  if (!entryLevel) return [];
+  const headRe = new RegExp("^" + "#".repeat(entryLevel) + "\\s+(.+?)\\s*$");
   const sections = [];
-  let current = null, inFence = false;
+  let current = null;
+  inFence = false;
   for (const line of lines) {
     if (/^```/.test(line.trim())) inFence = !inFence;
-    const h = !inFence && line.match(/^#\s+(.+?)\s*$/);
+    const h = !inFence && line.match(headRe);
     if (h) {
       if (current) sections.push(current);
       current = { title: h[1].replace(/\s+#+\s*$/, "").trim(), lines: [] };
